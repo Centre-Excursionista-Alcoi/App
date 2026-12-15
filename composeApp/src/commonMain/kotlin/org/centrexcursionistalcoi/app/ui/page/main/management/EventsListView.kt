@@ -219,6 +219,7 @@ private fun EventsListView(
                             place = "Centre Excursionista Alcoi\nDiego Fernàndez Montañés, 3. Alcoi 03801 (Alacant)"
                         },
                     ) {
+                        // ui-check:ignore: a painter, not an ImageVector
                         Icon(
                             painter = painterResource(Res.drawable.icon_monochrome),
                             contentDescription = stringResource(Res.string.event_place_cea),

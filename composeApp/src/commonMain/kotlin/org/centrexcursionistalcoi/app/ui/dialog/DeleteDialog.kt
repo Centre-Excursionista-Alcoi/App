@@ -88,6 +88,7 @@ fun DeleteDialog(
             // Nothing can be done while deleting
             LoadingDialog()
         } else {
+            // ui-check:ignore: it has a text field, which a native alert can't hold
             AlertDialog(
                 onDismissRequest = onDismissRequested,
                 title = { Text(title) },

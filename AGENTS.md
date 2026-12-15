@@ -530,6 +530,16 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   - A button that only holds an icon is not one of these: use `AdaptiveIconButton` (see the quantity +/− in
     `LendingsPage`), and `FloatingActionButton`s stay Material (Calf has none). Dialogs that are only a title, a message
     and one or two buttons are `MessageDialog`/`JobMessageDialog` instead, which draw their own buttons.
+- **A PR check warns when new code skips these components** (`.github/workflows/ui-components.yml`, which runs
+  `.github/scripts/check_ui_components.py`): it annotates the lines a PR *adds* that call Material's `Button`,
+  `OutlinedButton`, `TextButton`, `IconButton`, `Icon`, `AlertDialog`, `ModalBottomSheet`, `Switch`,
+  `CircularProgressIndicator`, the time picker, or `Modifier.clickable`, naming the replacement. It only warns (use
+  `--strict` to make it fail), and old code is never reported. When a flagged line is right as it is (an `AlertDialog`
+  with a form, a painter-based `Icon`), put `ui-check:ignore` in a comment on that line or the one above, with the reason;
+  `ui-check:ignore-file` anywhere in a file skips the file. Run it locally with
+  `python3 .github/scripts/check_ui_components.py` (lines added since `origin/master`), `--base <ref>`, `--all` for
+  the whole tree, or file names. **When you migrate another component, add it to `RULES` in that script**, so it
+  stays enforced.
 - **Apostrophes/quotes in `strings.xml` do NOT need Android-resource-style backslash escaping** in this
   Compose Multiplatform resources file — a bare `'` is correct. If you see a literal `\'` rendered on screen
   (rather than a clean apostrophe), that's exactly this mistake. There's already a cleanup script for a
