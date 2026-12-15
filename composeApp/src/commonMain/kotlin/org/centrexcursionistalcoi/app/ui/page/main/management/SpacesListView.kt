@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.FormSwitchRow
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
@@ -242,10 +243,12 @@ private fun SpaceEditorDialog(
                     label = { Text(stringResource(Res.string.management_spaces_conditions)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
-                    Checkbox(checked = requiresKeys, onCheckedChange = { requiresKeys = it })
-                    Text(stringResource(Res.string.management_spaces_requires_keys))
-                }
+                FormSwitchRow(
+                    checked = requiresKeys,
+                    onCheckedChange = { requiresKeys = it },
+                    label = stringResource(Res.string.management_spaces_requires_keys),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                     OutlinedTextField(
                         value = seats,

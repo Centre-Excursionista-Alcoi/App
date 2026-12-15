@@ -535,10 +535,17 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   keep Material's `selectableDates` and `…Millis` API, so `SelectableDates`/`DatePickerDefaults` are still the Material types.
   The dialog around them (`DatePickerDialog`, an `AlertDialog` with a form) stays Material: Calf has no adaptive version of a
   dialog that holds content.
+- **Checkboxes, radio buttons and switches: pick by what the control means.** iOS has no checkbox or radio button, so
+  `AppCheckbox` and `AppRadioButton` (`ui/reusable/form/AppSelectionControls.kt`) are Material's everywhere but iOS
+  (`usesCupertinoIcons`), where a checkbox is a circle that fills with a checkmark and a radio button is a checkmark beside the
+  chosen option (nothing beside the others). Use them for a **tick**: consent ("I accept the conditions"), or a choice in a
+  list. A **setting that is on or off** is a switch (`FormSwitchRow`, `SettingsSwitchRow`) on every platform, not a checkbox.
+  Both take a null callback to only show the state when the row around them handles the tap. They draw in Material's 48 dp box,
+  so a row doesn't change size with the platform; a `Modifier.size(...)` on `AppCheckbox` resizes that box, not the glyph.
 - **A PR check warns when new code skips these components** (`.github/workflows/ui-components.yml`, which runs
   `.github/scripts/check_ui_components.py`): it annotates the lines a PR *adds* that call Material's `Button`,
   `OutlinedButton`, `TextButton`, `IconButton`, `Icon`, `AlertDialog`, `ModalBottomSheet`, `Switch`,
-  `CircularProgressIndicator`, the time and date pickers, or `Modifier.clickable`, naming the replacement. It only warns (use
+  `CircularProgressIndicator`, the time and date pickers, `Checkbox`, `RadioButton`, or `Modifier.clickable`, naming the replacement. It only warns (use
   `--strict` to make it fail), and old code is never reported. When a flagged line is right as it is (an `AlertDialog`
   with a form, a painter-based `Icon`), put `ui-check:ignore` in a comment on that line or the one above, with the reason;
   `ui-check:ignore-file` anywhere in a file skips the file. Run it locally with
