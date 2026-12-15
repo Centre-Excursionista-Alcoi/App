@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.admin
 
+import org.centrexcursionistalcoi.app.ui.dialog.JobMessageDialog
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -503,7 +503,7 @@ private fun LendingPickupReturnScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AnimatedVisibilityScope.LendingFAB(
     dialogTitle: String,
@@ -517,30 +517,18 @@ private fun AnimatedVisibilityScope.LendingFAB(
 
     var showingSkipWarning by remember { mutableStateOf(false) }
     if (showingSkipWarning) {
-        var isLoading by remember { mutableStateOf(false) }
-        AlertDialog(
-            onDismissRequest = { if (!isLoading) showingSkipWarning = false },
-            title = { Text(dialogTitle) },
-            text = { Text(dialogMessage) },
-            confirmButton = {
-                TextButton(
-                    enabled = !isLoading,
-                    onClick = {
-                        onCompleteRequest().invokeOnCompletion {
-                            isLoading = false
-                            showingSkipWarning = false
-                            scope.launch {
-                                snackbarHostState.showSnackbar(successMessage)
-                            }
-                        }
-                    }
-                ) { Text(stringResource(Res.string.management_pickup_screen_confirm)) }
-            },
-            dismissButton = {
-                TextButton(
-                    enabled = !isLoading,
-                    onClick = { showingSkipWarning = false }
-                ) { Text(stringResource(Res.string.cancel)) }
+        JobMessageDialog(
+            title = dialogTitle,
+            message = dialogMessage,
+            confirmText = stringResource(Res.string.management_pickup_screen_confirm),
+            onConfirm = onCompleteRequest,
+            dismissText = stringResource(Res.string.cancel),
+            onDismiss = { showingSkipWarning = false },
+            onCompleted = {
+                showingSkipWarning = false
+                scope.launch {
+                    snackbarHostState.showSnackbar(successMessage)
+                }
             },
         )
     }
@@ -698,7 +686,7 @@ private fun GeneralLendingDetailsExtra(
             .mapNotNull { items.find { item -> item.id == it.itemId } }
             .groupBy { it.type }
             .toList()
-            .joinToString("\n") { (type, items) -> "- ${type.displayName} (${items.size})" }
+            .joinToString("\n") { [type, items] -> "- ${type.displayName} (${items.size})" }
         DataRow(
             icon = MaterialSymbols.CallMade,
             title = stringResource(Res.string.management_lending_returned_to_title, returnedTo),
@@ -753,8 +741,8 @@ private fun LendingPickupReturnContent(
 
     OutlinedCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         val groupedItems = items.groupBy { it.type }
-        for ((index, entry) in groupedItems.entries.withIndex()) {
-            val (type, items) = entry
+        for ([index, entry] in groupedItems.entries.withIndex()) {
+            val [type, items] = entry
             val allItemsScanned = items.all { it.id in scannedItems }
             val allItemsDismissed = items.all { it.id in dismissedItems }
             ScanItemListItem(

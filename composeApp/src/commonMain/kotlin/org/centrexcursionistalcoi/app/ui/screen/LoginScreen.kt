@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -197,37 +198,28 @@ private fun AuthScreen(
 
     var showingChangedPasswordDialog by remember { mutableStateOf(changedPassword) }
     if (showingChangedPasswordDialog) {
-        AlertDialog(
-            onDismissRequest = { showingChangedPasswordDialog = false },
-            title = { Text(stringResource(Res.string.login_password_changed_title)) },
-            text = { Text(stringResource(Res.string.login_password_changed_message)) },
-            confirmButton = {
-                TextButton(onClick = { showingChangedPasswordDialog = false }) {
-                    Text(stringResource(Res.string.close))
-                }
-            }
+        MessageDialog(
+            title = stringResource(Res.string.login_password_changed_title),
+            message = stringResource(Res.string.login_password_changed_message),
+            confirmText = stringResource(Res.string.close),
+            onConfirm = { showingChangedPasswordDialog = false },
+            onDismiss = { showingChangedPasswordDialog = false },
         )
     }
 
     var dismissedExistingAccountWarning by remember { mutableStateOf(false) }
     if (existingAccountEmail != null && !dismissedExistingAccountWarning) {
-        AlertDialog(
-            onDismissRequest = { dismissedExistingAccountWarning = true },
-            title = { Text(stringResource(Res.string.login_existing_account_title)) },
-            text = { Text(stringResource(Res.string.login_existing_account_message, existingAccountEmail)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    onForgetExistingAccount()
-                    dismissedExistingAccountWarning = true
-                }) {
-                    Text(stringResource(Res.string.login_existing_account_logout))
-                }
+        MessageDialog(
+            title = stringResource(Res.string.login_existing_account_title),
+            message = stringResource(Res.string.login_existing_account_message, existingAccountEmail),
+            confirmText = stringResource(Res.string.login_existing_account_logout),
+            onConfirm = {
+                onForgetExistingAccount()
+                dismissedExistingAccountWarning = true
             },
-            dismissButton = {
-                TextButton(onClick = { dismissedExistingAccountWarning = true }) {
-                    Text(stringResource(Res.string.cancel))
-                }
-            }
+            dismissText = stringResource(Res.string.cancel),
+            onDismiss = { dismissedExistingAccountWarning = true },
+            destructive = true,
         )
     }
 

@@ -1,14 +1,13 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.dialog.JobMessageDialog
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -105,29 +104,14 @@ private fun UsersListView(
     }
     var promotingUser by remember { mutableStateOf<UserData?>(null) }
     promotingUser?.let { user ->
-        var isPromoting by remember { mutableStateOf(false) }
-        AlertDialog(
-            onDismissRequest = { if (!isPromoting) promotingUser = null },
-            title = { Text(stringResource(Res.string.management_promote_user_title)) },
-            text = { Text(stringResource(Res.string.management_promote_user_confirmation, user.fullName)) },
-            confirmButton = {
-                TextButton(
-                    enabled = !isPromoting,
-                    onClick = {
-                        isPromoting = true
-                        onPromote(user).invokeOnCompletion {
-                            isPromoting = false
-                            promotingUser = null
-                        }
-                    }
-                ) { Text(stringResource(Res.string.management_promote_user)) }
-            },
-            dismissButton = {
-                TextButton(
-                    enabled = !isPromoting,
-                    onClick = { if (!isPromoting) promotingUser = null }
-                ) { Text(stringResource(Res.string.cancel)) }
-            },
+        JobMessageDialog(
+            title = stringResource(Res.string.management_promote_user_title),
+            message = stringResource(Res.string.management_promote_user_confirmation, user.fullName),
+            confirmText = stringResource(Res.string.management_promote_user),
+            onConfirm = { onPromote(user) },
+            dismissText = stringResource(Res.string.cancel),
+            onDismiss = { promotingUser = null },
+            onCompleted = { promotingUser = null },
         )
     }
 

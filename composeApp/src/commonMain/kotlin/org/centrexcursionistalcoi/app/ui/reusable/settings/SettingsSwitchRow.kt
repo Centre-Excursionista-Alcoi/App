@@ -1,6 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.settings
 
-import androidx.compose.material3.Switch
+import com.mohamedrejeb.calf.ui.toggle.AdaptiveSwitch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 
@@ -19,7 +19,7 @@ fun SettingsSwitchRow(
         icon = icon,
         contentDescription = contentDescription,
         trailingContent = {
-            Switch(checked, onCheckedChange)
+            AdaptiveSwitch(checked, onCheckedChange)
         },
         onClick = { onCheckedChange(!checked) }
     )

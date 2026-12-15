@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import cea_app.composeapp.generated.resources.space_lending_refund_not_online
 import cea_app.composeapp.generated.resources.space_lending_refund_rejected
 import cea_app.composeapp.generated.resources.space_lending_refund_confirm
@@ -455,54 +456,44 @@ fun SpaceLendingDetailsScreen(
             )
         }
         if (showUndoPaymentConfirmation) {
-            AlertDialog(
-                onDismissRequest = { showUndoPaymentConfirmation = false },
-                text = { Text(stringResource(Res.string.space_lending_payment_undo_confirm)) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        showUndoPaymentConfirmation = false
-                        model.undoPayment()
-                    }) { Text(stringResource(Res.string.space_lending_payment_undo)) }
+            MessageDialog(
+                title = stringResource(Res.string.space_lending_payment_undo),
+                message = stringResource(Res.string.space_lending_payment_undo_confirm),
+                confirmText = stringResource(Res.string.space_lending_payment_undo),
+                onConfirm = {
+                    showUndoPaymentConfirmation = false
+                    model.undoPayment()
                 },
-                dismissButton = {
-                    TextButton(onClick = { showUndoPaymentConfirmation = false }) {
-                        Text(stringResource(Res.string.space_lending_dismiss))
-                    }
-                },
+                dismissText = stringResource(Res.string.space_lending_dismiss),
+                onDismiss = { showUndoPaymentConfirmation = false },
             )
         }
         if (showRefundConfirmation) {
-            AlertDialog(
-                onDismissRequest = { showRefundConfirmation = false },
-                text = { Text(stringResource(Res.string.space_lending_refund_confirm)) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        showRefundConfirmation = false
-                        model.refundOnline()
-                    }) { Text(stringResource(Res.string.space_lending_refund_online)) }
+            MessageDialog(
+                title = stringResource(Res.string.space_lending_refund_online),
+                message = stringResource(Res.string.space_lending_refund_confirm),
+                confirmText = stringResource(Res.string.space_lending_refund_online),
+                onConfirm = {
+                    showRefundConfirmation = false
+                    model.refundOnline()
                 },
-                dismissButton = {
-                    TextButton(onClick = { showRefundConfirmation = false }) {
-                        Text(stringResource(Res.string.space_lending_dismiss))
-                    }
-                },
+                dismissText = stringResource(Res.string.space_lending_dismiss),
+                onDismiss = { showRefundConfirmation = false },
+                destructive = true,
             )
         }
         if (showCancelConfirmation) {
-            AlertDialog(
-                onDismissRequest = { showCancelConfirmation = false },
-                text = { Text(stringResource(Res.string.space_lending_cancel_confirm)) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        showCancelConfirmation = false
-                        model.cancel()
-                    }) { Text(stringResource(Res.string.space_lending_cancel)) }
+            MessageDialog(
+                title = stringResource(Res.string.space_lending_cancel),
+                message = stringResource(Res.string.space_lending_cancel_confirm),
+                confirmText = stringResource(Res.string.space_lending_cancel),
+                onConfirm = {
+                    showCancelConfirmation = false
+                    model.cancel()
                 },
-                dismissButton = {
-                    TextButton(onClick = { showCancelConfirmation = false }) {
-                        Text(stringResource(Res.string.space_lending_dismiss))
-                    }
-                },
+                dismissText = stringResource(Res.string.space_lending_dismiss),
+                onDismiss = { showCancelConfirmation = false },
+                destructive = true,
             )
         }
         if (showAttendeesDialog) {

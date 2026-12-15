@@ -71,49 +71,65 @@ fun DeleteDialog(
 ) {
     var reason by remember { mutableStateOf("") }
 
-    var isLoading by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = { if (!isLoading) onDismissRequested() },
-        title = { Text(title) },
-        text = {
-            Column {
-                Text(message)
+    val start = {
+        onDelete(
+            object : DeleteDialogContext {
+                override val reason: String? = reason.takeIf { showReasonField }
 
-                if (showReasonField) {
-                    OutlinedTextField(
-                        value = reason,
-                        onValueChange = { reason = it },
-                        label = { Text(stringResource(Res.string.delete_dialog_reason).optional()) },
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-                    )
+                override fun dismiss() {
+                    onDismissRequested()
                 }
             }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = !isLoading,
-                onClick = {
-                    isLoading = true
-                    onDelete(
-                        object : DeleteDialogContext {
-                            override val reason: String? = reason.takeIf { showReasonField }
+        )
+    }
 
-                            override fun dismiss() {
-                                onDismissRequested()
-                            }
-                        }
-                    ).invokeOnCompletion { isLoading = false }
+    if (showReasonField) {
+        // The reason needs a text field, which Calf's native alerts can't hold
+        var isLoading by remember { mutableStateOf(false) }
+        if (isLoading) {
+            // Nothing can be done while deleting
+            LoadingDialog()
+        } else {
+            AlertDialog(
+                onDismissRequest = onDismissRequested,
+                title = { Text(title) },
+                text = {
+                    Column {
+                        Text(message)
+
+                        OutlinedTextField(
+                            value = reason,
+                            onValueChange = { reason = it },
+                            label = { Text(stringResource(Res.string.delete_dialog_reason).optional()) },
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                        )
+                    }
                 },
-                colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error
-                )
-            ) { Text(buttonText) }
-        },
-        dismissButton = {
-            TextButton(
-                enabled = !isLoading,
-                onClick = { onDismissRequested() }
-            ) { Text(stringResource(Res.string.close)) }
-        },
-    )
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            isLoading = true
+                            start().invokeOnCompletion { isLoading = false }
+                        },
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        )
+                    ) { Text(buttonText) }
+                },
+                dismissButton = {
+                    TextButton(onClick = onDismissRequested) { Text(stringResource(Res.string.close)) }
+                },
+            )
+        }
+    } else {
+        JobMessageDialog(
+            title = title,
+            message = message,
+            confirmText = buttonText,
+            onConfirm = start,
+            dismissText = stringResource(Res.string.close),
+            onDismiss = onDismissRequested,
+            destructive = true,
+        )
+    }
 }
