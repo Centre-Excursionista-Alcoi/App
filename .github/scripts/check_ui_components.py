@@ -28,6 +28,7 @@ ADAPTERS = {
     "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/reusable/buttons/AppButtons.kt",
     "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/icons/AppIcon.kt",
     "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/dialog/MessageDialog.kt",
+    "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/reusable/form/AppSelectionControls.kt",
 }
 
 IGNORE = "ui-check:ignore"
@@ -62,6 +63,9 @@ RULES = [
      "AdaptiveDatePicker / rememberAdaptiveDatePickerState (com.mohamedrejeb.calf.ui.datepicker)"),
     (call("DateRangePicker", "rememberDateRangePickerState"), "Material date range picker",
      "AdaptiveDateRangePicker / rememberAdaptiveDateRangePickerState (com.mohamedrejeb.calf.ui.datepicker)"),
+    (call("Checkbox", "TriStateCheckbox"), "Material Checkbox",
+     "AppCheckbox (a tick: consent, a choice in a list), or FormSwitchRow if it is a setting that is on or off"),
+    (call("RadioButton"), "Material RadioButton", "AppRadioButton"),
     (re.compile(r"(?<![A-Za-z0-9_])clickable\s*[({]"), "Modifier.clickable",
      "Modifier.adaptiveClickable (com.mohamedrejeb.calf.ui.gesture); selectable/toggleable keep their semantics"),
 ]

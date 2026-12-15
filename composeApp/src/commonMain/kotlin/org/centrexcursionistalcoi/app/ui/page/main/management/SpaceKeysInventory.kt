@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppCheckbox
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
@@ -191,7 +191,7 @@ private fun SpaceKeyTypeDialog(
                 )
                 for (space in spaces) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
-                        Checkbox(
+                        AppCheckbox(
                             checked = space.id in maximums,
                             onCheckedChange = { checked ->
                                 maximums = if (checked) maximums + (space.id to "1") else maximums - space.id

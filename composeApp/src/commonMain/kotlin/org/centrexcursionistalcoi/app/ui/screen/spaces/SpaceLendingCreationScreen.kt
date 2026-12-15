@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppCheckbox
 import com.mohamedrejeb.calf.ui.datepicker.rememberAdaptiveDateRangePickerState
 import com.mohamedrejeb.calf.ui.datepicker.AdaptiveDateRangePicker
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -226,7 +226,7 @@ fun SpaceLendingCreationScreen(
                     Text(conditions)
                     if (!model.isEditing) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
-                            Checkbox(checked = acceptedConditions, onCheckedChange = model::setAcceptedConditions)
+                            AppCheckbox(checked = acceptedConditions, onCheckedChange = model::setAcceptedConditions)
                             Text(stringResource(Res.string.space_lending_accept_conditions))
                         }
                     }

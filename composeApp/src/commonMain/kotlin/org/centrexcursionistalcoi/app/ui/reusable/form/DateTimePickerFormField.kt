@@ -173,7 +173,7 @@ private fun DateTimePickerDialog(
                         text = {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (!requireTime) {
-                                    Checkbox(
+                                    AppCheckbox(
                                         checked = includeTime,
                                         onCheckedChange = { checked ->
                                             includeTime = checked

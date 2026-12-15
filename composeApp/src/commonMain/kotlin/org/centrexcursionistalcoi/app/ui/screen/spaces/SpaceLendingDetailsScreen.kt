@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppRadioButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
@@ -91,7 +92,6 @@ import cea_app.composeapp.generated.resources.manual_payment_method_transfer
 import cea_app.composeapp.generated.resources.payment_audit_event_manual_payment_set
 import cea_app.composeapp.generated.resources.payment_audit_event_manual_payment_undone
 import org.centrexcursionistalcoi.app.data.ManualPaymentMethod
-import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
 import cea_app.composeapp.generated.resources.space_lending_payment_proof
@@ -529,7 +529,7 @@ private fun MarkPaidDialog(
                             .fillMaxWidth()
                             .selectable(selected = method == option, role = Role.RadioButton, onClick = { method = option }),
                     ) {
-                        RadioButton(selected = method == option, onClick = null)
+                        AppRadioButton(selected = method == option, onClick = null)
                         Text(option.label(), modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp))
                     }
                 }
