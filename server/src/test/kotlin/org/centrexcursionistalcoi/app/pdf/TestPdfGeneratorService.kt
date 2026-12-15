@@ -14,7 +14,7 @@ import org.centrexcursionistalcoi.app.data.ZonedDateTime
 import org.centrexcursionistalcoi.app.test.FakeUser
 import org.centrexcursionistalcoi.app.utils.Zero
 import org.centrexcursionistalcoi.app.utils.toUuid
-import org.junit.Assume
+import org.junit.jupiter.api.Assumptions
 import java.io.File
 import kotlin.test.Test
 import kotlin.time.Clock
@@ -27,7 +27,7 @@ class TestPdfGeneratorService {
 
     @Test
     fun generate() {
-        Assume.assumeTrue(shouldRun)
+        Assumptions.assumeTrue(shouldRun)
 
         val departmentImageFileId = "71eafe26-0c06-4f5b-a534-960e2901bb02".toUuid()
         val department = Department(

@@ -138,7 +138,8 @@ dependencies {
     testImplementation(libs.ktor.client.resources)
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
-    testImplementation(libs.bundles.testcontainers)
+    testImplementation(libs.zonky.embeddedPostgres)
+    testImplementation(platform(libs.zonky.postgresBinariesBom))
 }
 
 fun Manifest.configureAppManifest() {

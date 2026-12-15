@@ -1,33 +1,27 @@
 package org.centrexcursionistalcoi.app.database
 
+import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import java.sql.Connection
 import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
-import org.testcontainers.containers.PostgreSQLContainer
 
 /**
+ * Runs against a real PostgreSQL (embedded binaries, no Docker needed), started fresh for each test.
  * Heavy test, use only when strictly necessary.
  */
 abstract class PostgresTestBase {
-    private val postgres = PostgreSQLContainer<Nothing>("postgres:17").apply {
-        withDatabaseName("testdb")
-        withUsername("test")
-        withPassword("test")
-        withReuse(true) // speeds up subsequent test runs
-    }
+    private var postgres: EmbeddedPostgres? = null
 
     @BeforeEach
     fun setup() {
-        println("Starting PostgreSQL container for tests...")
-        postgres.start()
+        val postgres = EmbeddedPostgres.builder().start().also { this.postgres = it }
 
-        println("Connecting to PostgreSQL database at ${postgres.jdbcUrl}...")
         Database.initializeConnection(
-            url = postgres.jdbcUrl,
+            url = postgres.getJdbcUrl("postgres", "postgres"),
             driver = "org.postgresql.Driver",
-            username = postgres.username,
-            password = postgres.password
+            username = "postgres",
+            password = "postgres"
         )
 
         // Optional: ensure Exposed uses transactions automatically
@@ -36,9 +30,8 @@ abstract class PostgresTestBase {
 
     @AfterEach
     fun teardown() {
-        println("Clearing database...")
         Database.clear()
-        println("Stopping PostgreSQL container...")
-        postgres.stop()
+        postgres?.close()
+        postgres = null
     }
 }
