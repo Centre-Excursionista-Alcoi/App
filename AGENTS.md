@@ -547,11 +547,12 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   with its Cupertino eye on iOS, and the autofill semantics), never `OutlinedSecureTextField`. Calf has no adaptive text
   field, so the look is ours: Material's outlined field on Android/desktop, and on iOS (`usesCupertinoIcons`) a filled rounded
   field with no outline or underline, a ✕ clear button while it is focused and has text (not when `readOnly`, or when the caller
-  gives a `trailingIcon`), and a red border in error. The label still floats on iOS so a form keeps its layout, and it is
+  gives a `trailingIcon`), and a red-tinted fill in error (a border would wrap the supporting text too). The label still floats on iOS so a form keeps its layout, and it is
   still Compose text input, not an embedded `UITextField` (focus, IME and selection are worse through `UIKitView`). The
   tap-to-open fields (dropdowns, pickers, autocomplete) are `readOnly` `AppTextField`s too. They take Material's parameters
   minus `shape` and `colors`: if a field needs another look, change it there or add a parameter, don't restyle it at the call
-  site. A `return@OutlinedTextField` label in an `onValueChange` is now `return@AppTextField`. It can't be previewed off iOS.
+  site. A `return@OutlinedTextField` label in an `onValueChange` is now `return@AppTextField`. The iOS look is in private `Cupertino*` composables that don't check the platform, so `AppTextField_Cupertino_Preview`
+  shows it on any target (the other previews of screens always show Material).
 - **A PR check warns when new code skips these components** (`.github/workflows/ui-components.yml`, which runs
   `.github/scripts/check_ui_components.py`): it annotates the lines a PR *adds* that call Material's `Button`,
   `OutlinedButton`, `TextButton`, `IconButton`, `Icon`, `AlertDialog`, `ModalBottomSheet`, `Switch`,
