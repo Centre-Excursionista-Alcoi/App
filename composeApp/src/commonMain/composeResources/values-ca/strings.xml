@@ -867,4 +867,10 @@
     <string name="management_spaces_coordinates_hint">Indica latitud i longitud, o cap.</string>
     <string name="management_spaces_altitude">Altitud (m)</string>
     <string name="management_spaces_photos">Fotos de l'interior</string>
+    <string name="reset_password_title">Establix una nova contrasenya</string>
+    <string name="reset_password_message">Tria una nova contrasenya per al teu compte. Ha de tindre almenys 8 caràcters, amb majúscules, minúscules i un número.</string>
+    <string name="reset_password_action">Canviar contrasenya</string>
+    <string name="reset_password_error_mismatch">Les dos contrasenyes no coincidixen.</string>
+    <string name="reset_password_error_expired">Aquest enllaç ha caducat. Demana'n un de nou des de "No pots iniciar sessió?".</string>
+    <string name="reset_password_error_invalid">Aquest enllaç no és vàlid. Demana'n un de nou des de "No pots iniciar sessió?".</string>
 </resources>
