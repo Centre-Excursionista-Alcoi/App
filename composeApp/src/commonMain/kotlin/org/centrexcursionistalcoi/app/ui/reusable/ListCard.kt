@@ -1,6 +1,5 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -39,7 +38,6 @@ import cea_app.composeapp.generated.resources.status_loading
 import kotlinx.coroutines.Job
 import org.centrexcursionistalcoi.app.data.ImageFileContainer
 import org.centrexcursionistalcoi.app.data.rememberImageFile
-import org.centrexcursionistalcoi.app.nav.LocalTransitionContext
 import org.centrexcursionistalcoi.app.ui.data.DialogContext
 import org.centrexcursionistalcoi.app.ui.data.DialogContextImpl
 import org.centrexcursionistalcoi.app.ui.data.IconAction
@@ -50,7 +48,7 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> ListCard(
     list: List<T>?,
@@ -58,7 +56,6 @@ fun <T> ListCard(
     emptyTextResource: StringResource,
     displayName: (T) -> String,
     modifier: Modifier = Modifier,
-    sharedContentStateKey: ((T) -> String)? = null,
     highlight: ((T) -> Boolean)? = null,
     onCreate: (() -> Unit)? = null,
     onEditRequested: ((T) -> Unit)? = null,
@@ -71,9 +68,6 @@ fun <T> ListCard(
     fileContainerProvider: ((T) -> ImageFileContainer)? = null,
     onClick: ((T) -> Unit)? = null,
 ) {
-    // Null when the screen is not shown by a Navigation 3 NavDisplay (calf-navigation has no shared elements)
-    val transitionContext = LocalTransitionContext.current
-
     var deleting by remember { mutableStateOf<T?>(null) }
     if (onDelete != null) {
         deleting?.let { item ->
@@ -138,21 +132,7 @@ fun <T> ListCard(
                 )
                 ListItem(
                     headlineContent = {
-                        if (sharedContentStateKey != null && transitionContext != null) {
-                            val (sharedTransitionScope, animatedContentScope) = transitionContext
-                            with(sharedTransitionScope) {
-                                Text(
-                                    text = displayName(item),
-                                    modifier = Modifier
-                                        .sharedBounds(
-                                            sharedContentState = sharedTransitionScope.rememberSharedContentState(sharedContentStateKey(item)),
-                                            animatedVisibilityScope = animatedContentScope
-                                        )
-                                )
-                            }
-                        } else {
-                            Text(displayName(item))
-                        }
+                        Text(displayName(item))
                     },
                     supportingContent = if (supportingContent != null) {
                         { supportingContent(item) }

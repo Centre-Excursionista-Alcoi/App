@@ -78,7 +78,6 @@ import org.centrexcursionistalcoi.app.data.ReferencedLending
 import org.centrexcursionistalcoi.app.data.rememberImageFile
 import org.centrexcursionistalcoi.app.response.ProfileResponse
 import org.centrexcursionistalcoi.app.hasFeature
-import org.centrexcursionistalcoi.app.ui.animation.sharedBounds
 import org.centrexcursionistalcoi.app.ui.icons.material.CalendarEndOutline
 import org.centrexcursionistalcoi.app.ui.icons.material.CalendarStartOutline
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Add
@@ -403,7 +402,7 @@ fun LendingItem_Small(
                 AsyncByteImage(
                     bytes = imageFile,
                     contentDescription = type.displayName,
-                    modifier = Modifier.fillMaxSize().sharedBounds("type-${type.id}-image"),
+                    modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
                 )
             }
@@ -414,7 +413,7 @@ fun LendingItem_Small(
                     Text(
                         text = type.displayName,
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.sharedBounds("type-${type.id}-display-name").weight(1f),
+                        modifier = Modifier.weight(1f),
                     )
                     Badge(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -547,7 +546,7 @@ fun LendingItem_Large(
             AsyncByteImage(
                 bytes = imageFile,
                 contentDescription = type.displayName,
-                modifier = Modifier.fillMaxSize().sharedBounds("type-${type.id}-image"),
+                modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,
             )
         }
@@ -555,7 +554,7 @@ fun LendingItem_Large(
             Text(
                 text = type.displayName,
                 style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.sharedBounds("type-${type.id}-display-name").weight(1f),
+                modifier = Modifier.weight(1f),
             )
             Badge(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
