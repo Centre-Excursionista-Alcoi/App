@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -98,7 +98,7 @@ fun EventItem(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(MaterialSymbols.Distance, stringResource(Res.string.event_place))
+                AppIcon(MaterialSymbols.Distance, stringResource(Res.string.event_place))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = event.place,
@@ -256,7 +256,7 @@ private fun EventQualificationRequirements(requirements: List<EventRequirement>)
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
         ) {
-            Icon(
+            AppIcon(
                 imageVector = if (requirement.isMet) MaterialSymbols.CheckCircle else MaterialSymbols.Close,
                 contentDescription = null,
                 tint = color,

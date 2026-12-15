@@ -1,7 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.data
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -36,7 +36,7 @@ data class IconAction(
                 enabled = enabled,
                 onClick = onClick,
             ) {
-                Icon(icon, contentDescription = contentDescription)
+                AppIcon(icon, contentDescription = contentDescription)
             }
         }
     }

@@ -1,8 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.components
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
@@ -25,7 +25,7 @@ fun IconWithBackground(
     contentColor: Color = contentColorFor(backgroundColor)
 ) {
     Surface(modifier = modifier, color = backgroundColor, contentColor = contentColor, shape = CircleShape) {
-        Icon(icon, contentDescription, modifier = Modifier.padding(8.dp))
+        AppIcon(icon, contentDescription, modifier = Modifier.padding(8.dp))
     }
 }
 

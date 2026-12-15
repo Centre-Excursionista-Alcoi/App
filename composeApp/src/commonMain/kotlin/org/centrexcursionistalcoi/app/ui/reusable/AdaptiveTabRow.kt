@@ -1,11 +1,11 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Badge
-import androidx.compose.material3.Icon
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
@@ -56,7 +56,7 @@ data class TabData(
             icon = {
                 ConditionalBadge(badgeText) {
                     AnimatedContent(selected) {
-                        Icon(
+                        AppIcon(
                             imageVector = if (it) filledIcon!! else icon!!,
                             contentDescription = contentDescription
                         )

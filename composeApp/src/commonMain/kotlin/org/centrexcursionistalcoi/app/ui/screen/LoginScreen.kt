@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -19,7 +20,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -365,7 +365,7 @@ private fun AuthScreen_Form(
             ),
         ) {
             Row(modifier = Modifier.fillMaxWidth()) {
-                Icon(imageVector = MaterialSymbols.Error, contentDescription = null, modifier = Modifier.padding(8.dp))
+                AppIcon(imageVector = MaterialSymbols.Error, contentDescription = null, modifier = Modifier.padding(8.dp))
 
                 val serverException = error as? ServerException
                 val message = if (serverException != null) {
@@ -490,7 +490,7 @@ private fun AuthScreen_Login(
                 onClick = onBrowserLoginRequest,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             ) {
-                Icon(MaterialSymbols.Passkey, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                AppIcon(MaterialSymbols.Passkey, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
                 Text(stringResource(Res.string.login_browser_action))
             }
             Text(
@@ -506,7 +506,7 @@ private fun AuthScreen_Login(
                 onClick = onSavedCredentialRequest,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             ) {
-                Icon(MaterialSymbols.Passkey, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                AppIcon(MaterialSymbols.Passkey, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
                 Text(stringResource(Res.string.login_saved_credential_action))
             }
             Text(

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -26,7 +27,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
@@ -213,7 +213,7 @@ private class NavigationItem(
             targetState = isSelected,
             transitionSpec = { fadeIn() togetherWith fadeOut() },
         ) { selected ->
-            Icon(
+            AppIcon(
                 if (selected) filledIcon else icon,
                 stringResource(label)
             )
@@ -457,12 +457,12 @@ private fun MainScreenContent(
                                     AdaptiveIconButton(
                                         onClick = onSettingsRequested
                                     ) {
-                                        Icon(MaterialSymbols.Settings, stringResource(Res.string.settings))
+                                        AppIcon(MaterialSymbols.Settings, stringResource(Res.string.settings))
                                     }
                                     AdaptiveIconButton(
                                         onClick = { showingLogoutDialog = true }
                                     ) {
-                                        Icon(MaterialSymbols.Logout, stringResource(Res.string.logout))
+                                        AppIcon(MaterialSymbols.Logout, stringResource(Res.string.logout))
                                     }
                                 }
 
@@ -513,7 +513,7 @@ private fun MainScreenContent(
                 ExtendedFloatingActionButton(
                     onClick = { onShoppingListConfirmed(shoppingList) },
                 ) {
-                    Icon(
+                    AppIcon(
                         imageVector = MaterialSymbols.Receipt,
                         contentDescription = stringResource(Res.string.shopping_list_view)
                     )
@@ -534,7 +534,7 @@ private fun MainScreenContent(
                 FloatingActionButton(
                     onClick = onCreateMemoryRequested,
                 ) {
-                    Icon(
+                    AppIcon(
                         imageVector = MaterialSymbols.Add,
                         contentDescription = stringResource(Res.string.memory_create)
                     )
@@ -778,7 +778,7 @@ private fun ColumnScope.NavigationRailItems(
         NavigationRailItem(
             selected = false,
             onClick = onSettingsRequested,
-            icon = { Icon(MaterialSymbols.Settings, stringResource(Res.string.settings)) }
+            icon = { AppIcon(MaterialSymbols.Settings, stringResource(Res.string.settings)) }
         )
     }
     TooltipBox(
@@ -791,7 +791,7 @@ private fun ColumnScope.NavigationRailItems(
         NavigationRailItem(
             selected = false,
             onClick = onLogoutRequested,
-            icon = { Icon(MaterialSymbols.Logout, stringResource(Res.string.logout)) }
+            icon = { AppIcon(MaterialSymbols.Logout, stringResource(Res.string.logout)) }
         )
     }
     TooltipBox(
@@ -805,7 +805,7 @@ private fun ColumnScope.NavigationRailItems(
             selected = false,
             enabled = !isSyncing,
             onClick = onSyncRequested,
-            icon = { Icon(MaterialSymbols.Sync, stringResource(Res.string.force_sync)) }
+            icon = { AppIcon(MaterialSymbols.Sync, stringResource(Res.string.force_sync)) }
         )
     }
 }

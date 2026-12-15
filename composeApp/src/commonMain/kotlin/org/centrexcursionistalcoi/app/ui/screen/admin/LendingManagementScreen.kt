@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.admin
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import com.mohamedrejeb.calf.ui.progress.AdaptiveCircularProgressIndicator
 import org.centrexcursionistalcoi.app.ui.dialog.JobMessageDialog
@@ -25,7 +26,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -289,7 +289,7 @@ private fun LendingManagementScreen(
                         AdaptiveIconButton(
                             onClick = { showingDeleteConfirmation = true },
                         ) {
-                            Icon(MaterialSymbols.Delete, stringResource(Res.string.lending_details_delete))
+                            AppIcon(MaterialSymbols.Delete, stringResource(Res.string.lending_details_delete))
                         }
                     }
                     val isComplete = status == Lending.Status.MEMORY_SUBMITTED
@@ -301,7 +301,7 @@ private fun LendingManagementScreen(
                                 PlainTooltip { Text(stringResource(Res.string.lending_details_complete)) }
                             },
                         ) {
-                            Icon(
+                            AppIcon(
                                 imageVector = MaterialSymbols.CheckCircle,
                                 contentDescription = stringResource(Res.string.lending_details_complete),
                                 tint = Color(0xFF58F158),
@@ -350,7 +350,7 @@ fun LazyListScope.lendingManagementScreenContent(
                         onConfirmRequest().invokeOnCompletion { isConfirming = false }
                     },
                 ) {
-                    Icon(MaterialSymbols.Check, stringResource(Res.string.confirm))
+                    AppIcon(MaterialSymbols.Check, stringResource(Res.string.confirm))
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(Res.string.confirm))
                 }
@@ -460,7 +460,7 @@ private fun LendingPickupReturnScreen(
                             }
                         },
                     ) {
-                        Icon(MaterialSymbols.QrCodeScanner, null)
+                        AppIcon(MaterialSymbols.QrCodeScanner, null)
                     }
                     TooltipBox(
                         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Left),
@@ -472,7 +472,7 @@ private fun LendingPickupReturnScreen(
                         AdaptiveIconButton(
                             onClick = { showingDeleteConfirmation = true },
                         ) {
-                            Icon(MaterialSymbols.Delete, stringResource(Res.string.lending_details_delete))
+                            AppIcon(MaterialSymbols.Delete, stringResource(Res.string.lending_details_delete))
                         }
                     }
                 },
@@ -554,7 +554,7 @@ private fun AnimatedVisibilityScope.LendingFAB(
                     }
                 }
             ) {
-                Icon(
+                AppIcon(
                     MaterialSymbols.Check,
                     stringResource(Res.string.management_pickup_screen_confirm),
                     Modifier.sharedBounds(rememberSharedContentState("icon"), this@LendingFAB),
@@ -576,7 +576,7 @@ private fun AnimatedVisibilityScope.LendingFAB(
                     modifier = Modifier.sharedBounds(rememberSharedContentState("fab"), this@LendingFAB),
                     onClick = { showingSkipWarning = true }
                 ) {
-                    Icon(
+                    AppIcon(
                         MaterialSymbols.KeyboardDoubleArrowRight,
                         stringResource(Res.string.management_pickup_screen_skip),
                         Modifier.sharedBounds(rememberSharedContentState("icon"), this@LendingFAB),
@@ -616,7 +616,7 @@ private fun GeneralLendingDetailsExtra(
                 }
             }
         ) {
-            Icon(MaterialSymbols.ContactPhone, stringResource(Res.string.lending_details_copy_number))
+            AppIcon(MaterialSymbols.ContactPhone, stringResource(Res.string.lending_details_copy_number))
             Text(stringResource(Res.string.lending_details_copy_number), Modifier.weight(1f).padding(start = 8.dp))
         }
         OutlinedButton(
@@ -625,7 +625,7 @@ private fun GeneralLendingDetailsExtra(
                 uriHandler.openUri("mailto:${lending.user.email}")
             }
         ) {
-            Icon(MaterialSymbols.Mail, stringResource(Res.string.lending_details_email))
+            AppIcon(MaterialSymbols.Mail, stringResource(Res.string.lending_details_email))
             Text(stringResource(Res.string.lending_details_email), Modifier.weight(1f).padding(start = 8.dp))
         }
     }
@@ -646,7 +646,7 @@ private fun GeneralLendingDetailsExtra(
                 uriHandler.openUri("tel:$internationalPhone")
             }
         ) {
-            Icon(MaterialSymbols.Call, stringResource(Res.string.lending_details_call_user))
+            AppIcon(MaterialSymbols.Call, stringResource(Res.string.lending_details_call_user))
             Text(stringResource(Res.string.lending_details_call_user), Modifier.weight(1f).padding(start = 8.dp))
         }
         if (isMobilePhone) {
@@ -656,7 +656,7 @@ private fun GeneralLendingDetailsExtra(
                     uriHandler.openUri("https://wa.me/$internationalPhone")
                 }
             ) {
-                Icon(BrandIcons.Whatsapp, stringResource(Res.string.lending_details_whatsapp))
+                AppIcon(BrandIcons.Whatsapp, stringResource(Res.string.lending_details_whatsapp))
                 Text(stringResource(Res.string.lending_details_whatsapp), Modifier.weight(1f).padding(start = 8.dp))
             }
         }
@@ -717,7 +717,7 @@ private fun LendingPickupReturnContent(
             Row(
                 modifier = Modifier.fillMaxWidth().padding(12.dp)
             ) {
-                Icon(
+                AppIcon(
                     MaterialSymbols.Nfc,
                     contentDescription = null,
                     modifier = Modifier
@@ -799,7 +799,7 @@ private fun ScanItemListItem(
                 .padding(vertical = 8.dp)
                 .padding(end = 8.dp, start = 12.dp)
         )
-        Icon(
+        AppIcon(
             imageVector = if (scanned) {
                 MaterialSymbols.CheckCircle
             } else if (dismissed) {

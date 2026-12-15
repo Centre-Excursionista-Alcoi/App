@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -186,7 +186,7 @@ fun HomePage(
                         modifier = Modifier.weight(1f).padding(end = 4.dp),
                         onClick = onNotificationPermissionDenyRequest,
                     ) {
-                        Icon(MaterialSymbols.Close, stringResource(Res.string.permission_deny))
+                        AppIcon(MaterialSymbols.Close, stringResource(Res.string.permission_deny))
                         Spacer(Modifier.width(4.dp))
                         Text(stringResource(Res.string.permission_deny))
                     }
@@ -195,7 +195,7 @@ fun HomePage(
                             modifier = Modifier.weight(1f).padding(start = 4.dp),
                             onClick = { permissionHelper.openSettings() },
                         ) {
-                            Icon(MaterialSymbols.Settings, stringResource(Res.string.permission_settings))
+                            AppIcon(MaterialSymbols.Settings, stringResource(Res.string.permission_settings))
                             Spacer(Modifier.width(4.dp))
                             Text(stringResource(Res.string.permission_settings))
                         }
@@ -204,7 +204,7 @@ fun HomePage(
                             modifier = Modifier.weight(1f).padding(start = 4.dp),
                             onClick = onNotificationPermissionRequest,
                         ) {
-                            Icon(MaterialSymbols.Security, stringResource(Res.string.permission_grant))
+                            AppIcon(MaterialSymbols.Security, stringResource(Res.string.permission_grant))
                             Spacer(Modifier.width(4.dp))
                             Text(stringResource(Res.string.permission_grant))
                         }

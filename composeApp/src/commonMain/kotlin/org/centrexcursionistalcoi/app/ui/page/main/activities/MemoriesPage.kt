@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.activities
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Badge
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -130,7 +130,7 @@ fun MemoryCard(memory: ReferencedMemory, onEditRequest: (() -> Unit)? = null) {
         val from = memory.from.toStringCompact()
         val to = memory.to.toStringCompact()
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).padding(top = 4.dp)) {
-            Icon(
+            AppIcon(
                 imageVector = MaterialSymbols.CalendarStartOutline,
                 contentDescription = stringResource(Res.string.memory_from),
                 modifier = Modifier.padding(end = 8.dp)
@@ -141,7 +141,7 @@ fun MemoryCard(memory: ReferencedMemory, onEditRequest: (() -> Unit)? = null) {
                 modifier = Modifier.weight(1f)
             )
 
-            Icon(
+            AppIcon(
                 imageVector = MaterialSymbols.CalendarEndOutline,
                 contentDescription = stringResource(Res.string.memory_to),
                 modifier = Modifier.padding(horizontal = 8.dp)
@@ -154,7 +154,7 @@ fun MemoryCard(memory: ReferencedMemory, onEditRequest: (() -> Unit)? = null) {
         }
         memory.place?.let { place ->
             Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
-                Icon(
+                AppIcon(
                     imageVector = MaterialSymbols.Location,
                     contentDescription = stringResource(Res.string.memory_place),
                     modifier = Modifier.padding(end = 8.dp)

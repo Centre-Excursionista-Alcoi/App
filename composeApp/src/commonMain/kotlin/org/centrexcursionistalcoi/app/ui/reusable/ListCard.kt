@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
@@ -13,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -117,7 +117,7 @@ fun <T> ListCard(
             onCreate?.let { create ->
                 AdaptiveIconButton(
                     onClick = create
-                ) { Icon(MaterialSymbols.Add, stringResource(Res.string.create)) }
+                ) { AppIcon(MaterialSymbols.Add, stringResource(Res.string.create)) }
             }
         }
         if (list == null) {
@@ -141,7 +141,7 @@ fun <T> ListCard(
                                 AdaptiveIconButton(
                                     onClick = { deleting = item }
                                 ) {
-                                    Icon(MaterialSymbols.Delete, stringResource(Res.string.delete))
+                                    AppIcon(MaterialSymbols.Delete, stringResource(Res.string.delete))
                                 }
                             }
                             if (trailingContent != null) {

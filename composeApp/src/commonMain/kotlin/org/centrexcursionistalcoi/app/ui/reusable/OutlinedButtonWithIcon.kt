@@ -1,8 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +25,7 @@ fun OutlinedButtonWithIcon(
         modifier = modifier,
         onClick = onClick,
     ) {
-        Icon(icon, contentDescription)
+        AppIcon(icon, contentDescription)
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = text,

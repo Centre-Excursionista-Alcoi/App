@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,7 +82,7 @@ fun PostItem(post: ReferencedPost) {
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).clickable { uriHandler.openUri(link) },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(MaterialSymbols.Link, null, tint = Color(0xff267ae8))
+                    AppIcon(MaterialSymbols.Link, null, tint = Color(0xff267ae8))
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = link,
@@ -123,7 +123,7 @@ fun PostItem(post: ReferencedPost) {
                                         modifier = Modifier.align(Alignment.TopStart).padding(8.dp).zIndex(1f),
                                         onClick = { showingDialog = false },
                                     ) {
-                                        Icon(
+                                        AppIcon(
                                             imageVector = MaterialSymbols.Close,
                                             contentDescription = stringResource(Res.string.close),
                                             tint = Color.White

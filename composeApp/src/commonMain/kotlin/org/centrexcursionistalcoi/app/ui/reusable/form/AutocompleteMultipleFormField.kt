@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -76,7 +77,7 @@ fun AutocompleteMultipleFormField(
                     onClick = { onEntryRemoved(entry) },
                     label = { Text(entry) },
                     trailingIcon = {
-                        Icon(
+                        AppIcon(
                             MaterialSymbols.Remove,
                             null,
                         )

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,7 +13,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -71,7 +71,7 @@ private fun LendingUserSignUpPage(
             TopAppBar(
                 navigationIcon = {
                     AdaptiveIconButton(onClick = onBackRequested) {
-                        Icon(imageVector = MaterialSymbols.ArrowBack, contentDescription = stringResource(Res.string.back))
+                        AppIcon(imageVector = MaterialSymbols.ArrowBack, contentDescription = stringResource(Res.string.back))
                     }
                 },
                 title = { Text(stringResource(Res.string.lending_signup_title)) },

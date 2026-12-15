@@ -480,6 +480,30 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   `field = MutableStateFlow(false)` on the next line (Kotlin 2.4), and assign through the property inside the class
   (`isWorking.value = true`). Don't write `private val _x = MutableStateFlow(...)` / `val x = _x.asStateFlow()` in new code
   (see `GlobalAsyncErrorHandler`, `SpaceLendingDetailsViewModel`).
+- **Icons: `ImageVector` is the type everywhere, and `AppIcon` draws it.** Icons are Material Symbols vectors in
+  `ui/icons/materialsymbols/` (`MaterialSymbols.Close`, ...; `ui/icons/material` and `ui/icons/mdi` hold the few that
+  Material Symbols lacks, `BrandIcons` the logos), and every API that takes an icon takes an `ImageVector`. **Draw them
+  with `AppIcon(imageVector, contentDescription, ...)` (`ui/icons/AppIcon.kt`), not `androidx.compose.material3.Icon`**:
+  on iOS (`usesCupertinoIcons`, an `expect` flag in `ui/platform`) it draws the icon's Cupertino glyph from Calf's
+  `calf-cupertino-icons` instead (a font of ~1300 SF-style glyphs, drawn with `CupertinoIcon`; they are codepoints, never
+  `ImageVector`s), at 20 dp centered in the usual 24 dp box. Every other platform, and any icon without a mapping, is
+  drawn as the vector, exactly like `Icon`. Keep `Icon` only where it takes something `AppIcon` doesn't (a `painter`, as in
+  `EventsListView`).
+  - **To have an icon show as Cupertino on iOS, add a pair to `cupertinoIconMappings`** in
+    `ui/icons/CupertinoIconMapping.kt`: `MaterialSymbols.Close to CupertinoIcons.xmark`. Both sides are real references,
+    so a renamed or removed icon fails to compile. Find the glyph by name in Calf's `CupertinoIcons` (it follows SF Symbols
+    naming, e.g. `house`/`houseFill`, `trash`, `gear`); check it exists and that the meaning matches, not just the shape.
+    The lookup is by `ImageVector.name`, which is **not always the file name** (`Person` is named `person`): that is why the
+    mapping references the vectors instead of strings, and why a **new icon must keep a name unique among all icons**
+    (`TestCupertinoIconMapping` fails when two mapped icons collide; it can't see unmapped ones, so a duplicate name on an
+    unmapped icon would silently get a mapped icon's glyph on iOS).
+  - **Map only the chrome**: navigation, actions, status and text formatting. Domain icons (hiking, solar, climate,
+    brand logos, the MDI power set...) have no Cupertino counterpart and stay vectors on every platform. Don't force a
+    loose match: an unmapped icon is fine, a misleading glyph is not. Filled/outlined pairs (`Home`/`HomeFilled`) are two
+    icons, so map each to its own glyph (`house`/`houseFill`), and do the same for a new filled twin.
+  - They can't be previewed off iOS (`@Preview` and the Android/desktop targets always draw the vectors): check a new
+    mapping in the iOS simulator. A mapped icon given a custom size with `Modifier.size(...)` resizes the box, not the
+    glyph.
 - **Apostrophes/quotes in `strings.xml` do NOT need Android-resource-style backslash escaping** in this
   Compose Multiplatform resources file — a bare `'` is correct. If you see a literal `\'` rendered on screen
   (rather than a clean apostrophe), that's exactly this mistake. There's already a cleanup script for a

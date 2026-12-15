@@ -1,11 +1,11 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -60,7 +60,7 @@ fun DepartmentPendingJoinRequest(
                     onDeny().invokeOnCompletion { isLoading = false }
                 }
             ) {
-                Icon(
+                AppIcon(
                     MaterialSymbols.Close,
                     stringResource(Res.string.management_department_join_request_deny),
                     tint = Color(0xFFE32C2C),
@@ -73,7 +73,7 @@ fun DepartmentPendingJoinRequest(
                     onApprove().invokeOnCompletion { isLoading = false }
                 }
             ) {
-                Icon(
+                AppIcon(
                     MaterialSymbols.Check,
                     stringResource(Res.string.management_department_join_request_approve),
                     tint = Color(0xff4caf50),

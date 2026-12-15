@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,7 +22,6 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Badge
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -190,7 +190,7 @@ fun ActivityMemoryEditor(
                             )
                         }
                     ) {
-                        Icon(
+                        AppIcon(
                             MaterialSymbols.Upload,
                             stringResource(Res.string.memory_editor_save)
                         )
@@ -362,7 +362,7 @@ fun MemoryEditor_Content(
                     onClick = { onMemberUsersChange(memberUsers - user) },
                     label = { Text(user.fullName) },
                     trailingIcon = {
-                        Icon(MaterialSymbols.Remove, stringResource(Res.string.remove))
+                        AppIcon(MaterialSymbols.Remove, stringResource(Res.string.remove))
                     },
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
@@ -453,7 +453,7 @@ fun MemoryEditor_Content(
                                 .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
+                            AppIcon(
                                 MaterialSymbols.Delete,
                                 stringResource(Res.string.memory_editor_previous_image_delete),
                                 tint = MaterialTheme.colorScheme.onErrorContainer
@@ -467,7 +467,7 @@ fun MemoryEditor_Content(
                                 .padding(4.dp)
                                 .clickable { onModifyRemovedPreviousImages(removedPreviousImages + uuid) }
                         ) {
-                            Icon(MaterialSymbols.Remove, stringResource(Res.string.remove))
+                            AppIcon(MaterialSymbols.Remove, stringResource(Res.string.remove))
                         }
                     }
 
@@ -492,7 +492,7 @@ fun MemoryEditor_Content(
                             .padding(4.dp)
                             .clickable { onImagesChange(images - file) }
                     ) {
-                        Icon(MaterialSymbols.Remove, stringResource(Res.string.remove))
+                        AppIcon(MaterialSymbols.Remove, stringResource(Res.string.remove))
                     }
 
                     AsyncImage(
@@ -510,7 +510,7 @@ fun MemoryEditor_Content(
             onClick = { imagePicker.launch() },
             enabled = !isSaving,
         ) {
-            Icon(MaterialSymbols.AttachFile, stringResource(Res.string.memory_editor_upload_image))
+            AppIcon(MaterialSymbols.AttachFile, stringResource(Res.string.memory_editor_upload_image))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(Res.string.memory_editor_upload_image))
         }

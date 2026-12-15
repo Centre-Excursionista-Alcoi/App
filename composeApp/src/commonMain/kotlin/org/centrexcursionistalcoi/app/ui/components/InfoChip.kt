@@ -1,9 +1,9 @@
 package org.centrexcursionistalcoi.app.ui.components
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,7 +31,7 @@ fun InfoChip(text: String, icon: ImageVector, modifier: Modifier = Modifier, con
             modifier = Modifier.padding(vertical = 4.dp, horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(icon, contentDescription)
+            AppIcon(icon, contentDescription)
             Text(
                 text = text,
                 style = MaterialTheme.typography.labelLarge,

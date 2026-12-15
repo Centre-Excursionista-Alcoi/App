@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,7 +19,6 @@ import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -182,7 +182,7 @@ private fun LendingCreationScreen(
                     AdaptiveIconButton(
                         onClick = onBackRequested
                     ) {
-                        Icon(MaterialSymbols.ArrowBack, stringResource(Res.string.back))
+                        AppIcon(MaterialSymbols.ArrowBack, stringResource(Res.string.back))
                     }
                 },
                 actions = {
@@ -190,7 +190,7 @@ private fun LendingCreationScreen(
                         AdaptiveIconButton(
                             onClick = onResetShoppingList,
                             content = {
-                                Icon(
+                                AppIcon(
                                     imageVector = MaterialSymbols.Undo,
                                     contentDescription = stringResource(Res.string.lending_creation_reset)
                                 )
@@ -205,7 +205,7 @@ private fun LendingCreationScreen(
                 ExtendedFloatingActionButton(
                     onClick = onCreateLendingRequest,
                 ) {
-                    Icon(MaterialSymbols.AddCircle, null)
+                    AppIcon(MaterialSymbols.AddCircle, null)
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(Res.string.lending_creation_action))
                 }
@@ -301,19 +301,19 @@ private fun LendingCreationScreen(
                                 if (itemError != null && itemError.availableItems.isNullOrEmpty()) {
                                     AssistChip(
                                         onClick = { onRemoveItemTypeFromShoppingList(typeId) },
-                                        label = { Icon(MaterialSymbols.Delete, null) },
+                                        label = { AppIcon(MaterialSymbols.Delete, null) },
                                         modifier = Modifier.padding(end = 4.dp),
                                     )
                                 } else {
                                     AssistChip(
                                         onClick = { onRemoveItemFromShoppingList(typeId) },
-                                        label = { Icon(MaterialSymbols.Remove, null) },
+                                        label = { AppIcon(MaterialSymbols.Remove, null) },
                                         modifier = Modifier.padding(end = 4.dp),
                                     )
                                     AssistChip(
                                         enabled = canAddMore,
                                         onClick = { onAddItemToShoppingList(typeId) },
-                                        label = { Icon(MaterialSymbols.Add, null) },
+                                        label = { AppIcon(MaterialSymbols.Add, null) },
                                     )
                                 }
                             }
