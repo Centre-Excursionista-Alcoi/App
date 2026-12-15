@@ -732,4 +732,10 @@
     <string name="management_spaces_coordinates_hint">Indica latitud y longitud, o ninguna.</string>
     <string name="management_spaces_altitude">Altitud (m)</string>
     <string name="management_spaces_photos">Fotos del interior</string>
+    <string name="reset_password_title">Establece una nueva contraseña</string>
+    <string name="reset_password_message">Elige una nueva contraseña para tu cuenta. Debe tener al menos 8 caracteres, con letras mayúsculas, minúsculas y un número.</string>
+    <string name="reset_password_action">Cambiar contraseña</string>
+    <string name="reset_password_error_mismatch">Las dos contraseñas no coinciden.</string>
+    <string name="reset_password_error_expired">Este enlace ha caducado. Pide uno nuevo desde "¿No puedes iniciar sesión?".</string>
+    <string name="reset_password_error_invalid">Este enlace no es válido. Pide uno nuevo desde "¿No puedes iniciar sesión?".</string>
 </resources>
