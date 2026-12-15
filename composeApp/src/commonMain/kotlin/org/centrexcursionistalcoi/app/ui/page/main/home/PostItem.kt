@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -119,7 +119,7 @@ fun PostItem(post: ReferencedPost) {
                                 val painter = rememberAsyncImagePainter(image)
                                 val zoomState = rememberZoomState(contentSize = painter.intrinsicSize)
                                 Box(modifier = Modifier.fillMaxSize()) {
-                                    IconButton(
+                                    AdaptiveIconButton(
                                         modifier = Modifier.align(Alignment.TopStart).padding(8.dp).zIndex(1f),
                                         onClick = { showingDialog = false },
                                     ) {

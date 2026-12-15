@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -139,7 +139,7 @@ private fun InsuranceDialog(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        IconButton(
+                        AdaptiveIconButton(
                             onClick = {
                                 onShareFile { insurance.fetchDocumentFilePath(document) }
                             },

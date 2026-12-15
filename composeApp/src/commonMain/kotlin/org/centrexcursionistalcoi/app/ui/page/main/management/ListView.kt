@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
@@ -23,7 +24,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalTextStyle
@@ -564,13 +564,13 @@ private fun ListView_Content(
         Column(modifier = Modifier.fillMaxSize()) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 if (isEditing) {
-                    IconButton(
+                    AdaptiveIconButton(
                         onClick = onEditCancelled,
                     ) {
                         Icon(MaterialSymbols.ChevronLeft, stringResource(Res.string.close))
                     }
                 } else {
-                    IconButton(
+                    AdaptiveIconButton(
                         onClick = onCloseRequested,
                     ) {
                         Icon(MaterialSymbols.Close, stringResource(Res.string.close))

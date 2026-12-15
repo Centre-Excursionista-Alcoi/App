@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
+import com.mohamedrejeb.calf.ui.progress.AdaptiveCircularProgressIndicator
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -39,7 +41,7 @@ fun AsyncByteImage(
 ) {
     Box(modifier) {
         if (bytes == null) {
-            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+            AdaptiveCircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         } else if (bytes.isEmpty()) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
@@ -65,7 +67,7 @@ fun AsyncByteImage(
                 }
 
                 is AsyncImagePainter.State.Loading -> {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                    AdaptiveCircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                 }
 
                 AsyncImagePainter.State.Empty -> {
@@ -87,7 +89,7 @@ fun AsyncByteImage(
                         ) {
                             val zoomState = rememberZoomState(contentSize = painter.intrinsicSize)
                             Box(modifier = Modifier.fillMaxSize()) {
-                                IconButton(
+                                AdaptiveIconButton(
                                     modifier = Modifier.align(Alignment.TopStart).padding(8.dp).zIndex(1f),
                                     onClick = { showingDialog = false },
                                 ) {

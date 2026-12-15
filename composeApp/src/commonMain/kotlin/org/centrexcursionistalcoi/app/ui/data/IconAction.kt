@@ -11,6 +11,7 @@ import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 
 @Stable
 data class IconAction(
@@ -31,7 +32,7 @@ data class IconAction(
                 tooltip?.let { PlainTooltip { Text(it) } }
             }
         ) {
-            androidx.compose.material3.IconButton(
+            AdaptiveIconButton(
                 enabled = enabled,
                 onClick = onClick,
             ) {

@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import com.mohamedrejeb.calf.ui.sheet.rememberAdaptiveSheetState
+import com.mohamedrejeb.calf.ui.sheet.AdaptiveBottomSheet
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,8 +24,9 @@ import org.jetbrains.compose.resources.pluralStringResource
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun LendingsHistoryDialog(lendings: List<ReferencedLending>, onClick: (ReferencedLending) -> Unit, onDismissRequest: () -> Unit) {
-    ModalBottomSheet(
-        onDismissRequest = onDismissRequest
+    AdaptiveBottomSheet(
+        onDismissRequest = onDismissRequest,
+        adaptiveSheetState = rememberAdaptiveSheetState(),
     ) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             items(lendings) { lending ->

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -21,7 +22,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -173,7 +173,7 @@ fun ActivityMemoryEditor(
                 },
                 title = { Text(stringResource(Res.string.memory_editor_title)) },
                 actions = {
-                    IconButton(
+                    AdaptiveIconButton(
                         enabled = !isSaving,
                         onClick = {
                             onSave(

@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import com.mohamedrejeb.calf.ui.sheet.rememberAdaptiveSheetState
+import com.mohamedrejeb.calf.ui.sheet.AdaptiveBottomSheet
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -10,11 +12,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,10 +39,10 @@ fun FeedItem(
 ) {
     var showingDialog by remember { mutableStateOf(false) }
     if (showingDialog) {
-        val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+        val sheetState = rememberAdaptiveSheetState()
 
-        ModalBottomSheet(
-            sheetState = sheetState,
+        AdaptiveBottomSheet(
+            adaptiveSheetState = sheetState,
             onDismissRequest = { showingDialog = false },
         ) {
             Column(

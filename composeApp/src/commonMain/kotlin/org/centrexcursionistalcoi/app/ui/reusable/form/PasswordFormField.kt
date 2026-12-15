@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,7 +45,7 @@ fun PasswordFormField(
             },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = if (showNextButton) ImeAction.Next else ImeAction.Done),
         trailingIcon = {
-            IconButton(
+            AdaptiveIconButton(
                 onClick = { displayingPassword = !displayingPassword }
             ) {
                 Icon(

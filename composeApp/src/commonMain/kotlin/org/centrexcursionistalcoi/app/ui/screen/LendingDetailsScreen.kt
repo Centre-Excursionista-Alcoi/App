@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -14,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -174,7 +174,7 @@ private fun LendingDetailsScreen(
                                 PlainTooltip { Text(stringResource(Res.string.lending_details_cancel)) }
                             },
                         ) {
-                            IconButton(
+                            AdaptiveIconButton(
                                 onClick = { showingCancelConfirmation = true },
                             ) {
                                 Icon(MaterialSymbols.FreeCancellation, stringResource(Res.string.lending_details_cancel))
@@ -514,14 +514,14 @@ fun MemoryViewButtons(
     if (memory.pdf == null) return
 
     Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-        IconButton(
+        AdaptiveIconButton(
             onClick = {
                 fpm.shareFile(shareLauncher) { memory.fetchDocumentFilePath() }
             },
         ) {
             Icon(MaterialSymbols.Share, stringResource(Res.string.share))
         }
-        IconButton(
+        AdaptiveIconButton(
             onClick = {
                 scope.launch {
                     val saved = fpm.saveFile(memory, suggestedName = memory.id.toString()).await()

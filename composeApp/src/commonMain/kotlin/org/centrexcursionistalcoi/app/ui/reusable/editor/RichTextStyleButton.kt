@@ -1,9 +1,9 @@
 package org.centrexcursionistalcoi.app.ui.reusable.editor
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +21,7 @@ fun RichTextStyleButton(
     isSelected: Boolean = false,
     enabled: Boolean = true
 ) {
-    IconButton(
+    AdaptiveIconButton(
         enabled = enabled,
         modifier = Modifier
             // Workaround to prevent the rich editor
