@@ -15,7 +15,7 @@ let package = Package(
   dependencies: [
     .package(
       url: "https://github.com/getsentry/sentry-cocoa.git",
-      exact: "9.30.2"
+      exact: "9.35.0"
     ),
     .package(path: "subpackages/io_github_mirzemehdi_kmpnotifier_push_firebase_2_0_2")
   ],
@@ -25,8 +25,7 @@ let package = Package(
       dependencies: [
         .product(
           name: "Sentry",
-          package: "sentry-cocoa",
-          condition: .when(platforms: [.iOS])
+          package: "sentry-cocoa"
         ),
         .product(name: "io_github_mirzemehdi_kmpnotifier_push_firebase_2_0_2", package: "io_github_mirzemehdi_kmpnotifier_push_firebase_2_0_2")
       ]
