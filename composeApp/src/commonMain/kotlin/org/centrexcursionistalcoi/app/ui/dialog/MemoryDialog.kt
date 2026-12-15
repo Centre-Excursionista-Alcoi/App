@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -13,7 +14,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
@@ -74,7 +74,7 @@ fun MemoryDialog(
                     },
                     actions = {
                         onEditRequest?.let {
-                            IconButton(it) {
+                            AdaptiveIconButton(it) {
                                 Icon(
                                     imageVector = MaterialSymbols.Edit,
                                     contentDescription = stringResource(Res.string.memory_modify)

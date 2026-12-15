@@ -1,11 +1,12 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import com.mohamedrejeb.calf.ui.sheet.rememberAdaptiveSheetState
+import com.mohamedrejeb.calf.ui.sheet.AdaptiveBottomSheet
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,7 +36,10 @@ fun PasskeyReminderSheet(model: PasskeyReminderViewModel = koinViewModel()) {
 
     if (!isShowing) return
 
-    ModalBottomSheet(onDismissRequest = { model.notNow() }) {
+    AdaptiveBottomSheet(
+        onDismissRequest = { model.notNow() },
+        adaptiveSheetState = rememberAdaptiveSheetState(),
+    ) {
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
             Text(
                 text = stringResource(Res.string.passkey_reminder_title),

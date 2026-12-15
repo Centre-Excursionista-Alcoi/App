@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import com.mohamedrejeb.calf.ui.timepicker.rememberAdaptiveTimePickerState
+import com.mohamedrejeb.calf.ui.timepicker.AdaptiveTimePicker
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -122,7 +124,7 @@ private fun DateTimePickerDialog(
         initialSelectedDateMillis = initialValue?.date?.toEpochDays()?.times(MILLIS_PER_DAY),
         selectableDates = selectableDates,
     )
-    val timePickerState = rememberTimePickerState(
+    val timePickerState = rememberAdaptiveTimePickerState(
         initialHour = initialValue?.hour ?: 0,
         initialMinute = initialValue?.minute ?: 0,
     )
@@ -201,7 +203,7 @@ private fun DateTimePickerDialog(
                             // the AlertDialog's title above it.
                             0 -> DatePicker(state = datePickerState, title = null)
                             else -> if (includeTime) {
-                                TimePicker(state = timePickerState, layoutType = TimePickerLayoutType.Vertical)
+                                AdaptiveTimePicker(state = timePickerState, layoutType = TimePickerLayoutType.Vertical)
                             }
                         }
                     }

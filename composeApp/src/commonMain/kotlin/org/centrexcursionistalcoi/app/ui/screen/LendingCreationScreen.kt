@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +19,6 @@ import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -179,7 +179,7 @@ private fun LendingCreationScreen(
             TopAppBar(
                 title = { Text(stringResource(Res.string.lending_creation_title)) },
                 navigationIcon = {
-                    IconButton(
+                    AdaptiveIconButton(
                         onClick = onBackRequested
                     ) {
                         Icon(MaterialSymbols.ArrowBack, stringResource(Res.string.back))
@@ -187,7 +187,7 @@ private fun LendingCreationScreen(
                 },
                 actions = {
                     if (isShoppingListDirty) {
-                        IconButton(
+                        AdaptiveIconButton(
                             onClick = onResetShoppingList,
                             content = {
                                 Icon(

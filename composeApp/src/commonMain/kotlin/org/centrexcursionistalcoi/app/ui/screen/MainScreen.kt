@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -26,7 +27,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
@@ -454,12 +454,12 @@ private fun MainScreenContent(
                                 }
 
                                 Page.PROFILE -> {
-                                    IconButton(
+                                    AdaptiveIconButton(
                                         onClick = onSettingsRequested
                                     ) {
                                         Icon(MaterialSymbols.Settings, stringResource(Res.string.settings))
                                     }
-                                    IconButton(
+                                    AdaptiveIconButton(
                                         onClick = { showingLogoutDialog = true }
                                     ) {
                                         Icon(MaterialSymbols.Logout, stringResource(Res.string.logout))

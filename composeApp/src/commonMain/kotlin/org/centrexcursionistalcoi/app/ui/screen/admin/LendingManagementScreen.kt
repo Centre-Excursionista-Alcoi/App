@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.screen.admin
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
+import com.mohamedrejeb.calf.ui.progress.AdaptiveCircularProgressIndicator
 import org.centrexcursionistalcoi.app.ui.dialog.JobMessageDialog
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -18,14 +20,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -286,7 +286,7 @@ private fun LendingManagementScreen(
                             PlainTooltip { Text(stringResource(Res.string.lending_details_delete)) }
                         },
                     ) {
-                        IconButton(
+                        AdaptiveIconButton(
                             onClick = { showingDeleteConfirmation = true },
                         ) {
                             Icon(MaterialSymbols.Delete, stringResource(Res.string.lending_details_delete))
@@ -453,7 +453,7 @@ private fun LendingPickupReturnScreen(
                 navigationIcon = { BackButton(onBack) },
                 title = { Text(title) },
                 actions = {
-                    IconButton(
+                    AdaptiveIconButton(
                         onClick = {
                             scope.launchWithCameraPermission {
                                 showingScanner = true
@@ -469,7 +469,7 @@ private fun LendingPickupReturnScreen(
                             PlainTooltip { Text(stringResource(Res.string.lending_details_delete)) }
                         },
                     ) {
-                        IconButton(
+                        AdaptiveIconButton(
                             onClick = { showingDeleteConfirmation = true },
                         ) {
                             Icon(MaterialSymbols.Delete, stringResource(Res.string.lending_details_delete))
@@ -540,7 +540,7 @@ private fun AnimatedVisibilityScope.LendingFAB(
                 modifier = Modifier.sharedBounds(rememberSharedContentState("fab"), this@LendingFAB),
                 onClick = { /* Nothing */ }
             ) {
-                CircularProgressIndicator(
+                AdaptiveCircularProgressIndicator(
                     Modifier.sharedBounds(rememberSharedContentState("icon"), this@LendingFAB),
                 )
             }

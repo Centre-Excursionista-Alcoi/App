@@ -31,7 +31,7 @@ data class IconAction(
                 tooltip?.let { PlainTooltip { Text(it) } }
             }
         ) {
-            androidx.compose.material3.IconButton(
+            com.mohamedrejeb.calf.ui.button.AdaptiveIconButton(
                 enabled = enabled,
                 onClick = onClick,
             ) {

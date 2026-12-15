@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,7 +10,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -217,7 +217,7 @@ private fun PasskeyRow(passkey: PasskeyInfo, isLoading: Boolean, onRemove: () ->
                 ?: stringResource(Res.string.security_passkey_never_used),
         ).joinToString("\n"),
         trailingContent = {
-            IconButton(enabled = !isLoading, onClick = onRemove) {
+            AdaptiveIconButton(enabled = !isLoading, onClick = onRemove) {
                 Icon(MaterialSymbols.Delete, stringResource(Res.string.security_passkey_remove))
             }
         },

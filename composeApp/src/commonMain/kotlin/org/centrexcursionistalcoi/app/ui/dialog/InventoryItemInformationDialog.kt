@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.draganddrop.dragAndDropSource
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -268,7 +268,7 @@ private fun ImageDisplay(
         )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             if (PlatformPrinter.isSupported) {
-                IconButton(
+                AdaptiveIconButton(
                     onClick = {
                         val imageData = painter.toByteArray(1024, 1024, ImageFormat.PNG)
                         PlatformPrinter.printImage(imageData)
@@ -279,7 +279,7 @@ private fun ImageDisplay(
             }
             // TODO: Implement sharing QR codes and barcodes
             /*if (PlatformShareLogic.sharingSupported) {
-                IconButton(
+                AdaptiveIconButton(
                     onClick = {
                         val imageData = painter.toByteArray(1024, 1024, ImageFormat.PNG)
                         PlatformShareLogic.share(imageData, ContentType.Image.PNG)

@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -66,11 +66,11 @@ fun EditInventoryItemDialog(
                     modifier = Modifier.fillMaxWidth(),
                     trailingIcon = {
                         if (nfcId != null) {
-                            IconButton(
+                            AdaptiveIconButton(
                                 onClick = { nfcId = null }
                             ) { Icon(MaterialSymbols.Remove, stringResource(Res.string.remove)) }
                         } else {
-                            IconButton(
+                            AdaptiveIconButton(
                                 onClick = { nfcId = item.nfcId }
                             ) { Icon(MaterialSymbols.Undo, stringResource(Res.string.undo)) }
                         }

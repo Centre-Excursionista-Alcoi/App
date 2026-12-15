@@ -1,11 +1,11 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -53,7 +53,7 @@ fun DepartmentPendingJoinRequest(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            IconButton(
+            AdaptiveIconButton(
                 enabled = !isLoading,
                 onClick = {
                     isLoading = true
@@ -66,7 +66,7 @@ fun DepartmentPendingJoinRequest(
                     tint = Color(0xFFE32C2C),
                 )
             }
-            IconButton(
+            AdaptiveIconButton(
                 enabled = !isLoading,
                 onClick = {
                     isLoading = true

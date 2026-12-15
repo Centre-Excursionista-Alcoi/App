@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import cea_app.composeapp.generated.resources.space_lending_refund_not_online
 import cea_app.composeapp.generated.resources.space_lending_refund_rejected
@@ -27,7 +28,6 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -173,7 +173,7 @@ fun SpaceLendingDetailsScreen(
             TopAppBar(
                 title = { Text(space?.name ?: stringResource(Res.string.space_lending_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    AdaptiveIconButton(onClick = onBack) {
                         Icon(MaterialSymbols.ArrowBack, stringResource(Res.string.back))
                     }
                 },
