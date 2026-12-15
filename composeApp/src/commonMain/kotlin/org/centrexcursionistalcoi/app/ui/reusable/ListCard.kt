@@ -47,7 +47,6 @@ import org.centrexcursionistalcoi.app.ui.dialog.DeleteDialog
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Add
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Delete
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
-import org.centrexcursionistalcoi.app.ui.utils.currentOrThrow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -72,7 +71,8 @@ fun <T> ListCard(
     fileContainerProvider: ((T) -> ImageFileContainer)? = null,
     onClick: ((T) -> Unit)? = null,
 ) {
-    val (sharedTransitionScope, animatedContentScope) = LocalTransitionContext.currentOrThrow
+    // Null when the screen is not shown by a Navigation 3 NavDisplay (calf-navigation has no shared elements)
+    val transitionContext = LocalTransitionContext.current
 
     var deleting by remember { mutableStateOf<T?>(null) }
     if (onDelete != null) {
@@ -138,7 +138,8 @@ fun <T> ListCard(
                 )
                 ListItem(
                     headlineContent = {
-                        if (sharedContentStateKey != null) {
+                        if (sharedContentStateKey != null && transitionContext != null) {
+                            val (sharedTransitionScope, animatedContentScope) = transitionContext
                             with(sharedTransitionScope) {
                                 Text(
                                     text = displayName(item),

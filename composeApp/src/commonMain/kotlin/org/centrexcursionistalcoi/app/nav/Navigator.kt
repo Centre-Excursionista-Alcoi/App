@@ -4,15 +4,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import androidx.navigation3.runtime.rememberNavBackStack
+import com.mohamedrejeb.calf.navigation.ExperimentalCalfNavigationApi
+import com.mohamedrejeb.calf.navigation.rememberAdaptiveNavBackStack
 import kotlin.reflect.KClass
 
 /**
  * Creates the [Navigator] for this app's single back stack, persisted across config changes and process death.
  */
+@OptIn(ExperimentalCalfNavigationApi::class)
 @Composable
 fun rememberNavigator(startDestination: Destination): Navigator {
-    val backStack = rememberNavBackStack(destinationSavedStateConfiguration, startDestination)
+    val backStack = rememberAdaptiveNavBackStack(startDestination, configuration = destinationSavedStateConfiguration)
     return remember(backStack) { Navigator(backStack) }
 }
 

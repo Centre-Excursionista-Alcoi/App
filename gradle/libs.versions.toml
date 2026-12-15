@@ -115,6 +115,7 @@ androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref
 bcrypt = { module = "at.favre.lib:bcrypt", version.ref = "bcrypt" }
 calendar = { module = "com.kizitonwose.calendar:compose-multiplatform", version.ref = "calendar" }
 calf-cupertinoIcons = { module = "com.mohamedrejeb.calf:calf-cupertino-icons", version.ref = "calf" }
+calf-navigation = { module = "com.mohamedrejeb.calf:calf-navigation", version.ref = "calf" }
 calf-share = { module = "com.mohamedrejeb.calf:calf-share", version.ref = "calf" }
 calf-ui = { module = "com.mohamedrejeb.calf:calf-ui", version.ref = "calf" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
@@ -221,7 +222,7 @@ androidx-lifecycle = ["androidx-lifecycle-viewmodelCompose", "androidx-lifecycle
 # Instrumented (androidDeviceTest) test infrastructure, without junit itself
 androidx-test = ["androidx-test-runner", "androidx-test-rules", "androidx-test-core", "androidx-test-ext-junit"]
 androidx-work = ["androidx-work-gcm", "androidx-work-runtime"]
-calf = ["calf-ui", "calf-cupertinoIcons", "calf-share"]
+calf = ["calf-ui", "calf-cupertinoIcons", "calf-share", "calf-navigation"]
 compose = [
     "compose-runtime", "compose-foundation", "compose-material3", "compose-windowSizeClass", "compose-ui",
     "compose-components-resources", "compose-components-uiToolingPreview",

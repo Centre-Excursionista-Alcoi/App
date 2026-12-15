@@ -1,12 +1,8 @@
 package org.centrexcursionistalcoi.app
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -14,11 +10,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import androidx.navigation3.ui.NavDisplay
+import com.mohamedrejeb.calf.navigation.AdaptiveNavDisplay
+import com.mohamedrejeb.calf.navigation.ExperimentalCalfNavigationApi
+import com.mohamedrejeb.calf.navigation.adaptiveNavEntry
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
 import com.diamondedge.logging.logging
@@ -28,7 +23,6 @@ import io.ktor.http.Url
 import kotlinx.coroutines.CancellationException
 import org.centrexcursionistalcoi.app.nav.DeepLinks
 import org.centrexcursionistalcoi.app.nav.Destination
-import org.centrexcursionistalcoi.app.nav.LocalTransitionContext
 import org.centrexcursionistalcoi.app.nav.canOpenLinks
 import org.centrexcursionistalcoi.app.nav.rememberNavigator
 import org.centrexcursionistalcoi.app.platform.PlatformAppUpdates
@@ -94,7 +88,7 @@ fun MainApp(
 }
 
 @Composable
-@OptIn(ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalCalfNavigationApi::class)
 private fun App(
     afterLoad: Destination? = null,
 ) {
@@ -148,16 +142,16 @@ private fun App(
     if (updateProgress != null && !restartRequired) UpdateProgressDialog()
     if (restartRequired) UpdateRestartRequiredDialog()
 
-    SharedTransitionLayout {
-        LaunchedEffect(Unit) { log.d { "Rendering NavDisplay..." } }
+    run {
+        LaunchedEffect(Unit) { log.d { "Rendering AdaptiveNavDisplay..." } }
 
-        NavDisplay(
+        AdaptiveNavDisplay(
             backStack = navigator.backStack,
             modifier = Modifier.fillMaxSize().imePadding(),
             onBack = { navigator.goBack() },
-            sharedTransitionScope = this,
-            entryProvider = entryProvider {
-                destination<Destination.Loading> {
+        ) { key ->
+            when (key) {
+                is Destination.Loading -> screen(key) {
                     LoadingScreen(
                         onLoggedIn = {
                             // A link the user opened wins over what a notification would open
@@ -178,7 +172,7 @@ private fun App(
                         },
                     )
                 }
-                destination<Destination.Login> { route ->
+                is Destination.Login -> screen(key) { route ->
                     val changedPassword = route.changedPassword
 
                     AuthScreen(
@@ -188,14 +182,14 @@ private fun App(
                         },
                     )
                 }
-                destination<Destination.Logout> {
+                is Destination.Logout -> screen(key) {
                     LogoutScreen(
                         afterLogout = {
                             navigator.navigateClearingStack(Destination.Loading)
                         }
                     )
                 }
-                destination<Destination.Main> { route ->
+                is Destination.Main -> screen(key) { route ->
                     val showingAdminItemTypeId = route.showingAdminItemTypeId
                     val showingAdminLendingsScreen = route.showingAdminLendingsScreen
 
@@ -238,10 +232,10 @@ private fun App(
                         onSpaceLendingClick = { navigator.navigate(Destination.SpaceLendingDetails(it)) },
                     )
                 }
-                destination<Destination.Security> {
+                is Destination.Security -> screen(key) {
                     SecurityScreen(onBack = { navigator.goBack() })
                 }
-                destination<Destination.Settings> {
+                is Destination.Settings -> screen(key) {
                     SettingsScreen(
                         onBack = {
                             navigator.goBack()
@@ -255,7 +249,7 @@ private fun App(
                     )
                 }
 
-                destination<Destination.LendingDetails> { route ->
+                is Destination.LendingDetails -> screen(key) { route ->
                     val lendingId = route.lendingId
 
                     LendingDetailsScreen(
@@ -267,7 +261,7 @@ private fun App(
                     )
                 }
 
-                destination<Destination.ItemTypeDetails> { route ->
+                is Destination.ItemTypeDetails -> screen(key) { route ->
                     val typeId = route.typeId
                     val displayName = route.displayName
 
@@ -278,7 +272,7 @@ private fun App(
                     )
                 }
 
-                destination<Destination.Admin.LendingManagement> { route ->
+                is Destination.Admin.LendingManagement -> screen(key) { route ->
                     val lendingId = route.lendingId
 
                     LendingManagementScreen(
@@ -287,7 +281,7 @@ private fun App(
                     )
                 }
 
-                destination<Destination.LendingSignUp> {
+                is Destination.LendingSignUp -> screen(key) {
                     LendingSignUpScreen(
                         onSignUpComplete = {
                             navigator.navigatePoppingUpTo(Destination.Main(), Destination.Main::class)
@@ -295,7 +289,7 @@ private fun App(
                         onBackRequested = { navigator.goBack() }
                     )
                 }
-                destination<Destination.LendingCreation> { route ->
+                is Destination.LendingCreation -> screen(key) { route ->
                     val items = route.shoppingList
 
                     LaunchedEffect(items) {
@@ -310,14 +304,14 @@ private fun App(
                         }
                     ) { navigator.goBack() }
                 }
-                destination<Destination.SpaceDetails> { route ->
+                is Destination.SpaceDetails -> screen(key) { route ->
                     SpaceDetailsScreen(
                         spaceId = route.spaceId,
                         onBook = { navigator.navigate(Destination.SpaceLendingCreation(route.spaceId)) },
                         onBack = { navigator.goBack() },
                     )
                 }
-                destination<Destination.SpaceLendingCreation> { route ->
+                is Destination.SpaceLendingCreation -> screen(key) { route ->
                     SpaceLendingCreationScreen(
                         spaceId = route.spaceId,
                         lendingId = route.lendingId,
@@ -329,41 +323,41 @@ private fun App(
                         onBack = { navigator.goBack() },
                     )
                 }
-                destination<Destination.SpaceLendingDetails> { route ->
+                is Destination.SpaceLendingDetails -> screen(key) { route ->
                     SpaceLendingDetailsScreen(
                         lendingId = route.lendingId,
                         onEdit = { lending -> navigator.navigate(Destination.SpaceLendingCreation(lending.space, lending.id)) },
                         onBack = { navigator.goBack() },
                     )
                 }
-                destination<Destination.LendingMemoryEditor> { route ->
+                is Destination.LendingMemoryEditor -> screen(key) { route ->
                     val lendingId = route.lendingId
 
                     ActivityMemoryEditor(lendingId = lendingId, memoryId = null) { navigator.goBack() }
                 }
-                destination<Destination.MemoryEditor> { route ->
+                is Destination.MemoryEditor -> screen(key) { route ->
                     val memoryId = route.memoryId
 
                     ActivityMemoryEditor(lendingId = null, memoryId = memoryId) { navigator.goBack() }
                 }
-            },
-        )
+                else -> error("Unknown destination: $key")
+            }
+        }
     }
 }
 
-@OptIn(ExperimentalSharedTransitionApi::class)
-context(scope: SharedTransitionScope)
-private inline fun <reified D : Destination> EntryProviderScope<NavKey>.destination(
-    noinline content: @Composable (D) -> Unit
+/**
+ * Every screen draws its own bars, so the entry asks the navigation display for none. The padding the entry
+ * receives is not applied: screens handle their own insets.
+ */
+@OptIn(ExperimentalCalfNavigationApi::class)
+private fun <D : NavKey> screen(key: D, content: @Composable (D) -> Unit) = adaptiveNavEntry(
+    key = key,
+    barShown = false,
 ) {
-    entry<D> { route ->
-        LaunchedEffect(Unit) {
-            log.d { "Rendering screen ${D::class.simpleName}" }
-        }
-
-        val animatedContentScope = LocalNavAnimatedContentScope.current
-        CompositionLocalProvider(LocalTransitionContext provides (scope to animatedContentScope)) {
-            content(route)
-        }
+    LaunchedEffect(Unit) {
+        log.d { "Rendering screen ${key::class.simpleName}" }
     }
+
+    content(key)
 }
