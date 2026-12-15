@@ -24,7 +24,6 @@ import cea_app.composeapp.generated.resources.Res
 import cea_app.composeapp.generated.resources.form_description
 import org.centrexcursionistalcoi.app.data.ReferencedInventoryItemType
 import org.centrexcursionistalcoi.app.data.rememberImageFile
-import org.centrexcursionistalcoi.app.ui.animation.sharedBounds
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Description
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.centrexcursionistalcoi.app.ui.reusable.AsyncByteImage
@@ -67,10 +66,7 @@ fun InventoryItemTypeDetailsScreen(
             TopAppBar(
                 navigationIcon = { BackButton(onBack) },
                 title = {
-                    Text(
-                        text = typeDisplayName,
-                        modifier = Modifier.sharedBounds("type-${typeId}-display-name"),
-                    )
+                    Text(typeDisplayName)
                 }
             )
         }
@@ -86,7 +82,6 @@ fun InventoryItemTypeDetailsScreen(
                     modifier = Modifier.fillMaxWidth()
                         .aspectRatio(1f)
                         .padding(bottom = 8.dp)
-                        .sharedBounds("type-${typeId}-image")
                 )
             }
 

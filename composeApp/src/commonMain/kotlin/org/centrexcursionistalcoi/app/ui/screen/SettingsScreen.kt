@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,7 +19,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -79,7 +79,6 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Security
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Warning
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Web
 import org.centrexcursionistalcoi.app.ui.reusable.LazyColumnWidthWrapper
-import org.centrexcursionistalcoi.app.ui.reusable.buttons.BackButton
 import org.centrexcursionistalcoi.app.ui.reusable.settings.SettingsCategory
 import org.centrexcursionistalcoi.app.ui.reusable.settings.SettingsOptionsRow
 import org.centrexcursionistalcoi.app.ui.reusable.settings.SettingsRow
@@ -102,10 +101,9 @@ private val availableLanguages = listOf(
 
 fun languageFromCode(code: String): Language? = availableLanguages.firstOrNull { it.code == code }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
-    onBack: () -> Unit,
+    contentPadding: PaddingValues = PaddingValues(),
     onDeleteAccount: () -> Unit,
     onSecurityRequested: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel { parametersOf(onDeleteAccount) },
@@ -138,11 +136,10 @@ fun SettingsScreen(
         onPrivacySessionReplayChange = viewModel::onPrivacySessionReplayChange,
         onAccountDeleteRequest = viewModel::deleteAccount,
         onSecurityRequested = onSecurityRequested,
-        onBack = onBack,
+        contentPadding = contentPadding,
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SettingsScreen(
     language: Language? = null,
@@ -165,18 +162,11 @@ private fun SettingsScreen(
 
     onAccountDeleteRequest: () -> Job,
     onSecurityRequested: () -> Unit = {},
-    onBack: () -> Unit
+    contentPadding: PaddingValues = PaddingValues()
 ) {
     val sseNotificationsListener = koinInject<SSENotificationsListener>()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                navigationIcon = { BackButton(onBack) },
-                title = { Text(stringResource(Res.string.settings_title)) }
-            )
-        }
-    ) { paddingValues ->
+    Scaffold(modifier = Modifier.padding(contentPadding)) { paddingValues ->
         LazyColumnWidthWrapper(
             modifier = Modifier.padding(paddingValues).fillMaxWidth()
         ) {
@@ -371,7 +361,6 @@ fun SettingsScreen_NoFcmToken_Preview() {
         privacySessionReplay = true,
         onPrivacySessionReplayChange = {},
         onAccountDeleteRequest = { CoroutineScope(Dispatchers.Unconfined).launch { } },
-        onBack = {},
     )
 }
 
@@ -394,6 +383,5 @@ fun SettingsScreen_WithFcmToken_Preview() {
         privacySessionReplay = true,
         onPrivacySessionReplayChange = {},
         onAccountDeleteRequest = { CoroutineScope(Dispatchers.Unconfined).launch { } },
-        onBack = {},
     )
 }
