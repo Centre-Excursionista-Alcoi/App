@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -177,7 +177,7 @@ private fun LendingDetailsScreen(
                             AdaptiveIconButton(
                                 onClick = { showingCancelConfirmation = true },
                             ) {
-                                Icon(MaterialSymbols.FreeCancellation, stringResource(Res.string.lending_details_cancel))
+                                AppIcon(MaterialSymbols.FreeCancellation, stringResource(Res.string.lending_details_cancel))
                             }
                         }
                     }
@@ -190,7 +190,7 @@ private fun LendingDetailsScreen(
                                 PlainTooltip { Text(stringResource(Res.string.lending_details_complete)) }
                             },
                         ) {
-                            Icon(
+                            AppIcon(
                                 imageVector = MaterialSymbols.CheckCircle,
                                 contentDescription = stringResource(Res.string.lending_details_complete),
                                 tint = Color(0xFF58F158),
@@ -340,7 +340,7 @@ fun GeneralLendingDetails(
         }
 
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(top = 8.dp)) {
-            Icon(MaterialSymbols.FirstPage, null, Modifier.padding(end = 8.dp))
+            AppIcon(MaterialSymbols.FirstPage, null, Modifier.padding(end = 8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(Res.string.lending_details_from),
@@ -351,7 +351,7 @@ fun GeneralLendingDetails(
                     style = MaterialTheme.typography.titleMedium,
                 )
             }
-            Icon(MaterialSymbols.LastPage, null, Modifier.padding(end = 8.dp))
+            AppIcon(MaterialSymbols.LastPage, null, Modifier.padding(end = 8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(Res.string.lending_details_until),
@@ -402,7 +402,7 @@ fun DataRow(
             .padding(horizontal = 12.dp)
             .padding(top = 8.dp)
     ) {
-        Icon(icon, contentDescription, Modifier.padding(end = 8.dp))
+        AppIcon(icon, contentDescription, Modifier.padding(end = 8.dp))
         Column(Modifier.fillMaxWidth()) {
             Text(
                 text = title,
@@ -476,7 +476,7 @@ fun MemoryActions(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             onClick = onEditorRequest,
         ) {
-            Icon(
+            AppIcon(
                 imageVector = MaterialSymbols.Article,
                 contentDescription = stringResource(Res.string.memory_editor)
             )
@@ -519,7 +519,7 @@ fun MemoryViewButtons(
                 fpm.shareFile(shareLauncher) { memory.fetchDocumentFilePath() }
             },
         ) {
-            Icon(MaterialSymbols.Share, stringResource(Res.string.share))
+            AppIcon(MaterialSymbols.Share, stringResource(Res.string.share))
         }
         AdaptiveIconButton(
             onClick = {
@@ -537,7 +537,7 @@ fun MemoryViewButtons(
                 }
             },
         ) {
-            Icon(MaterialSymbols.Save, stringResource(Res.string.save))
+            AppIcon(MaterialSymbols.Save, stringResource(Res.string.save))
         }
         if (fpm.isOpeningFileSupported) {
             OutlinedButton(

@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import androidx.compose.material3.Icon
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -377,7 +378,7 @@ private fun EventsListView(
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Icon(
+            AppIcon(
                 imageVector = MaterialSymbols.Distance,
                 contentDescription = stringResource(Res.string.event_place),
                 modifier = Modifier.padding(end = 4.dp)
@@ -389,7 +390,7 @@ private fun EventsListView(
         }
         event.maxPeople?.let {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Icon(
+                AppIcon(
                     imageVector = MaterialSymbols.Groups,
                     contentDescription = stringResource(Res.string.event_max_people),
                     modifier = Modifier.padding(end = 4.dp)
@@ -402,7 +403,7 @@ private fun EventsListView(
         }
         if (event.requiresConfirmation) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Icon(
+                AppIcon(
                     imageVector = MaterialSymbols.PersonCheck,
                     contentDescription = stringResource(Res.string.event_requires_confirmation),
                     modifier = Modifier.padding(end = 4.dp)
@@ -415,7 +416,7 @@ private fun EventsListView(
         }
         if (event.requiresInsurance) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Icon(
+                AppIcon(
                     imageVector = MaterialSymbols.HealthAndSafety,
                     contentDescription = stringResource(Res.string.event_requires_insurance),
                     modifier = Modifier.padding(end = 4.dp)

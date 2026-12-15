@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.settings
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -31,7 +32,7 @@ fun SettingsRow(
         colors = colors,
         content = { Text(title) },
         leadingContent = {
-            Icon(
+            AppIcon(
                 imageVector = icon ?: MaterialSymbols.Square,
                 contentDescription = contentDescription,
                 tint = if (icon != null) LocalContentColor.current else Color.Transparent,
@@ -43,7 +44,7 @@ fun SettingsRow(
         trailingContent = {
             if (onClick != null) {
                 trailingContent?.invoke() ?: run {
-                    Icon(
+                    AppIcon(
                         imageVector = MaterialSymbols.ChevronRight,
                         contentDescription = stringResource(Res.string.settings_adjust),
                         tint = LocalContentColor.current.copy(alpha = .8f),

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -13,7 +14,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -104,7 +104,7 @@ fun SpaceLendingCreationScreen(
                 },
                 navigationIcon = {
                     AdaptiveIconButton(onClick = onBack) {
-                        Icon(MaterialSymbols.ArrowBack, stringResource(Res.string.back))
+                        AppIcon(MaterialSymbols.ArrowBack, stringResource(Res.string.back))
                     }
                 },
             )
@@ -289,11 +289,11 @@ internal fun Stepper(
     ) {
         Text(label, modifier = Modifier.weight(1f))
         AdaptiveIconButton(onClick = { onChange(value - 1) }, enabled = enabled && value > 0) {
-            Icon(MaterialSymbols.Remove, stringResource(Res.string.remove))
+            AppIcon(MaterialSymbols.Remove, stringResource(Res.string.remove))
         }
         Text(value.toString(), modifier = Modifier.padding(horizontal = 8.dp))
         AdaptiveIconButton(onClick = { onChange(value + 1) }, enabled = enabled && (max == null || value < max)) {
-            Icon(MaterialSymbols.Add, null)
+            AppIcon(MaterialSymbols.Add, null)
         }
     }
 }

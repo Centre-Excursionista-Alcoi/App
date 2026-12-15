@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -67,7 +68,7 @@ fun SpacesTab(
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(MaterialSymbols.Home, null, modifier = Modifier.padding(end = 8.dp))
+                        AppIcon(MaterialSymbols.Home, null, modifier = Modifier.padding(end = 8.dp))
                         Text(space.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         Button(onClick = { onBookRequested(space.id) }, enabled = !hasItemsSelected && !isClosed) {
                             Text(stringResource(Res.string.spaces_book_short))

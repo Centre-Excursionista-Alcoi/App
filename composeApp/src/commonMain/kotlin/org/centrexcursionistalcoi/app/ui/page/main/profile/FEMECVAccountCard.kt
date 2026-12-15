@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
@@ -132,7 +133,7 @@ fun FEMECVAccountCard(
                     onClick = { showLoginDialog = true },
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                 ) {
-                    Icon(imageVector = MaterialSymbols.CloudSync, contentDescription = null)
+                    AppIcon(imageVector = MaterialSymbols.CloudSync, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.femecv_credentials_invalid_action))
                 }
@@ -151,7 +152,7 @@ fun FEMECVAccountCard(
                     }
                 },
             ) {
-                Icon(imageVector = MaterialSymbols.CloudOff, contentDescription = stringResource(Res.string.femecv_sync_disable))
+                AppIcon(imageVector = MaterialSymbols.CloudOff, contentDescription = stringResource(Res.string.femecv_sync_disable))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.femecv_sync_disable))
             }
@@ -160,7 +161,7 @@ fun FEMECVAccountCard(
                 onClick = { showLoginDialog = true },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Icon(imageVector = MaterialSymbols.CloudSync, contentDescription = stringResource(Res.string.femecv_sync_enable))
+                AppIcon(imageVector = MaterialSymbols.CloudSync, contentDescription = stringResource(Res.string.femecv_sync_enable))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.femecv_sync_enable))
             }

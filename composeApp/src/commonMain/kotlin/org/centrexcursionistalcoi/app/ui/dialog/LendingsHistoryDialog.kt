@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.sheet.rememberAdaptiveSheetState
 import com.mohamedrejeb.calf.ui.sheet.AdaptiveBottomSheet
 import androidx.compose.foundation.layout.Row
@@ -43,7 +44,7 @@ private fun LendingHistoryItem(lending: ReferencedLending, onClick: () -> Unit) 
         modifier = Modifier.fillMaxWidth().padding(8.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(
+            AppIcon(
                 imageVector = MaterialSymbols.CalendarStartOutline,
                 contentDescription = null,
                 modifier = Modifier.padding(end = 8.dp)
@@ -53,7 +54,7 @@ private fun LendingHistoryItem(lending: ReferencedLending, onClick: () -> Unit) 
                 style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier.weight(1f)
             )
-            Icon(
+            AppIcon(
                 imageVector = MaterialSymbols.CalendarEndOutline,
                 contentDescription = null,
                 modifier = Modifier.padding(end = 8.dp)

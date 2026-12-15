@@ -1,8 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -69,7 +69,7 @@ fun MessageDialog(
         materialDismissButton = dismissText?.takeIf { it.isNotBlank() }?.let { label ->
             { TextButton(onClick = onDismiss) { Text(label) } }
         },
-        materialIcon = icon?.let { { Icon(it, title) } },
+        materialIcon = icon?.let { { AppIcon(it, title) } },
         containerColor = if (errorStyle) colors.errorContainer else AlertDialogDefaults.containerColor,
         iconContentColor = if (errorStyle) colors.onErrorContainer else AlertDialogDefaults.iconContentColor,
         titleContentColor = if (errorStyle) colors.onErrorContainer else AlertDialogDefaults.titleContentColor,

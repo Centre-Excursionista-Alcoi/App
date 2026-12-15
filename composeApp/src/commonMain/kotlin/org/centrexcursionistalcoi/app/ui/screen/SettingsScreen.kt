@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -201,7 +201,7 @@ private fun SettingsScreen(
                     icon = gender?.icon ?: MaterialSymbols.Agender,
                     onOptionSelected = onGenderChange,
                     optionLeadingContent = {
-                        Icon(it.icon, stringResource(it.labelRes))
+                        AppIcon(it.icon, stringResource(it.labelRes))
                     },
                     key = { it.name },
                     toString = { stringResource(it.labelRes) },
@@ -324,7 +324,7 @@ private fun SettingsScreen(
                             modifier = Modifier.weight(1f),
                             onClick = { uriHandler.openUri("https://arnyminerz.com") },
                         ) {
-                            Icon(MaterialSymbols.Web, null, modifier = Modifier.padding(end = 8.dp))
+                            AppIcon(MaterialSymbols.Web, null, modifier = Modifier.padding(end = 8.dp))
                             Text(stringResource(Res.string.settings_dev_credit_website))
                         }
                         Spacer(Modifier.width(8.dp))
@@ -332,7 +332,7 @@ private fun SettingsScreen(
                             modifier = Modifier.weight(1f),
                             onClick = { uriHandler.openUri("mailto:arnyminerz@proton.me") },
                         ) {
-                            Icon(MaterialSymbols.Mail, null, modifier = Modifier.padding(end = 8.dp))
+                            AppIcon(MaterialSymbols.Mail, null, modifier = Modifier.padding(end = 8.dp))
                             Text(stringResource(Res.string.settings_dev_credit_email))
                         }
                     }

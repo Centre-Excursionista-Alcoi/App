@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.*
@@ -69,7 +70,7 @@ fun <T> DropdownField(
                         onValueChange(null)
                     },
                     leadingIcon = {
-                        Icon(
+                        AppIcon(
                             imageVector = if (value == null) MaterialSymbols.RadioButtonChecked else MaterialSymbols.RadioButtonUnchecked,
                             contentDescription = if (value == null) "Selected" else "Not selected"
                         )
@@ -94,7 +95,7 @@ fun <T> DropdownField(
                         onValueChange(option)
                     },
                     leadingIcon = {
-                        Icon(
+                        AppIcon(
                             imageVector = if (isSelected) MaterialSymbols.RadioButtonChecked else MaterialSymbols.RadioButtonUnchecked,
                             contentDescription = if (isSelected) "Selected" else "Not selected"
                         )

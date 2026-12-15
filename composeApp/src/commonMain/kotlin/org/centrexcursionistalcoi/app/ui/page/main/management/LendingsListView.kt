@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
@@ -25,7 +26,6 @@ import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -401,7 +401,7 @@ private fun LendingKindBadge(kind: LendingKind, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Icon(
+        AppIcon(
             imageVector = when (kind) {
                 LendingKind.ITEMS -> MaterialSymbols.Inventory2
                 LendingKind.SPACE -> MaterialSymbols.Home
@@ -497,7 +497,7 @@ private fun LendingsLazyColumn(
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f)
                     )
-                    Icon(
+                    AppIcon(
                         imageVector = MaterialSymbols.ChevronRight,
                         contentDescription = null,
                         modifier = Modifier.rotate(completedLendingsIndicatorRotation),
@@ -634,7 +634,7 @@ private fun CalendarTitle(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AdaptiveIconButton(onClick = goToPrevious) {
-            Icon(MaterialSymbols.ChevronLeft, contentDescription = stringResource(Res.string.calendar_previous_month))
+            AppIcon(MaterialSymbols.ChevronLeft, contentDescription = stringResource(Res.string.calendar_previous_month))
         }
         Text(
             text = "${month.month.displayName()} ${month.year}",
@@ -643,7 +643,7 @@ private fun CalendarTitle(
             modifier = Modifier.weight(1f),
         )
         AdaptiveIconButton(onClick = goToNext) {
-            Icon(MaterialSymbols.ChevronRight, contentDescription = stringResource(Res.string.calendar_next_month))
+            AppIcon(MaterialSymbols.ChevronRight, contentDescription = stringResource(Res.string.calendar_next_month))
         }
     }
 }

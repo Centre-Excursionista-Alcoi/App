@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -196,7 +196,7 @@ private fun PostsListView(
                 enabled = !isLoading,
                 onClick = { filePicker.launch() },
             ) {
-                Icon(MaterialSymbols.AttachFile, stringResource(Res.string.post_upload_images))
+                AppIcon(MaterialSymbols.AttachFile, stringResource(Res.string.post_upload_images))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.post_upload_images))
             }
@@ -265,7 +265,7 @@ private fun PostsListView(
                 modifier = Modifier.clickable { uriHandler.openUri(link) },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(MaterialSymbols.Link, null, tint = Color(0xff267ae8))
+                AppIcon(MaterialSymbols.Link, null, tint = Color(0xff267ae8))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = link,

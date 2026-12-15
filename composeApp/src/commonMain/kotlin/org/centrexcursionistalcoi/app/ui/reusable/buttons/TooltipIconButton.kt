@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.buttons
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -24,7 +25,7 @@ fun TooltipIconButton(
             onClick = onClick,
             enabled = enabled
         ) {
-            Icon(
+            AppIcon(
                 imageVector = imageVector,
                 contentDescription = contentDescription,
             )

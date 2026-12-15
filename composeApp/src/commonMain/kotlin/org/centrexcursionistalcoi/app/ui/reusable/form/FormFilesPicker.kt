@@ -1,8 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Icon
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -56,7 +56,7 @@ fun FormFilesPicker(
                 enabled = enabled,
                 onClick = { onFilesChange(files.filterIndexed { i, _ -> i != index }) },
                 label = { Text(file.name) },
-                trailingIcon = { Icon(MaterialSymbols.Close, stringResource(Res.string.remove)) },
+                trailingIcon = { AppIcon(MaterialSymbols.Close, stringResource(Res.string.remove)) },
             )
         }
     }

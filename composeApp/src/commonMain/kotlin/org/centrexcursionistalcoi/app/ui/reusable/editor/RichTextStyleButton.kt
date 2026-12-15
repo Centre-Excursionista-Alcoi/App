@@ -1,9 +1,9 @@
 package org.centrexcursionistalcoi.app.ui.reusable.editor
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -37,7 +37,7 @@ fun RichTextStyleButton(
             },
         ),
     ) {
-        Icon(
+        AppIcon(
             icon,
             contentDescription = icon.name,
             tint = tint ?: LocalContentColor.current,

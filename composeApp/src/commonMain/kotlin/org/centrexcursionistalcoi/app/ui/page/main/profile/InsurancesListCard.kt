@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -67,7 +68,7 @@ fun InsurancesListCard(
         for (insurance in sortedInsurances) {
             ListItem(
                 leadingContent = {
-                    Icon(
+                    AppIcon(
                         if (insurance.insuranceCompany == "FEMECV")
                             BrandIcons.FEMECV
                         else

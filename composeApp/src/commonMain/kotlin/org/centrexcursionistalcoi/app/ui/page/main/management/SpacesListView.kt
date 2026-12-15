@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -339,7 +340,7 @@ private fun SpaceEditorDialog(
                         selected = false,
                         onClick = { photo.id?.let { removedPhotos = removedPhotos + it } },
                         label = { Text(photo.name ?: "#${index + 1}") },
-                        trailingIcon = { Icon(MaterialSymbols.Close, stringResource(Res.string.remove)) },
+                        trailingIcon = { AppIcon(MaterialSymbols.Close, stringResource(Res.string.remove)) },
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }

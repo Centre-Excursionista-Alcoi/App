@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -27,7 +28,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -252,7 +252,7 @@ private fun LendingsPage_Content(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 ) {
                     Row(modifier = Modifier.fillMaxWidth().padding(top = 16.dp).padding(horizontal = 16.dp)) {
-                        Icon(MaterialSymbols.Badge, null, modifier = Modifier.padding(end = 16.dp))
+                        AppIcon(MaterialSymbols.Badge, null, modifier = Modifier.padding(end = 16.dp))
                         Text(
                             text = stringResource(Res.string.lending_signup_required),
                             style = MaterialTheme.typography.bodyMedium,
@@ -271,7 +271,7 @@ private fun LendingsPage_Content(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 ) {
                     Row(modifier = Modifier.fillMaxWidth().padding(top = 16.dp).padding(horizontal = 16.dp)) {
-                        Icon(MaterialSymbols.HealthAndSafety, null, modifier = Modifier.padding(end = 16.dp))
+                        AppIcon(MaterialSymbols.HealthAndSafety, null, modifier = Modifier.padding(end = 16.dp))
                         Text(
                             text = stringResource(Res.string.lending_no_active_insurances_title),
                             style = MaterialTheme.typography.bodyMedium,
@@ -451,7 +451,7 @@ fun LendingItem_Small(
                             onClick = { onRemoveItemFromShoppingListRequest() },
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                         ) {
-                            Icon(
+                            AppIcon(
                                 imageVector = MaterialSymbols.Remove,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -464,7 +464,7 @@ fun LendingItem_Small(
                         onClick = { onAddItemToShoppingListRequest() },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(
+                        AppIcon(
                             imageVector = MaterialSymbols.Add,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -522,7 +522,7 @@ fun LendingItem_Large(
                         contentPadding = PaddingValues(0.dp),
                         onClick = { onRemoveItemFromShoppingListRequest() }
                     ) {
-                        Icon(
+                        AppIcon(
                             imageVector = MaterialSymbols.Remove,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -534,7 +534,7 @@ fun LendingItem_Large(
                     enabled = selectedAmount < items.size,
                     onClick = { onAddItemToShoppingListRequest() }
                 ) {
-                    Icon(
+                    AppIcon(
                         imageVector = MaterialSymbols.Add,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -585,12 +585,12 @@ fun LendingItem(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(8.dp),
         ) {
-            Icon(MaterialSymbols.CalendarStartOutline, null)
+            AppIcon(MaterialSymbols.CalendarStartOutline, null)
             Text(
                 text = lending.from.toString(),
                 modifier = Modifier.weight(1f).padding(start = 4.dp, end = 12.dp)
             )
-            Icon(MaterialSymbols.CalendarEndOutline, null)
+            AppIcon(MaterialSymbols.CalendarEndOutline, null)
             Text(
                 text = lending.to.toString(),
                 modifier = Modifier.weight(1f).padding(start = 4.dp)
@@ -645,7 +645,7 @@ fun LendingItem(
             AssistChip(
                 onClick = onClick,
                 label = { Text(stringResource(labelRes)) },
-                leadingIcon = { Icon(icon, stringResource(labelRes)) },
+                leadingIcon = { AppIcon(icon, stringResource(labelRes)) },
                 modifier = Modifier.padding(horizontal = 8.dp),
             )
         }

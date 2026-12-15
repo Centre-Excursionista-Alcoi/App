@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.sheet.rememberAdaptiveSheetState
 import com.mohamedrejeb.calf.ui.sheet.AdaptiveBottomSheet
 import androidx.compose.foundation.layout.Column
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SheetValue
@@ -68,7 +68,7 @@ fun FeedItem(
             modifier = Modifier.padding(top = 8.dp).padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(imageVector = icon, contentDescription = null)
+            AppIcon(imageVector = icon, contentDescription = null)
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,

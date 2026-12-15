@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -54,7 +55,7 @@ fun <T> DropdownSelector(
                         onSelectionChange(newSelection)
                     },
                     leadingIcon = {
-                        Icon(
+                        AppIcon(
                             imageVector = if (isSelected) MaterialSymbols.Checkbox else MaterialSymbols.CheckboxUnchecked,
                             contentDescription = if (isSelected) "Selected" else "Not selected"
                         )

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -17,7 +18,7 @@ fun TooltipIcon(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(positioning),
         tooltip = { PlainTooltip { Text(tooltip) } }
     ) {
-        Icon(
+        AppIcon(
             imageVector = imageVector,
             contentDescription = contentDescription,
         )

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -23,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalTextStyle
@@ -494,7 +494,7 @@ private fun <T> ListView_ListColumn(
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             itemTrailingContent?.invoke(this, item)
-                            Icon(MaterialSymbols.ChevronRight, contentDescription = null)
+                            AppIcon(MaterialSymbols.ChevronRight, contentDescription = null)
                         }
                     },
                     modifier = Modifier
@@ -567,13 +567,13 @@ private fun ListView_Content(
                     AdaptiveIconButton(
                         onClick = onEditCancelled,
                     ) {
-                        Icon(MaterialSymbols.ChevronLeft, stringResource(Res.string.close))
+                        AppIcon(MaterialSymbols.ChevronLeft, stringResource(Res.string.close))
                     }
                 } else {
                     AdaptiveIconButton(
                         onClick = onCloseRequested,
                     ) {
-                        Icon(MaterialSymbols.Close, stringResource(Res.string.close))
+                        AppIcon(MaterialSymbols.Close, stringResource(Res.string.close))
                     }
                 }
                 Text(

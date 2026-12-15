@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import com.mohamedrejeb.calf.ui.progress.AdaptiveCircularProgressIndicator
 import androidx.compose.foundation.Image
@@ -49,7 +50,7 @@ fun AsyncByteImage(
                 contentColor = MaterialTheme.colorScheme.onErrorContainer,
             ) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Icon(MaterialSymbols.Warning, null, modifier = Modifier.align(Alignment.Center))
+                    AppIcon(MaterialSymbols.Warning, null, modifier = Modifier.align(Alignment.Center))
                 }
             }
         } else {
@@ -93,7 +94,7 @@ fun AsyncByteImage(
                                     modifier = Modifier.align(Alignment.TopStart).padding(8.dp).zIndex(1f),
                                     onClick = { showingDialog = false },
                                 ) {
-                                    Icon(
+                                    AppIcon(
                                         imageVector = MaterialSymbols.Close,
                                         contentDescription = stringResource(Res.string.close),
                                         tint = Color.White

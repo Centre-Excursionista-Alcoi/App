@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,7 +48,7 @@ fun PasswordFormField(
             AdaptiveIconButton(
                 onClick = { displayingPassword = !displayingPassword }
             ) {
-                Icon(
+                AppIcon(
                     if (displayingPassword) MaterialSymbols.VisibilityOff else MaterialSymbols.Visibility,
                     stringResource(if (displayingPassword) Res.string.password_hide else Res.string.password_show)
                 )

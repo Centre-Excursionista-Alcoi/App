@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -115,7 +115,7 @@ fun InventoryItemInformationDialog(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(MaterialSymbols.Nfc, null, modifier = Modifier.size(64.dp).padding(16.dp))
+                    AppIcon(MaterialSymbols.Nfc, null, modifier = Modifier.size(64.dp).padding(16.dp))
                 }
             },
             confirmButton = {
@@ -201,7 +201,7 @@ fun InventoryItemInformationDialog(
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(1f).padding(start = 8.dp)
                                 )
-                                Icon(
+                                AppIcon(
                                     MaterialSymbols.Delete,
                                     stringResource(Res.string.delete),
                                     modifier = Modifier.clickable { onReadManufacturerData("") }
@@ -274,7 +274,7 @@ private fun ImageDisplay(
                         PlatformPrinter.printImage(imageData)
                     }
                 ) {
-                    Icon(MaterialSymbols.Print, null)
+                    AppIcon(MaterialSymbols.Print, null)
                 }
             }
             // TODO: Implement sharing QR codes and barcodes
@@ -285,7 +285,7 @@ private fun ImageDisplay(
                         PlatformShareLogic.share(imageData, ContentType.Image.PNG)
                     }
                 ) {
-                    Icon(Icons.Default.Share, null)
+                    AppIcon(Icons.Default.Share, null)
                 }
             }*/
         }
