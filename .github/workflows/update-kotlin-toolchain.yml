@@ -1,0 +1,50 @@
+name: Update Kotlin toolchain
+
+# Dependabot ignores Kotlin, Gradle and AGP (see .github/dependabot.yml): they must be bumped together, to versions the
+# Kotlin Multiplatform compatibility table lists as working with each other. This does what Dependabot does, only for
+# them: opens a PR with the newest compatible set.
+#
+# PRs opened with the default GITHUB_TOKEN don't trigger other workflows (tests, compatibility check). To have them run,
+# add a personal access token or GitHub App token with `contents` and `pull-requests` write as the
+# TOOLCHAIN_UPDATE_TOKEN secret.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    name: Update Kotlin, Gradle and AGP
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.TOOLCHAIN_UPDATE_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.TOOLCHAIN_UPDATE_TOKEN || github.token }}
+
+      - name: Look for newer versions
+        id: update
+        run: python3 .github/scripts/update_kotlin_toolchain.py
+
+      - name: Open the PR
+        if: steps.update.outputs.branch != ''
+        env:
+          BRANCH: ${{ steps.update.outputs.branch }}
+          TITLE: ${{ steps.update.outputs.title }}
+          BODY: ${{ steps.update.outputs.body }}
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "$BRANCH already exists, a PR for these versions was opened before."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add gradle/libs.versions.toml gradle/wrapper/gradle-wrapper.properties
+          git commit -m "$TITLE"
+          git push origin "$BRANCH"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" --title "$TITLE" --body "$BODY"
