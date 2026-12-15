@@ -82,7 +82,7 @@ turbine = "1.2.1"
 webauthn4j = "0.32.1.RELEASE"
 # Real PostgreSQL binaries for tests, no Docker. Keep the binaries on the major version of production (compose.yml).
 zonky-embeddedPostgres = "2.2.3"
-zonky-postgresBinaries = "17.12.0"
+zonky-postgresBinaries = "19.0.0"
 xmlutil = "1.0.2.1"
 zoomable = "2.17.0"
 
