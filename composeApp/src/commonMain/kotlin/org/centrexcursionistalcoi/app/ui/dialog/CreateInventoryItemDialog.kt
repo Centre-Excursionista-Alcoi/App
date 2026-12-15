@@ -1,12 +1,12 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -69,7 +69,7 @@ private fun CreateInventoryItemDialog(
         title = { Text("Create item") },
         text = {
             Column {
-                OutlinedTextField(
+                AppTextField(
                     value = variation,
                     onValueChange = { variation = it },
                     label = { Text(stringResource(Res.string.create_inventory_item_variation).optional()) },
@@ -88,7 +88,7 @@ private fun CreateInventoryItemDialog(
                         itemToString = { it?.displayName ?: "" }
                     )
                 }
-                OutlinedTextField(
+                AppTextField(
                     value = amount,
                     onValueChange = { amount = it },
                     label = { Text(stringResource(Res.string.create_inventory_item_amount)) },

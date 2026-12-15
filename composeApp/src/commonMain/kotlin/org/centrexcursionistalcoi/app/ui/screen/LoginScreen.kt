@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
@@ -25,7 +26,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -442,7 +442,7 @@ private fun AuthScreen_Login(
             text = {
                 Column {
                     Text(stringResource(Res.string.login_forgot_password_dialog_message))
-                    OutlinedTextField(
+                    AppTextField(
                         state = email,
                         enabled = !isLoading,
                         label = { Text(stringResource(Res.string.email)) },
@@ -516,7 +516,7 @@ private fun AuthScreen_Login(
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 4.dp),
             )
         }
-        OutlinedTextField(
+        AppTextField(
             state = email,
             enabled = !isLoading,
             label = { Text(stringResource(Res.string.email)) },
@@ -590,7 +590,7 @@ private fun AuthScreen_Register_Email(
             text = stringResource(Res.string.register_email_message),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
         )
-        OutlinedTextField(
+        AppTextField(
             state = email,
             enabled = !isLoading,
             label = { Text(stringResource(Res.string.email)) },
@@ -639,7 +639,7 @@ private fun AuthScreen_Register_Code(
             text = stringResource(Res.string.register_code_message, email),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
         )
-        OutlinedTextField(
+        AppTextField(
             state = code,
             enabled = !isLoading,
             label = { Text(stringResource(Res.string.register_code)) },
@@ -716,7 +716,7 @@ private fun AuthScreen_Register_Method(
                 text = stringResource(Res.string.register_password_message),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             )
-            OutlinedTextField(
+            AppTextField(
                 state = username,
                 readOnly = true,
                 label = { Text(stringResource(Res.string.email)) },

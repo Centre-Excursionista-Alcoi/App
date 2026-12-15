@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
@@ -15,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -152,7 +152,7 @@ private fun PostsListView(
             val isDirty =
                 post == null || title != post.title || department?.id != post.department?.id || content.toMarkdown() != post.content || link != post.link || removedFiles.isNotEmpty() || newFiles.isNotEmpty()
 
-            OutlinedTextField(
+            AppTextField(
                 value = title,
                 onValueChange = { title = it.take(POST_TITLE_MAX_LENGTH) },
                 label = { Text(stringResource(Res.string.post_title)) },
@@ -170,7 +170,7 @@ private fun PostsListView(
                 allowNull = profile.isAdmin,
             )
 
-            OutlinedTextField(
+            AppTextField(
                 value = link,
                 onValueChange = { link = it.take(POST_LINK_MAX_LENGTH) },
                 label = { Text(stringResource(Res.string.post_link)) },

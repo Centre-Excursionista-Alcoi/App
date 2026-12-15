@@ -1,11 +1,11 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -96,7 +96,7 @@ fun DeleteDialog(
                     Column {
                         Text(message)
 
-                        OutlinedTextField(
+                        AppTextField(
                             value = reason,
                             onValueChange = { reason = it },
                             label = { Text(stringResource(Res.string.delete_dialog_reason).optional()) },

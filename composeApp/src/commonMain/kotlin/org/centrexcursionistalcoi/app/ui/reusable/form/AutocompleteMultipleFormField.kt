@@ -35,7 +35,7 @@ fun AutocompleteMultipleFormField(
         ) {
             var value by remember { mutableStateOf("") }
 
-            OutlinedTextField(
+            AppTextField(
                 value = value,
                 onValueChange = { value = it },
                 label = label,

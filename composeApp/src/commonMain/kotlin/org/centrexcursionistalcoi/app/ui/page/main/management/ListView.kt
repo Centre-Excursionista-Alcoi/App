@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
@@ -28,7 +29,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -403,7 +403,7 @@ private fun <T> ListView_ListColumn(
     }
 
     Column(modifier = modifier) {
-        OutlinedTextField(
+        AppTextField(
             value = search,
             onValueChange = { search = it },
             label = { Text(stringResource(Res.string.search)) },

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.form.AppCheckbox
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
@@ -14,7 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -176,14 +176,14 @@ private fun SpaceKeyTypeDialog(
         onDismissRequest = onDismiss,
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                OutlinedTextField(
+                AppTextField(
                     value = name,
                     onValueChange = { name = it },
                     label = { Text(stringResource(Res.string.management_spaces_key_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
+                AppTextField(
                     value = description,
                     onValueChange = { description = it },
                     label = { Text(stringResource(Res.string.space_key_description)) },
@@ -199,7 +199,7 @@ private fun SpaceKeyTypeDialog(
                         )
                         Text(space.name, modifier = Modifier.weight(1f))
                         if (space.id in maximums) {
-                            OutlinedTextField(
+                            AppTextField(
                                 value = maximums.getValue(space.id),
                                 onValueChange = { maximums = maximums + (space.id to it.filter { c -> c.isDigit() }) },
                                 label = { Text(stringResource(Res.string.management_spaces_key_max)) },
@@ -238,14 +238,14 @@ private fun SpaceKeyDialog(key: SpaceKey?, onDismiss: () -> Unit, onSave: (label
         onDismissRequest = onDismiss,
         text = {
             Column {
-                OutlinedTextField(
+                AppTextField(
                     value = label,
                     onValueChange = { label = it },
                     label = { Text(stringResource(Res.string.space_key_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
+                AppTextField(
                     value = nfc,
                     onValueChange = { nfc = it },
                     label = { Text(stringResource(Res.string.space_key_nfc)) },

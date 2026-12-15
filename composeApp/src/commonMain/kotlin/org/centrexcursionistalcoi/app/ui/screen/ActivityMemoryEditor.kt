@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
@@ -25,7 +26,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -323,7 +323,7 @@ fun MemoryEditor_Content(
         }
 
         // Place
-        OutlinedTextField(
+        AppTextField(
             value = place,
             onValueChange = onPlaceChange,
             label = { Text(stringResource(Res.string.memory_editor_place)) },
@@ -371,7 +371,7 @@ fun MemoryEditor_Content(
         }
 
         // External Participants
-        OutlinedTextField(
+        AppTextField(
             value = externalUsers,
             onValueChange = onExternalUsersChange,
             label = { Text(stringResource(Res.string.memory_editor_external_participants)) },

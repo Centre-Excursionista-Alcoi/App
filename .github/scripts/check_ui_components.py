@@ -29,6 +29,7 @@ ADAPTERS = {
     "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/icons/AppIcon.kt",
     "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/dialog/MessageDialog.kt",
     "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/reusable/form/AppSelectionControls.kt",
+    "composeApp/src/commonMain/kotlin/org/centrexcursionistalcoi/app/ui/reusable/form/AppTextField.kt",
 }
 
 IGNORE = "ui-check:ignore"
@@ -66,6 +67,8 @@ RULES = [
     (call("Checkbox", "TriStateCheckbox"), "Material Checkbox",
      "AppCheckbox (a tick: consent, a choice in a list), or FormSwitchRow if it is a setting that is on or off"),
     (call("RadioButton"), "Material RadioButton", "AppRadioButton"),
+    (call("OutlinedTextField", "TextField"), "Material text field",
+     "AppTextField (ui/reusable/form), the one place a field's look is decided"),
     (re.compile(r"(?<![A-Za-z0-9_])clickable\s*[({]"), "Modifier.clickable",
      "Modifier.adaptiveClickable (com.mohamedrejeb.calf.ui.gesture); selectable/toggleable keep their semantics"),
 ]

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.*
@@ -27,7 +28,7 @@ fun <T> DropdownSelector(
         onExpandedChange = { expanded = it },
     ) {
         @Suppress("SimplifiableCallChain") // cannot be used because itemToString is Composable
-        OutlinedTextField(
+        AppTextField(
             readOnly = true,
             singleLine = true,
             enabled = enabled,

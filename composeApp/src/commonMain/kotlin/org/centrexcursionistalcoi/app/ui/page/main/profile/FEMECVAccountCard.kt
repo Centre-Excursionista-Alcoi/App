@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
@@ -51,7 +52,7 @@ fun FEMECVAccountCard(
                         contentDescription = stringResource(Res.string.femecv_logo),
                     )
 
-                    OutlinedTextField(
+                    AppTextField(
                         value = username,
                         onValueChange = { username = it },
                         label = { Text(stringResource(Res.string.femecv_username)) },

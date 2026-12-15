@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.form.AppCheckbox
 import com.mohamedrejeb.calf.ui.datepicker.rememberAdaptiveDateRangePickerState
 import com.mohamedrejeb.calf.ui.datepicker.AdaptiveDateRangePicker
@@ -15,7 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -208,7 +208,7 @@ fun SpaceLendingCreationScreen(
             }
 
             item("notes") {
-                OutlinedTextField(
+                AppTextField(
                     value = notes,
                     onValueChange = model::setNotes,
                     label = { Text(stringResource(Res.string.space_lending_notes)) },

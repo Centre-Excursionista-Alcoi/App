@@ -8,7 +8,6 @@ import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -104,7 +103,7 @@ fun DatePickerFormField(
         }
     }
 
-    OutlinedTextField(
+    AppTextField(
         value = value?.let { formatter.format(it) } ?: noValueString,
         onValueChange = {},
         readOnly = true,
