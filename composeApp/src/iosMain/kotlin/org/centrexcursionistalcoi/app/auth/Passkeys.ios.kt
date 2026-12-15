@@ -204,7 +204,7 @@ actual class Passkeys {
         }
     }
 
-    // iOS offers to save a password on its own, when its fields are marked as such (see PasswordFormField).
+    // iOS offers to save a password on its own, when its fields are marked as such (see AppSecureTextField).
     actual suspend fun savePassword(email: String, password: String) {}
 
     private fun isAtLeast(major: Int, minor: Int): Boolean = NSProcessInfo.processInfo.isOperatingSystemAtLeastVersion(

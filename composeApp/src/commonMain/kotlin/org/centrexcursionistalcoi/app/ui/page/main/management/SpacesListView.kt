@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.form.FormSwitchRow
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
@@ -224,20 +225,20 @@ private fun SpaceEditorDialog(
         },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                OutlinedTextField(
+                AppTextField(
                     value = name,
                     onValueChange = { name = it },
                     label = { Text(stringResource(Res.string.management_spaces_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
+                AppTextField(
                     value = description,
                     onValueChange = { description = it },
                     label = { Text(stringResource(Res.string.management_spaces_description)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
-                OutlinedTextField(
+                AppTextField(
                     value = conditions,
                     onValueChange = { conditions = it },
                     label = { Text(stringResource(Res.string.management_spaces_conditions)) },
@@ -250,7 +251,7 @@ private fun SpaceEditorDialog(
                     modifier = Modifier.padding(top = 8.dp),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                    OutlinedTextField(
+                    AppTextField(
                         value = seats,
                         onValueChange = { seats = it },
                         label = { Text(stringResource(Res.string.management_spaces_seats)) },
@@ -259,7 +260,7 @@ private fun SpaceEditorDialog(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
                     )
-                    OutlinedTextField(
+                    AppTextField(
                         value = beds,
                         onValueChange = { beds = it },
                         label = { Text(stringResource(Res.string.management_spaces_beds)) },
@@ -297,14 +298,14 @@ private fun SpaceEditorDialog(
                         )
                     }
                 }
-                OutlinedTextField(
+                AppTextField(
                     value = address,
                     onValueChange = { address = it },
                     label = { Text(stringResource(Res.string.management_spaces_address)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                    OutlinedTextField(
+                    AppTextField(
                         value = latitude,
                         onValueChange = { latitude = it },
                         label = { Text(stringResource(Res.string.management_spaces_latitude)) },
@@ -313,7 +314,7 @@ private fun SpaceEditorDialog(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
                     )
-                    OutlinedTextField(
+                    AppTextField(
                         value = longitude,
                         onValueChange = { longitude = it },
                         label = { Text(stringResource(Res.string.management_spaces_longitude)) },
@@ -330,7 +331,7 @@ private fun SpaceEditorDialog(
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
-                OutlinedTextField(
+                AppTextField(
                     value = altitude,
                     onValueChange = { altitude = it },
                     label = { Text(stringResource(Res.string.management_spaces_altitude)) },
@@ -363,7 +364,7 @@ private fun SpaceEditorDialog(
                 )
                 Category.entries.forEach { category ->
                     Column(modifier = Modifier.padding(top = 4.dp)) {
-                        OutlinedTextField(
+                        AppTextField(
                             value = priceTexts.getValue(category),
                             onValueChange = { priceTexts = priceTexts + (category to it) },
                             label = { Text("${category.label()} (€)") },
@@ -422,7 +423,7 @@ private fun CloseSpaceDialog(onDismiss: () -> Unit, onClose: (reason: String) ->
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.management_spaces_close)) },
         text = {
-            OutlinedTextField(
+            AppTextField(
                 value = reason,
                 onValueChange = { reason = it },
                 label = { Text(stringResource(Res.string.management_spaces_close_reason)) },

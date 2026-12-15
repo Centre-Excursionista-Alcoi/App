@@ -1,6 +1,5 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -12,7 +11,7 @@ fun ReadOnlyFormField(
     modifier: Modifier = Modifier,
     error: String? = null,
 ) {
-    OutlinedTextField(
+    AppTextField(
         value = value,
         onValueChange = {},
         label = { Text(label) },

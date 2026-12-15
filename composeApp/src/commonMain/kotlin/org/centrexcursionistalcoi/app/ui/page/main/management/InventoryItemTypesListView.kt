@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.animation.animateColorAsState
@@ -17,7 +18,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -280,7 +280,7 @@ private fun InventoryItemTypesListView(
                 isLoading = isLoading,
             )
 
-            OutlinedTextField(
+            AppTextField(
                 value = displayName,
                 onValueChange = { displayName = it },
                 label = { Text(stringResource(Res.string.management_inventory_item_type_display_name)) },
@@ -321,7 +321,7 @@ private fun InventoryItemTypesListView(
                 allowNull = profile.isAdmin,
             )
 
-            OutlinedTextField(
+            AppTextField(
                 value = description,
                 onValueChange = { description = it },
                 label = { Text(stringResource(Res.string.management_inventory_item_type_description)) },

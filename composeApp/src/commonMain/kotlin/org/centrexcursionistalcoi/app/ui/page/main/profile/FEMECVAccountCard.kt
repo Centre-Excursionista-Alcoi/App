@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
@@ -23,7 +24,7 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.CloudOff
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.CloudSync
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.centrexcursionistalcoi.app.ui.reusable.InformationCard
-import org.centrexcursionistalcoi.app.ui.reusable.form.PasswordFormField
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppSecureTextField
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -51,7 +52,7 @@ fun FEMECVAccountCard(
                         contentDescription = stringResource(Res.string.femecv_logo),
                     )
 
-                    OutlinedTextField(
+                    AppTextField(
                         value = username,
                         onValueChange = { username = it },
                         label = { Text(stringResource(Res.string.femecv_username)) },
@@ -60,7 +61,7 @@ fun FEMECVAccountCard(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                         enabled = !isLoading,
                     )
-                    PasswordFormField(
+                    AppSecureTextField(
                         state = password,
                         label = stringResource(Res.string.femecv_password),
                         modifier = Modifier.fillMaxWidth(),

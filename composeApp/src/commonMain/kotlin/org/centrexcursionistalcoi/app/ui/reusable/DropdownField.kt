@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +36,7 @@ fun <T> DropdownField(
         expanded = expanded && enabled,
         onExpandedChange = { expanded = it },
     ) {
-        OutlinedTextField(
+        AppTextField(
             readOnly = true,
             singleLine = true,
             enabled = enabled,

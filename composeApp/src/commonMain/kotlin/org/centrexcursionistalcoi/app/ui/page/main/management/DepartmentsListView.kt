@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,7 +15,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.runtime.Composable
@@ -216,7 +216,7 @@ private fun DepartmentsListView(
                 modifier = Modifier.size(128.dp).clip(RoundedCornerShape(12.dp)),
             )
 
-            OutlinedTextField(
+            AppTextField(
                 value = displayName,
                 onValueChange = { displayName = it },
                 label = { Text(stringResource(Res.string.form_display_name)) },

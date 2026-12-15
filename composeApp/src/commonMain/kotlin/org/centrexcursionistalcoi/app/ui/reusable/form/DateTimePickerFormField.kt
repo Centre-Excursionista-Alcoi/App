@@ -90,7 +90,7 @@ fun DateTimePickerFormField(
         )
     }
 
-    OutlinedTextField(
+    AppTextField(
         value = value?.let { formatter.format(it) } ?: noValueString,
         onValueChange = {},
         readOnly = true,

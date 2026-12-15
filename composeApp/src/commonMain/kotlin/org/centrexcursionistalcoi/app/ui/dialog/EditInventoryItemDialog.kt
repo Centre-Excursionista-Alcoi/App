@@ -1,12 +1,12 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppTextField
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,7 +48,7 @@ fun EditInventoryItemDialog(
         title = { Text(stringResource(Res.string.management_inventory_item_edit)) },
         text = {
             Column {
-                OutlinedTextField(
+                AppTextField(
                     value = variation,
                     onValueChange = { variation = it },
                     label = { Text(stringResource(Res.string.create_inventory_item_variation).optional()) },
@@ -56,7 +56,7 @@ fun EditInventoryItemDialog(
                     enabled = !isLoading,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
+                AppTextField(
                     value = nfcId?.toHexString() ?: stringResource(Res.string.none),
                     onValueChange = { },
                     label = { Text(stringResource(Res.string.create_inventory_item_nfc_id).optional()) },

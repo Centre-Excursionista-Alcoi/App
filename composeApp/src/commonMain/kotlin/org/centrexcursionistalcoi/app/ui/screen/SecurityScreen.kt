@@ -66,7 +66,7 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Passkey
 import org.centrexcursionistalcoi.app.ui.reusable.LazyColumnWidthWrapper
 import org.centrexcursionistalcoi.app.ui.reusable.PasskeyExplanationCard
-import org.centrexcursionistalcoi.app.ui.reusable.form.PasswordFormField
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppSecureTextField
 import org.centrexcursionistalcoi.app.ui.reusable.settings.SettingsCategory
 import org.centrexcursionistalcoi.app.ui.reusable.settings.SettingsRow
 import org.centrexcursionistalcoi.app.viewmodel.SecurityChange
@@ -250,14 +250,14 @@ private fun SetPasswordDialog(onSet: (String) -> Unit, onDismiss: () -> Unit) {
         text = {
             Column {
                 Text(stringResource(Res.string.register_error_password_not_safe))
-                PasswordFormField(
+                AppSecureTextField(
                     state = password,
                     label = stringResource(Res.string.security_new_password),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     semanticsIsNewPassword = true,
                     showNextButton = true,
                 )
-                PasswordFormField(
+                AppSecureTextField(
                     state = passwordConfirm,
                     label = stringResource(Res.string.confirm_password),
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
@@ -303,7 +303,7 @@ private fun ConfirmIdentityDialog(
                     ) { Text(stringResource(Res.string.security_confirm_passkey)) }
                 }
                 if (canUsePassword) {
-                    PasswordFormField(
+                    AppSecureTextField(
                         state = password,
                         label = stringResource(Res.string.password),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
