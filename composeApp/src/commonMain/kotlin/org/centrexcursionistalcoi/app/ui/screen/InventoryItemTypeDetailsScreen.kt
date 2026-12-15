@@ -66,10 +66,7 @@ fun InventoryItemTypeDetailsScreen(
             TopAppBar(
                 navigationIcon = { BackButton(onBack) },
                 title = {
-                    Text(
-                        text = typeDisplayName,
-                        modifier = Modifier,
-                    )
+                    Text(typeDisplayName)
                 }
             )
         }
@@ -85,7 +82,6 @@ fun InventoryItemTypeDetailsScreen(
                     modifier = Modifier.fillMaxWidth()
                         .aspectRatio(1f)
                         .padding(bottom = 8.dp)
-                        
                 )
             }
 

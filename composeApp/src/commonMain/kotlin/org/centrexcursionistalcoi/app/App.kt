@@ -142,206 +142,204 @@ private fun App(
     if (updateProgress != null && !restartRequired) UpdateProgressDialog()
     if (restartRequired) UpdateRestartRequiredDialog()
 
-    run {
-        LaunchedEffect(Unit) { log.d { "Rendering AdaptiveNavDisplay..." } }
+    LaunchedEffect(Unit) { log.d { "Rendering AdaptiveNavDisplay..." } }
 
-        AdaptiveNavDisplay(
-            backStack = navigator.backStack,
-            modifier = Modifier.fillMaxSize().imePadding(),
-            onBack = { navigator.goBack() },
-        ) { key ->
-            when (key) {
-                is Destination.Loading -> screen(key) {
-                    LoadingScreen(
-                        onLoggedIn = {
-                            // A link the user opened wins over what a notification would open
-                            val opening = waitingLink ?: afterLoad
-                            waitingLink = null
-                            log.i { "User is logged in. Navigating to: $opening" }
-                            if (opening is Destination.Main) {
-                                // Main is the root of the stack: replace it, instead of putting another over it
-                                navigator.navigateClearingStack(opening)
-                            } else {
-                                navigator.navigateClearingStack(Destination.Main())
-                                opening?.let { navigator.navigate(Destination.backStackFor(it)) }
-                            }
-                        },
-                        onNotLoggedIn = {
-                            log.i { "User is not logged in. Navigating to login screen..." }
-                            navigator.navigateClearingStack(Destination.Login())
-                        },
-                    )
-                }
-                is Destination.Login -> screen(key) { route ->
-                    val changedPassword = route.changedPassword
-
-                    AuthScreen(
-                        changedPassword = changedPassword,
-                        onLoginSuccess = {
-                            navigator.navigateClearingStack(Destination.Loading)
-                        },
-                    )
-                }
-                is Destination.Logout -> screen(key) {
-                    LogoutScreen(
-                        afterLogout = {
-                            navigator.navigateClearingStack(Destination.Loading)
+    AdaptiveNavDisplay(
+        backStack = navigator.backStack,
+        modifier = Modifier.fillMaxSize().imePadding(),
+        onBack = { navigator.goBack() },
+    ) { key ->
+        when (key) {
+            is Destination.Loading -> screen(key) {
+                LoadingScreen(
+                    onLoggedIn = {
+                        // A link the user opened wins over what a notification would open
+                        val opening = waitingLink ?: afterLoad
+                        waitingLink = null
+                        log.i { "User is logged in. Navigating to: $opening" }
+                        if (opening is Destination.Main) {
+                            // Main is the root of the stack: replace it, instead of putting another over it
+                            navigator.navigateClearingStack(opening)
+                        } else {
+                            navigator.navigateClearingStack(Destination.Main())
+                            opening?.let { navigator.navigate(Destination.backStackFor(it)) }
                         }
-                    )
-                }
-                is Destination.Main -> screen(key) { route ->
-                    val showingAdminItemTypeId = route.showingAdminItemTypeId
-                    val showingAdminLendingsScreen = route.showingAdminLendingsScreen
-
-                    MainScreen(
-                        showingAdminItemTypeId = showingAdminItemTypeId,
-                        showingAdminLendingsScreen = showingAdminLendingsScreen,
-                        showingFemecvAccount = route.showingFemecvAccount,
-                        onLendingSignUpRequested = {
-                            navigator.navigate(Destination.LendingSignUp)
-                        },
-                        onLendingClick = {
-                            navigator.navigate(Destination.LendingDetails(it))
-                        },
-                        onMemoryEditorRequested = {
-                            navigator.navigate(Destination.LendingMemoryEditor(it.id))
-                        },
-                        onCreateMemoryRequested = {
-                            navigator.navigate(Destination.LendingMemoryEditor(null))
-                        },
-                        onOtherUserLendingClick = {
-                            navigator.navigate(Destination.Admin.LendingManagement(it))
-                        },
-                        onShoppingListConfirmed = {
-                            navigator.navigate(Destination.LendingCreation(it))
-                        },
-                        onSettingsRequested = {
-                            navigator.navigate(Destination.Settings)
-                        },
-                        onItemTypeDetailsRequested = { type ->
-                            navigator.navigate(Destination.ItemTypeDetails(type))
-                        },
-                        onLogoutRequested = {
-                            navigator.navigateClearingStack(Destination.Logout)
-                        },
-                        onEditMemoryRequest = {
-                            navigator.navigate(Destination.MemoryEditor(it.id))
-                        },
-                        onSpaceDetailsRequested = { navigator.navigate(Destination.SpaceDetails(it)) },
-                        onSpaceBookRequested = { navigator.navigate(Destination.SpaceLendingCreation(it)) },
-                        onSpaceLendingClick = { navigator.navigate(Destination.SpaceLendingDetails(it)) },
-                    )
-                }
-                is Destination.Security -> screen(key) {
-                    SecurityScreen(onBack = { navigator.goBack() })
-                }
-                is Destination.Settings -> screen(key) {
-                    SettingsScreen(
-                        onBack = {
-                            navigator.goBack()
-                        },
-                        onSecurityRequested = {
-                            navigator.navigate(Destination.Security)
-                        },
-                        onDeleteAccount = {
-                            navigator.navigateClearingStack(Destination.Loading)
-                        },
-                    )
-                }
-
-                is Destination.LendingDetails -> screen(key) { route ->
-                    val lendingId = route.lendingId
-
-                    LendingDetailsScreen(
-                        lendingId = lendingId,
-                        onMemoryEditorRequested = {
-                            navigator.navigate(Destination.LendingMemoryEditor(lendingId))
-                        },
-                        onBack = { navigator.goBack() }
-                    )
-                }
-
-                is Destination.ItemTypeDetails -> screen(key) { route ->
-                    val typeId = route.typeId
-                    val displayName = route.displayName
-
-                    InventoryItemTypeDetailsScreen(
-                        typeId = typeId,
-                        typeDisplayName = displayName,
-                        onBack = { navigator.goBack() },
-                    )
-                }
-
-                is Destination.Admin.LendingManagement -> screen(key) { route ->
-                    val lendingId = route.lendingId
-
-                    LendingManagementScreen(
-                        lendingId = lendingId,
-                        onBack = { navigator.goBack() },
-                    )
-                }
-
-                is Destination.LendingSignUp -> screen(key) {
-                    LendingSignUpScreen(
-                        onSignUpComplete = {
-                            navigator.navigatePoppingUpTo(Destination.Main(), Destination.Main::class)
-                        },
-                        onBackRequested = { navigator.goBack() }
-                    )
-                }
-                is Destination.LendingCreation -> screen(key) { route ->
-                    val items = route.shoppingList
-
-                    LaunchedEffect(items) {
-                        // If there are no items, go back
-                        if (items.isEmpty()) navigator.goBack()
-                    }
-
-                    LendingCreationScreen(
-                        originalShoppingList = items,
-                        onLendingCreated = {
-                            navigator.navigatePoppingUpTo(Destination.Main(), Destination.Main::class)
-                        }
-                    ) { navigator.goBack() }
-                }
-                is Destination.SpaceDetails -> screen(key) { route ->
-                    SpaceDetailsScreen(
-                        spaceId = route.spaceId,
-                        onBook = { navigator.navigate(Destination.SpaceLendingCreation(route.spaceId)) },
-                        onBack = { navigator.goBack() },
-                    )
-                }
-                is Destination.SpaceLendingCreation -> screen(key) { route ->
-                    SpaceLendingCreationScreen(
-                        spaceId = route.spaceId,
-                        lendingId = route.lendingId,
-                        onDone = { lendingId ->
-                            // Leave the booking form: show the lending in its place
-                            navigator.goBack()
-                            if (route.lendingId == null) navigator.navigate(Destination.SpaceLendingDetails(lendingId))
-                        },
-                        onBack = { navigator.goBack() },
-                    )
-                }
-                is Destination.SpaceLendingDetails -> screen(key) { route ->
-                    SpaceLendingDetailsScreen(
-                        lendingId = route.lendingId,
-                        onEdit = { lending -> navigator.navigate(Destination.SpaceLendingCreation(lending.space, lending.id)) },
-                        onBack = { navigator.goBack() },
-                    )
-                }
-                is Destination.LendingMemoryEditor -> screen(key) { route ->
-                    val lendingId = route.lendingId
-
-                    ActivityMemoryEditor(lendingId = lendingId, memoryId = null) { navigator.goBack() }
-                }
-                is Destination.MemoryEditor -> screen(key) { route ->
-                    val memoryId = route.memoryId
-
-                    ActivityMemoryEditor(lendingId = null, memoryId = memoryId) { navigator.goBack() }
-                }
-                else -> error("Unknown destination: $key")
+                    },
+                    onNotLoggedIn = {
+                        log.i { "User is not logged in. Navigating to login screen..." }
+                        navigator.navigateClearingStack(Destination.Login())
+                    },
+                )
             }
+            is Destination.Login -> screen(key) { route ->
+                val changedPassword = route.changedPassword
+
+                AuthScreen(
+                    changedPassword = changedPassword,
+                    onLoginSuccess = {
+                        navigator.navigateClearingStack(Destination.Loading)
+                    },
+                )
+            }
+            is Destination.Logout -> screen(key) {
+                LogoutScreen(
+                    afterLogout = {
+                        navigator.navigateClearingStack(Destination.Loading)
+                    }
+                )
+            }
+            is Destination.Main -> screen(key) { route ->
+                val showingAdminItemTypeId = route.showingAdminItemTypeId
+                val showingAdminLendingsScreen = route.showingAdminLendingsScreen
+
+                MainScreen(
+                    showingAdminItemTypeId = showingAdminItemTypeId,
+                    showingAdminLendingsScreen = showingAdminLendingsScreen,
+                    showingFemecvAccount = route.showingFemecvAccount,
+                    onLendingSignUpRequested = {
+                        navigator.navigate(Destination.LendingSignUp)
+                    },
+                    onLendingClick = {
+                        navigator.navigate(Destination.LendingDetails(it))
+                    },
+                    onMemoryEditorRequested = {
+                        navigator.navigate(Destination.LendingMemoryEditor(it.id))
+                    },
+                    onCreateMemoryRequested = {
+                        navigator.navigate(Destination.LendingMemoryEditor(null))
+                    },
+                    onOtherUserLendingClick = {
+                        navigator.navigate(Destination.Admin.LendingManagement(it))
+                    },
+                    onShoppingListConfirmed = {
+                        navigator.navigate(Destination.LendingCreation(it))
+                    },
+                    onSettingsRequested = {
+                        navigator.navigate(Destination.Settings)
+                    },
+                    onItemTypeDetailsRequested = { type ->
+                        navigator.navigate(Destination.ItemTypeDetails(type))
+                    },
+                    onLogoutRequested = {
+                        navigator.navigateClearingStack(Destination.Logout)
+                    },
+                    onEditMemoryRequest = {
+                        navigator.navigate(Destination.MemoryEditor(it.id))
+                    },
+                    onSpaceDetailsRequested = { navigator.navigate(Destination.SpaceDetails(it)) },
+                    onSpaceBookRequested = { navigator.navigate(Destination.SpaceLendingCreation(it)) },
+                    onSpaceLendingClick = { navigator.navigate(Destination.SpaceLendingDetails(it)) },
+                )
+            }
+            is Destination.Security -> screen(key) {
+                SecurityScreen(onBack = { navigator.goBack() })
+            }
+            is Destination.Settings -> screen(key) {
+                SettingsScreen(
+                    onBack = {
+                        navigator.goBack()
+                    },
+                    onSecurityRequested = {
+                        navigator.navigate(Destination.Security)
+                    },
+                    onDeleteAccount = {
+                        navigator.navigateClearingStack(Destination.Loading)
+                    },
+                )
+            }
+
+            is Destination.LendingDetails -> screen(key) { route ->
+                val lendingId = route.lendingId
+
+                LendingDetailsScreen(
+                    lendingId = lendingId,
+                    onMemoryEditorRequested = {
+                        navigator.navigate(Destination.LendingMemoryEditor(lendingId))
+                    },
+                    onBack = { navigator.goBack() }
+                )
+            }
+
+            is Destination.ItemTypeDetails -> screen(key) { route ->
+                val typeId = route.typeId
+                val displayName = route.displayName
+
+                InventoryItemTypeDetailsScreen(
+                    typeId = typeId,
+                    typeDisplayName = displayName,
+                    onBack = { navigator.goBack() },
+                )
+            }
+
+            is Destination.Admin.LendingManagement -> screen(key) { route ->
+                val lendingId = route.lendingId
+
+                LendingManagementScreen(
+                    lendingId = lendingId,
+                    onBack = { navigator.goBack() },
+                )
+            }
+
+            is Destination.LendingSignUp -> screen(key) {
+                LendingSignUpScreen(
+                    onSignUpComplete = {
+                        navigator.navigatePoppingUpTo(Destination.Main(), Destination.Main::class)
+                    },
+                    onBackRequested = { navigator.goBack() }
+                )
+            }
+            is Destination.LendingCreation -> screen(key) { route ->
+                val items = route.shoppingList
+
+                LaunchedEffect(items) {
+                    // If there are no items, go back
+                    if (items.isEmpty()) navigator.goBack()
+                }
+
+                LendingCreationScreen(
+                    originalShoppingList = items,
+                    onLendingCreated = {
+                        navigator.navigatePoppingUpTo(Destination.Main(), Destination.Main::class)
+                    }
+                ) { navigator.goBack() }
+            }
+            is Destination.SpaceDetails -> screen(key) { route ->
+                SpaceDetailsScreen(
+                    spaceId = route.spaceId,
+                    onBook = { navigator.navigate(Destination.SpaceLendingCreation(route.spaceId)) },
+                    onBack = { navigator.goBack() },
+                )
+            }
+            is Destination.SpaceLendingCreation -> screen(key) { route ->
+                SpaceLendingCreationScreen(
+                    spaceId = route.spaceId,
+                    lendingId = route.lendingId,
+                    onDone = { lendingId ->
+                        // Leave the booking form: show the lending in its place
+                        navigator.goBack()
+                        if (route.lendingId == null) navigator.navigate(Destination.SpaceLendingDetails(lendingId))
+                    },
+                    onBack = { navigator.goBack() },
+                )
+            }
+            is Destination.SpaceLendingDetails -> screen(key) { route ->
+                SpaceLendingDetailsScreen(
+                    lendingId = route.lendingId,
+                    onEdit = { lending -> navigator.navigate(Destination.SpaceLendingCreation(lending.space, lending.id)) },
+                    onBack = { navigator.goBack() },
+                )
+            }
+            is Destination.LendingMemoryEditor -> screen(key) { route ->
+                val lendingId = route.lendingId
+
+                ActivityMemoryEditor(lendingId = lendingId, memoryId = null) { navigator.goBack() }
+            }
+            is Destination.MemoryEditor -> screen(key) { route ->
+                val memoryId = route.memoryId
+
+                ActivityMemoryEditor(lendingId = null, memoryId = memoryId) { navigator.goBack() }
+            }
+            else -> error("Unknown destination: $key")
         }
     }
 }

@@ -131,9 +131,7 @@ fun <T> ListCard(
                     targetValue = if (shouldHighlight) MaterialTheme.colorScheme.primary else Color.Unspecified
                 )
                 ListItem(
-                    headlineContent = {
-                        Text(displayName(item))
-                    },
+                    headlineContent = { Text(displayName(item)) },
                     supportingContent = if (supportingContent != null) {
                         { supportingContent(item) }
                     } else null,
