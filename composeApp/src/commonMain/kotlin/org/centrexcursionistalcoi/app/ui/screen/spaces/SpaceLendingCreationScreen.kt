@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import com.mohamedrejeb.calf.ui.datepicker.rememberAdaptiveDateRangePickerState
+import com.mohamedrejeb.calf.ui.datepicker.AdaptiveDateRangePicker
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
@@ -7,19 +9,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePickerDefaults
-import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -116,7 +115,7 @@ fun SpaceLendingCreationScreen(
             return@Scaffold
         }
         // The date picker is the only owner of the chosen dates: everything else reads them from it
-        val pickerState = rememberDateRangePickerState(
+        val pickerState = rememberAdaptiveDateRangePickerState(
             initialSelectedStartDateMillis = model.initialDates?.first?.toEpochMillis(),
             initialSelectedEndDateMillis = model.initialDates?.second?.toEpochMillis(),
             selectableDates = FutureSelectableDates(from = today, inclusive = true),
@@ -142,10 +141,10 @@ fun SpaceLendingCreationScreen(
                 Text(stringResource(Res.string.space_lending_dates_hint), style = MaterialTheme.typography.bodySmall)
             }
             item("dates") {
-                DateRangePicker(
+                AdaptiveDateRangePicker(
                     state = pickerState,
                     title = {},
-                    modifier = Modifier.fillMaxWidth().height(400.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     colors = DatePickerDefaults.colors(containerColor = Color.Transparent),
                 )
             }

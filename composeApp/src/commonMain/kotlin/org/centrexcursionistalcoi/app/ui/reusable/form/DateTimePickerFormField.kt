@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import com.mohamedrejeb.calf.ui.datepicker.rememberAdaptiveDatePickerState
+import com.mohamedrejeb.calf.ui.datepicker.AdaptiveDatePicker
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import com.mohamedrejeb.calf.ui.timepicker.rememberAdaptiveTimePickerState
 import com.mohamedrejeb.calf.ui.timepicker.AdaptiveTimePicker
@@ -121,7 +123,7 @@ private fun DateTimePickerDialog(
     onConfirm: (LocalDateTime) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
-    val datePickerState = rememberDatePickerState(
+    val datePickerState = rememberAdaptiveDatePickerState(
         initialSelectedDateMillis = initialValue?.date?.toEpochDays()?.times(MILLIS_PER_DAY),
         selectableDates = selectableDates,
     )
@@ -202,7 +204,7 @@ private fun DateTimePickerDialog(
                         when (page) {
                             // title = null: DatePicker's own "Select date" headline would otherwise duplicate
                             // the AlertDialog's title above it.
-                            0 -> DatePicker(state = datePickerState, title = null)
+                            0 -> AdaptiveDatePicker(state = datePickerState, title = null)
                             else -> if (includeTime) {
                                 AdaptiveTimePicker(state = timePickerState, layoutType = TimePickerLayoutType.Vertical)
                             }

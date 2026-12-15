@@ -58,6 +58,10 @@ RULES = [
      "AdaptiveCircularProgressIndicator (com.mohamedrejeb.calf.ui.progress)"),
     (call("TimePicker", "rememberTimePickerState"), "Material time picker",
      "AdaptiveTimePicker / rememberAdaptiveTimePickerState (com.mohamedrejeb.calf.ui.timepicker)"),
+    (call("DatePicker", "rememberDatePickerState"), "Material date picker",
+     "AdaptiveDatePicker / rememberAdaptiveDatePickerState (com.mohamedrejeb.calf.ui.datepicker)"),
+    (call("DateRangePicker", "rememberDateRangePickerState"), "Material date range picker",
+     "AdaptiveDateRangePicker / rememberAdaptiveDateRangePickerState (com.mohamedrejeb.calf.ui.datepicker)"),
     (re.compile(r"(?<![A-Za-z0-9_])clickable\s*[({]"), "Modifier.clickable",
      "Modifier.adaptiveClickable (com.mohamedrejeb.calf.ui.gesture); selectable/toggleable keep their semantics"),
 ]
