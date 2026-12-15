@@ -1,0 +1,26 @@
+name: Kotlin compatibility
+
+# Kotlin, Gradle, AGP and Xcode versions are linked, and Dependabot doesn't update AGP (see .github/dependabot.yml).
+# Checks the Gradle and AGP versions against the Kotlin Multiplatform compatibility table, fetched live from
+# https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html#version-compatibility
+#
+# Runs on pull_request, not pull_request_target (blocked by default in public repositories), so it can't comment
+# on PRs: it fails with an error annotation instead.
+on:
+  pull_request:
+    paths:
+      - 'gradle/libs.versions.toml'
+      - 'gradle/wrapper/gradle-wrapper.properties'
+      - '.github/scripts/check_kotlin_compatibility.py'
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin-compatibility:
+    name: Check Kotlin compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check versions
+        run: python3 .github/scripts/check_kotlin_compatibility.py
