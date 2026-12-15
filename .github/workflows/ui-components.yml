@@ -1,0 +1,30 @@
+name: UI components
+
+# Warns when a PR adds client code that uses a Material 3 component we have an adaptive replacement for (Calf's, or our
+# own adapters: AGENTS.md, section 7). Only the lines the PR adds are checked, and it only warns, with annotations on the
+# changed lines: add `ui-check:ignore` in a comment to a line that is right as it is.
+#
+# Runs on pull_request, not pull_request_target (blocked by default in public repositories), so it can't comment on
+# PRs. For a PR in a stack, the base is the branch below it, so it only sees the PR's own lines.
+on:
+  pull_request:
+    paths:
+      - 'composeApp/src/**/*.kt'
+      - '.github/scripts/check_ui_components.py'
+      - '.github/workflows/ui-components.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ui-components:
+    name: Check UI components
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # The diff against the PR's base needs its history
+      - name: Check the lines this PR adds
+        env:
+          UI_CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/scripts/check_ui_components.py
