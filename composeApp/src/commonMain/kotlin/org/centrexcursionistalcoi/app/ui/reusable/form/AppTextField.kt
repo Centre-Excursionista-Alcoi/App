@@ -34,7 +34,6 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Visibility
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.VisibilityOff
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.input.VisualTransformation
 
 /*
  * The app's text field. Calf has no adaptive text field, so this is where one would go: every field in the app is drawn
@@ -45,7 +44,10 @@ import androidx.compose.ui.text.input.VisualTransformation
  * another look should change here (or get a parameter), not be restyled at the call site.
  */
 
-/** A text field holding a [String], like [OutlinedTextField]. */
+/**
+ * A text field holding a [String], like [OutlinedTextField]. It has no `visualTransformation`: Compose deprecated the text
+ * fields that take one, in favor of the [TextFieldState] overload and its `OutputTransformation`.
+ */
 @Composable
 fun AppTextField(
     value: String,
@@ -62,7 +64,6 @@ fun AppTextField(
     suffix: @Composable (() -> Unit)? = null,
     supportingText: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     singleLine: Boolean = false,
@@ -85,7 +86,6 @@ fun AppTextField(
         suffix = suffix,
         supportingText = supportingText,
         isError = isError,
-        visualTransformation = visualTransformation,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         singleLine = singleLine,
