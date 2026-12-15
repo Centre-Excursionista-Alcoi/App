@@ -2,6 +2,7 @@ package org.centrexcursionistalcoi.app.ui.screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
@@ -14,7 +15,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -66,7 +66,6 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Passkey
 import org.centrexcursionistalcoi.app.ui.reusable.LazyColumnWidthWrapper
 import org.centrexcursionistalcoi.app.ui.reusable.PasskeyExplanationCard
-import org.centrexcursionistalcoi.app.ui.reusable.buttons.BackButton
 import org.centrexcursionistalcoi.app.ui.reusable.form.PasswordFormField
 import org.centrexcursionistalcoi.app.ui.reusable.settings.SettingsCategory
 import org.centrexcursionistalcoi.app.ui.reusable.settings.SettingsRow
@@ -78,7 +77,7 @@ import org.koin.compose.viewmodel.koinViewModel
 /** How the user signs in: their passkeys and password, which they can add, change and remove. */
 @Composable
 fun SecurityScreen(
-    onBack: () -> Unit,
+    contentPadding: PaddingValues = PaddingValues(),
     model: SecurityViewModel = koinViewModel(),
 ) {
     val info by model.info.collectAsState()
@@ -104,11 +103,10 @@ fun SecurityScreen(
         isPasskeysSupported = model.isPasskeysSupported,
         onAddPasskey = model::addPasskey,
         onChange = model::request,
-        onBack = onBack,
+        contentPadding = contentPadding,
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SecurityScreen(
     info: SecurityInfo?,
@@ -117,7 +115,7 @@ private fun SecurityScreen(
     isPasskeysSupported: Boolean,
     onAddPasskey: () -> Unit,
     onChange: (SecurityChange) -> Unit,
-    onBack: () -> Unit,
+    contentPadding: PaddingValues = PaddingValues(),
 ) {
     var settingPassword by remember { mutableStateOf(false) }
     if (settingPassword) {
@@ -130,14 +128,7 @@ private fun SecurityScreen(
         )
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                navigationIcon = { BackButton(onBack) },
-                title = { Text(stringResource(Res.string.security_title)) },
-            )
-        }
-    ) { paddingValues ->
+    Scaffold(modifier = Modifier.padding(contentPadding)) { paddingValues ->
         LazyColumnWidthWrapper(modifier = Modifier.padding(paddingValues).fillMaxWidth()) {
             if (isLoading) {
                 item(key = "loading") { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
