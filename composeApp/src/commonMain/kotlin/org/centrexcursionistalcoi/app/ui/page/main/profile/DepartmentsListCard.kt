@@ -1,7 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.dialog.JobMessageDialog
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -67,7 +67,7 @@ fun DepartmentsListCard(
                         val imageFile by department.rememberImageFile()
                         AsyncByteImage(
                             imageFile,
-                            modifier = Modifier.aspectRatio(1f).clickable(enabled = !isLoading) {
+                            modifier = Modifier.aspectRatio(1f).adaptiveClickable(enabled = !isLoading) {
                                 isLoading = true
                                 onJoinDepartmentRequested(department).invokeOnCompletion {
                                     isLoading = false
@@ -79,7 +79,7 @@ fun DepartmentsListCard(
                 }
             },
             confirmButton = {
-                TextButton(enabled = !isLoading, onClick = { requestedDepartmentJoin = false }) {
+                AppTextButton(enabled = !isLoading, onClick = { requestedDepartmentJoin = false }) {
                     Text(stringResource(Res.string.close))
                 }
             }
@@ -127,7 +127,7 @@ fun DepartmentsListCard(
                         Text(stringResource(Res.string.departments_member_pending))
                     }
                 },
-                modifier = Modifier.clickable(enabled = onLeaveDepartmentRequested != null && canLeaveDepartment(department)) {
+                modifier = Modifier.adaptiveClickable(enabled = onLeaveDepartmentRequested != null && canLeaveDepartment(department)) {
                     leavingDepartment = department
                 },
             )

@@ -1,12 +1,12 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,7 +70,7 @@ fun QualificationDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 enabled = !isLoading && trimmedName.isNotEmpty() && isDirty,
                 onClick = {
                     isLoading = true
@@ -82,7 +82,7 @@ fun QualificationDialog(
             ) { Text(stringResource(Res.string.save)) }
         },
         dismissButton = {
-            TextButton(enabled = !isLoading, onClick = onDismissRequested) { Text(stringResource(Res.string.close)) }
+            AppTextButton(enabled = !isLoading, onClick = onDismissRequested) { Text(stringResource(Res.string.close)) }
         },
     )
 }
@@ -129,7 +129,7 @@ fun DepartmentMemberQualificationsDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 enabled = !isLoading && selectedIds != currentlyHeldIds,
                 onClick = {
                     isLoading = true
@@ -141,7 +141,7 @@ fun DepartmentMemberQualificationsDialog(
             ) { Text(stringResource(Res.string.save)) }
         },
         dismissButton = {
-            TextButton(enabled = !isLoading, onClick = onDismissRequested) { Text(stringResource(Res.string.close)) }
+            AppTextButton(enabled = !isLoading, onClick = onDismissRequested) { Text(stringResource(Res.string.close)) }
         },
     )
 }

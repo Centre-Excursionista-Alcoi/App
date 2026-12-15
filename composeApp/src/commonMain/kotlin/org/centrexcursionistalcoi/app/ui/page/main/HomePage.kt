@@ -1,5 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.page.main
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,7 +14,6 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowSizeClass
@@ -162,7 +164,7 @@ fun HomePage(
                     ),
                     modifier = Modifier.padding(bottom = 12.dp),
                 ) {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = onFemecvAccountRequested,
                     ) {
@@ -182,7 +184,7 @@ fun HomePage(
                     contentDescription = stringResource(Res.string.permission_notification_title),
                     modifier = Modifier.padding(bottom = 12.dp),
                 ) {
-                    OutlinedButton(
+                    AppTextButton(
                         modifier = Modifier.weight(1f).padding(end = 4.dp),
                         onClick = onNotificationPermissionDenyRequest,
                     ) {
@@ -191,7 +193,7 @@ fun HomePage(
                         Text(stringResource(Res.string.permission_deny))
                     }
                     if (notificationPermissionResult == NotificationPermissionResult.NotAllowed) {
-                        OutlinedButton(
+                        AppButton(
                             modifier = Modifier.weight(1f).padding(start = 4.dp),
                             onClick = { permissionHelper.openSettings() },
                         ) {
@@ -200,7 +202,7 @@ fun HomePage(
                             Text(stringResource(Res.string.permission_settings))
                         }
                     } else {
-                        OutlinedButton(
+                        AppButton(
                             modifier = Modifier.weight(1f).padding(start = 4.dp),
                             onClick = onNotificationPermissionRequest,
                         ) {

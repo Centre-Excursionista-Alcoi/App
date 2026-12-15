@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DateRangePicker
@@ -257,7 +257,7 @@ fun SpaceLendingCreationScreen(
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 }
-                Button(
+                AppButton(
                     onClick = {
                         if (checkIn != null && checkOut != null) model.submit(checkIn, checkOut, onDone)
                     },

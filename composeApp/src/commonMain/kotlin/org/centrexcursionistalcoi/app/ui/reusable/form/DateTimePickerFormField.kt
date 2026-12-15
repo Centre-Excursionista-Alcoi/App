@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import com.mohamedrejeb.calf.ui.timepicker.rememberAdaptiveTimePickerState
 import com.mohamedrejeb.calf.ui.timepicker.AdaptiveTimePicker
 import androidx.compose.foundation.layout.*
@@ -211,7 +212,7 @@ private fun DateTimePickerDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 enabled = datePickerState.selectedDateMillis != null,
                 onClick = {
                     val date = LocalDate.fromEpochDays(datePickerState.selectedDateMillis!! / MILLIS_PER_DAY)
@@ -223,7 +224,7 @@ private fun DateTimePickerDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            AppTextButton(onClick = onDismissRequest) {
                 Text(stringResource(Res.string.cancel))
             }
         },

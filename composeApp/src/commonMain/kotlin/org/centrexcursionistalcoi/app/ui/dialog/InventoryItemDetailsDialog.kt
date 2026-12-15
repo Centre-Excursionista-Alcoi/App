@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,7 +59,7 @@ fun InventoryItemDetailsDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 onClick = { editing = true },
             ) {
                 Text(stringResource(Res.string.edit))

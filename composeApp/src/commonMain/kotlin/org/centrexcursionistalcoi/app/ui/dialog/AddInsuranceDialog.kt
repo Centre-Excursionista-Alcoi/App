@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,7 +13,6 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -128,7 +128,7 @@ fun AddInsuranceDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 onClick = {
                     isLoading = true
                     val request = onCreate(
@@ -150,7 +150,7 @@ fun AddInsuranceDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            AppTextButton(onClick = onDismissRequest) {
                 Text(stringResource(Res.string.cancel))
             }
         },

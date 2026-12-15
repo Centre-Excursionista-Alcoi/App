@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import com.mohamedrejeb.calf.ui.progress.AdaptiveCircularProgressIndicator
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -116,7 +116,7 @@ fun AsyncByteImage(
                         contentDescription = contentDescription,
                         modifier = Modifier.fillMaxSize().then(
                             if (canBeMaximized)
-                                Modifier.clickable { showingDialog = true }
+                                Modifier.adaptiveClickable { showingDialog = true }
                             else
                                 Modifier
                         ),

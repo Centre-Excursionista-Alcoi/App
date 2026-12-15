@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -24,7 +24,7 @@ fun NoInsurancesCard(onAddInsuranceRequested: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).padding(top = 8.dp)
         )
-        TextButton(
+        AppTextButton(
             onClick = onAddInsuranceRequested,
             modifier = Modifier.fillMaxWidth().padding(8.dp)
         ) { Text(stringResource(Res.string.lending_no_active_insurances_action)) }

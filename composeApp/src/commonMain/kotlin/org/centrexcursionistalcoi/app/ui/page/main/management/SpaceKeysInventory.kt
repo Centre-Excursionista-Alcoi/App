@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,14 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -69,7 +68,7 @@ fun SpaceKeysInventory(model: SpacesManagementViewModel, spaces: List<Space>) {
 
     Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
         Text(stringResource(Res.string.space_keys_inventory), style = MaterialTheme.typography.titleMedium)
-        OutlinedButton(onClick = { creatingType = true }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        AppButton(onClick = { creatingType = true }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Text(stringResource(Res.string.space_key_type_add))
         }
         if (types.orEmpty().isEmpty()) Text(stringResource(Res.string.space_keys_inventory_empty))
@@ -96,14 +95,14 @@ fun SpaceKeysInventory(model: SpacesManagementViewModel, spaces: List<Space>) {
                                 ),
                                 modifier = Modifier.weight(1f),
                             )
-                            TextButton(onClick = { keyDialog = type to key }) { Text(stringResource(Res.string.edit)) }
-                            TextButton(onClick = { model.deleteKey(key.id) }) { Text(stringResource(Res.string.delete)) }
+                            AppTextButton(onClick = { keyDialog = type to key }) { Text(stringResource(Res.string.edit)) }
+                            AppTextButton(destructive = true, onClick = { model.deleteKey(key.id) }) { Text(stringResource(Res.string.delete)) }
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { keyDialog = type to null }) { Text(stringResource(Res.string.space_key_add)) }
-                        TextButton(onClick = { typeDialog = type }) { Text(stringResource(Res.string.edit)) }
-                        TextButton(onClick = { deletingType = type }) { Text(stringResource(Res.string.delete)) }
+                        AppTextButton(onClick = { keyDialog = type to null }) { Text(stringResource(Res.string.space_key_add)) }
+                        AppTextButton(onClick = { typeDialog = type }) { Text(stringResource(Res.string.edit)) }
+                        AppTextButton(destructive = true, onClick = { deletingType = type }) { Text(stringResource(Res.string.delete)) }
                     }
                 }
             }
@@ -213,7 +212,7 @@ private fun SpaceKeyTypeDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 enabled = name.isNotBlank() && maximums.values.all { (it.toIntOrNull() ?: 0) > 0 },
                 onClick = {
                     onSave(
@@ -224,7 +223,7 @@ private fun SpaceKeyTypeDialog(
                 },
             ) { Text(stringResource(Res.string.management_spaces_save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) } },
+        dismissButton = { AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) } },
     )
 }
 
@@ -258,10 +257,10 @@ private fun SpaceKeyDialog(key: SpaceKey?, onDismiss: () -> Unit, onSave: (label
             }
         },
         confirmButton = {
-            TextButton(enabled = nfcId != null, onClick = { onSave(label.trim(), nfcId!!) }) {
+            AppTextButton(enabled = nfcId != null, onClick = { onSave(label.trim(), nfcId!!) }) {
                 Text(stringResource(Res.string.management_spaces_save))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) } },
+        dismissButton = { AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) } },
     )
 }

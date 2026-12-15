@@ -1,5 +1,9 @@
 package org.centrexcursionistalcoi.app.ui.screen.admin
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import com.mohamedrejeb.calf.ui.progress.AdaptiveCircularProgressIndicator
@@ -8,7 +12,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -21,20 +24,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -342,7 +342,7 @@ fun LazyListScope.lendingManagementScreenContent(
 
             if (status == Lending.Status.REQUESTED) {
                 var isConfirming by remember { mutableStateOf(false) }
-                ElevatedButton(
+                AppButton(
                     enabled = !isConfirming,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp, start = 12.dp, end = 12.dp),
                     onClick = {
@@ -365,7 +365,7 @@ fun LazyListScope.lendingManagementScreenContent(
                         modifier = Modifier.weight(1f),
                     )
                     var skippingMemory by remember { mutableStateOf(false) }
-                    TextButton(
+                    AppTextButton(
                         enabled = !skippingMemory,
                         onClick = {
                             skippingMemory = true
@@ -607,7 +607,7 @@ private fun GeneralLendingDetailsExtra(
     )
 
     Row(modifier = Modifier.padding(top = 12.dp, start = 12.dp, end = 12.dp)) {
-        OutlinedButton(
+        AppOutlinedButton(
             modifier = Modifier.weight(1f).padding(end = 4.dp),
             onClick = {
                 scope.launch {
@@ -619,7 +619,7 @@ private fun GeneralLendingDetailsExtra(
             AppIcon(MaterialSymbols.ContactPhone, stringResource(Res.string.lending_details_copy_number))
             Text(stringResource(Res.string.lending_details_copy_number), Modifier.weight(1f).padding(start = 8.dp))
         }
-        OutlinedButton(
+        AppOutlinedButton(
             modifier = Modifier.weight(1f).padding(start = 4.dp),
             onClick = {
                 uriHandler.openUri("mailto:${lending.user.email}")
@@ -640,7 +640,7 @@ private fun GeneralLendingDetailsExtra(
             "+34$phone"
         }.replace(" ", "").replace("(", "").replace(")", "")
 
-        OutlinedButton(
+        AppOutlinedButton(
             modifier = Modifier.weight(1f).padding(end = 4.dp),
             onClick = {
                 uriHandler.openUri("tel:$internationalPhone")
@@ -650,7 +650,7 @@ private fun GeneralLendingDetailsExtra(
             Text(stringResource(Res.string.lending_details_call_user), Modifier.weight(1f).padding(start = 8.dp))
         }
         if (isMobilePhone) {
-            OutlinedButton(
+            AppOutlinedButton(
                 modifier = Modifier.weight(1f).padding(start = 4.dp),
                 onClick = {
                     uriHandler.openUri("https://wa.me/$internationalPhone")
@@ -815,7 +815,7 @@ private fun ScanItemListItem(
             } else {
                 Color(0xFF368CF4) // Blue for not scanned
             },
-            modifier = Modifier.padding(8.dp).clickable(enabled = onClickIcon != null) { onClickIcon?.invoke() },
+            modifier = Modifier.padding(8.dp).adaptiveClickable(enabled = onClickIcon != null) { onClickIcon?.invoke() },
         )
     }
 }

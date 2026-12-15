@@ -1,9 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -23,7 +24,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -449,7 +449,7 @@ fun MemoryEditor_Content(
                                 .fillMaxHeight()
                                 .width(imageWidth)
                                 .zIndex(1f)
-                                .clickable { onModifyRemovedPreviousImages(removedPreviousImages - uuid) }
+                                .adaptiveClickable { onModifyRemovedPreviousImages(removedPreviousImages - uuid) }
                                 .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -465,7 +465,7 @@ fun MemoryEditor_Content(
                                 .align(Alignment.TopEnd)
                                 .zIndex(1f)
                                 .padding(4.dp)
-                                .clickable { onModifyRemovedPreviousImages(removedPreviousImages + uuid) }
+                                .adaptiveClickable { onModifyRemovedPreviousImages(removedPreviousImages + uuid) }
                         ) {
                             AppIcon(MaterialSymbols.Remove, stringResource(Res.string.remove))
                         }
@@ -490,7 +490,7 @@ fun MemoryEditor_Content(
                             .align(Alignment.TopEnd)
                             .zIndex(1f)
                             .padding(4.dp)
-                            .clickable { onImagesChange(images - file) }
+                            .adaptiveClickable { onImagesChange(images - file) }
                     ) {
                         AppIcon(MaterialSymbols.Remove, stringResource(Res.string.remove))
                     }
@@ -505,7 +505,7 @@ fun MemoryEditor_Content(
             }
             item { Spacer(Modifier.width(8.dp)) }
         }
-        OutlinedButton(
+        AppOutlinedButton(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             onClick = { imagePicker.launch() },
             enabled = !isSaving,

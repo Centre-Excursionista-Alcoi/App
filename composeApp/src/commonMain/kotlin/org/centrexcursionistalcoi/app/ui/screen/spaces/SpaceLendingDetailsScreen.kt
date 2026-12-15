@@ -1,5 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
@@ -26,14 +29,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -252,11 +252,11 @@ fun SpaceLendingDetailsScreen(
             if (stage == SpaceLendingStage.CREATED && (isOwner || isManager)) {
                 item("edit_actions") {
                     Row(modifier = Modifier.padding(top = 12.dp)) {
-                        OutlinedButton(onClick = { onEdit(lending) }, enabled = !isWorking) {
+                        AppOutlinedButton(onClick = { onEdit(lending) }, enabled = !isWorking) {
                             Text(stringResource(Res.string.space_lending_edit))
                         }
                         Spacer(Modifier.padding(4.dp))
-                        OutlinedButton(onClick = { showCancelConfirmation = true }, enabled = !isWorking) {
+                        AppOutlinedButton(destructive = true, onClick = { showCancelConfirmation = true }, enabled = !isWorking) {
                             Text(stringResource(Res.string.space_lending_cancel))
                         }
                     }
@@ -264,7 +264,7 @@ fun SpaceLendingDetailsScreen(
             }
             if (stage != SpaceLendingStage.CANCELLED && stage != SpaceLendingStage.PAID && (isOwner || isManager)) {
                 item("attendees_action") {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         onClick = { showAttendeesDialog = true },
                         enabled = !isWorking,
                         modifier = Modifier.padding(top = 8.dp),
@@ -281,7 +281,7 @@ fun SpaceLendingDetailsScreen(
                         when (stage) {
                             SpaceLendingStage.CREATED -> {
                                 Text(stringResource(Res.string.space_lending_pickup_hint), style = MaterialTheme.typography.bodySmall)
-                                Button(
+                                AppButton(
                                     onClick = {
                                         if (lending.requestedKeys.isEmpty()) model.pickup(emptyList()) else showPickupDialog = true
                                     },
@@ -290,7 +290,7 @@ fun SpaceLendingDetailsScreen(
                                     Text(stringResource(Res.string.space_lending_pickup))
                                 }
                             }
-                            SpaceLendingStage.PICKED_UP -> Button(
+                            SpaceLendingStage.PICKED_UP -> AppButton(
                                 onClick = {
                                     if (lending.keys.none { it.isOut }) model.returnKeys(null) else showReturnDialog = true
                                 },
@@ -298,7 +298,7 @@ fun SpaceLendingDetailsScreen(
                             ) {
                                 Text(stringResource(Res.string.space_lending_return))
                             }
-                            SpaceLendingStage.RETURNED -> Button(
+                            SpaceLendingStage.RETURNED -> AppButton(
                                 onClick = { showMarkPaidDialog = true },
                                 enabled = !isWorking,
                             ) {
@@ -351,7 +351,7 @@ fun SpaceLendingDetailsScreen(
                 }
                 if (isManager) {
                     item("undo_payment") {
-                        OutlinedButton(
+                        AppOutlinedButton(
                             onClick = { showUndoPaymentConfirmation = true },
                             enabled = !isWorking,
                             modifier = Modifier.padding(top = 8.dp),
@@ -364,7 +364,8 @@ fun SpaceLendingDetailsScreen(
             // A payment through the gateway is never undone: a manager returns the money instead
             if (isManager && manualMethod == null && lending.totalPrice > 0 && lending.paymentStatus == PaymentStatus.COMPLETED) {
                 item("refund_online") {
-                    OutlinedButton(
+                    AppOutlinedButton(
+                        destructive = true,
                         onClick = { showRefundConfirmation = true },
                         enabled = !isWorking,
                         modifier = Modifier.padding(top = 8.dp),
@@ -535,10 +536,10 @@ private fun MarkPaidDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(method) }) { Text(stringResource(Res.string.space_lending_payment_mark_paid)) }
+            AppTextButton(onClick = { onConfirm(method) }) { Text(stringResource(Res.string.space_lending_payment_mark_paid)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.space_lending_dismiss)) }
+            AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.space_lending_dismiss)) }
         },
     )
 }
@@ -578,13 +579,13 @@ private fun AttendeesDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 onClick = { onSave(attendees.filterValues { it > 0 }) },
                 enabled = attendees.values.sum() > 0,
             ) { Text(stringResource(Res.string.space_lending_save_short)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.space_lending_dismiss)) }
+            AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.space_lending_dismiss)) }
         },
     )
 }
@@ -602,11 +603,11 @@ private fun OnlinePaymentSection(
         Text(stringResource(Res.string.space_lending_pay_online), style = MaterialTheme.typography.titleSmall)
         Text(stringResource(Res.string.space_lending_pay_online_hint, price), style = MaterialTheme.typography.bodySmall)
         Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { onPay(PaymentMethod.CARD) }, enabled = !isWorking) {
+            AppButton(onClick = { onPay(PaymentMethod.CARD) }, enabled = !isWorking) {
                 Text(stringResource(Res.string.space_lending_pay_card))
             }
             if (bizum) {
-                Button(onClick = { onPay(PaymentMethod.BIZUM) }, enabled = !isWorking) {
+                AppButton(onClick = { onPay(PaymentMethod.BIZUM) }, enabled = !isWorking) {
                     Text(stringResource(Res.string.space_lending_pay_bizum))
                 }
             }
@@ -617,7 +618,7 @@ private fun OnlinePaymentSection(
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 8.dp),
             )
-            OutlinedButton(onClick = onCheck, enabled = !isWorking) {
+            AppOutlinedButton(onClick = onCheck, enabled = !isWorking) {
                 Text(stringResource(Res.string.space_lending_pay_check))
             }
         }
@@ -632,7 +633,7 @@ private fun PaymentAuditSection(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Column(modifier = Modifier.padding(top = 16.dp)) {
-        OutlinedButton(
+        AppOutlinedButton(
             onClick = {
                 expanded = !expanded
                 if (expanded) onLoad()
@@ -703,7 +704,7 @@ private fun PaymentProofSection(
             enabled = !isWorking,
             modifier = Modifier.fillMaxWidth(),
         )
-        Button(
+        AppButton(
             onClick = { onSend(files) { files = emptyList() } },
             enabled = !isWorking && files.isNotEmpty(),
             modifier = Modifier.padding(top = 8.dp),
@@ -753,7 +754,7 @@ private fun ReportForm(
             pickerType = FileKitType.Image,
             modifier = Modifier.fillMaxWidth(),
         )
-        Button(
+        AppButton(
             onClick = { onSend(notes, issues, notesFiles, issuesFiles) {} },
             enabled = !isWorking && (notes.isNotBlank() || issues.isNotBlank() || notesFiles.isNotEmpty() || issuesFiles.isNotEmpty()),
             modifier = Modifier.padding(top = 8.dp),

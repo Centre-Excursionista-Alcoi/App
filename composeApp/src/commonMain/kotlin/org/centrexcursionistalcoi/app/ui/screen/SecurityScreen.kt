@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Column
@@ -11,10 +13,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -164,7 +164,7 @@ private fun SecurityScreen(
             }
             if (info.passkeys.isNotEmpty() && isPasskeysSupported) {
                 item(key = "passkey_add") {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         enabled = !isLoading,
                         onClick = onAddPasskey,
                         modifier = Modifier.fillMaxWidth().padding(8.dp),
@@ -267,12 +267,12 @@ private fun SetPasswordDialog(onSet: (String) -> Unit, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(enabled = valid, onClick = { onSet(password.text.toString()) }) {
+            AppTextButton(enabled = valid, onClick = { onSet(password.text.toString()) }) {
                 Text(stringResource(Res.string.security_password_set))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
+            AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
         },
     )
 }
@@ -296,7 +296,7 @@ private fun ConfirmIdentityDialog(
             Column {
                 Text(stringResource(Res.string.security_confirm_message))
                 if (canUsePasskey) {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         enabled = !isLoading,
                         onClick = onPasskey,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -315,14 +315,14 @@ private fun ConfirmIdentityDialog(
         },
         confirmButton = {
             if (canUsePassword) {
-                TextButton(
+                AppTextButton(
                     enabled = !isLoading && password.text.isNotBlank(),
                     onClick = { onPassword(password.text.toString()) },
                 ) { Text(stringResource(Res.string.security_confirm_password)) }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
+            AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
         },
     )
 }

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
@@ -8,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
@@ -59,7 +59,7 @@ fun DatePickerFormField(
         DatePickerDialog(
             onDismissRequest = { showingDialog = false },
             confirmButton = {
-                TextButton(
+                AppTextButton(
                     enabled = state.selectedDateMillis != null,
                     onClick = {
                         val selectedDate = LocalDate.fromEpochDays(state.selectedDateMillis!! / (24 * 60 * 60 * 1000))
@@ -85,7 +85,7 @@ fun DatePickerFormField(
         DatePickerDialog(
             onDismissRequest = { showingDialog = false },
             confirmButton = {
-                TextButton(
+                AppTextButton(
                     enabled = state.selectedStartDateMillis != null && state.selectedEndDateMillis != null,
                     onClick = {
                         val selectedStartDate = LocalDate.fromEpochDays(state.selectedStartDateMillis!! / (24 * 60 * 60 * 1000))

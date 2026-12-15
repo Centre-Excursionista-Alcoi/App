@@ -1,14 +1,12 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -106,18 +104,16 @@ fun DeleteDialog(
                     }
                 },
                 confirmButton = {
-                    TextButton(
+                    AppTextButton(
                         onClick = {
                             isLoading = true
                             start().invokeOnCompletion { isLoading = false }
                         },
-                        colors = ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error
-                        )
+                        destructive = true,
                     ) { Text(buttonText) }
                 },
                 dismissButton = {
-                    TextButton(onClick = onDismissRequested) { Text(stringResource(Res.string.close)) }
+                    AppTextButton(onClick = onDismissRequested) { Text(stringResource(Res.string.close)) }
                 },
             )
         }

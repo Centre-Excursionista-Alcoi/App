@@ -1,7 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.page.main
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,7 +71,7 @@ fun SpacesTab(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         AppIcon(MaterialSymbols.Home, null, modifier = Modifier.padding(end = 8.dp))
                         Text(space.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                        Button(onClick = { onBookRequested(space.id) }, enabled = !hasItemsSelected && !isClosed) {
+                        AppButton(onClick = { onBookRequested(space.id) }, enabled = !hasItemsSelected && !isClosed) {
                             Text(stringResource(Res.string.spaces_book_short))
                         }
                     }
@@ -100,7 +101,7 @@ fun SpacesTab(
                     supportingContent = {
                         Text("${lending.checkIn.formatted()} → ${lending.checkOut.formatted()} · ${lending.stage.label()}")
                     },
-                    modifier = Modifier.clickable { onLendingClick(lending.id) },
+                    modifier = Modifier.adaptiveClickable { onLendingClick(lending.id) },
                 )
                 HorizontalDivider()
             }

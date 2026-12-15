@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,7 +11,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -74,11 +74,11 @@ fun SpaceKeysPickupDialog(
             }
         },
         confirmButton = {
-            TextButton(enabled = withinRequest, onClick = { onConfirm(keys.filter { it.id in selected }.map { it.id }) }) {
+            AppTextButton(enabled = withinRequest, onClick = { onConfirm(keys.filter { it.id in selected }.map { it.id }) }) {
                 Text(stringResource(Res.string.space_keys_confirm))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
     )
 }
 
@@ -107,11 +107,11 @@ fun SpaceKeysReturnDialog(
             }
         },
         confirmButton = {
-            TextButton(enabled = selected.isNotEmpty(), onClick = { onConfirm(given.map { it.key }.filter { it in selected }) }) {
+            AppTextButton(enabled = selected.isNotEmpty(), onClick = { onConfirm(given.map { it.key }.filter { it in selected }) }) {
                 Text(stringResource(Res.string.space_keys_confirm))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
     )
 }
 

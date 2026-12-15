@@ -1,8 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -137,7 +137,7 @@ private fun MemoriesManagementListView(
                 onModifyRemovedPreviousImages = { removedImages = it },
             )
 
-            OutlinedButton(
+            AppButton(
                 enabled = progress == null,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 onClick = {

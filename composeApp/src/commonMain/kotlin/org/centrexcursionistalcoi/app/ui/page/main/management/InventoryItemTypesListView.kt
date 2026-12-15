@@ -1,7 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,7 +17,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
@@ -332,7 +332,7 @@ private fun InventoryItemTypesListView(
 
             Spacer(Modifier.height(64.dp))
 
-            OutlinedButton(
+            AppButton(
                 enabled = !isLoading && isDirty,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 onClick = {
@@ -470,7 +470,7 @@ private fun InventoryItemTypesListView(
                 overlineContent = item.nfcId
                     ?.let { { Text(stringResource(Res.string.inventory_item_nfc_id, it.toHexString())) } },
                 colors = ListItemDefaults.colors(containerColor = backgroundColor),
-                modifier = Modifier.clickable { showingItemDialog = item },
+                modifier = Modifier.adaptiveClickable { showingItemDialog = item },
             )
         }
     }

@@ -1,11 +1,14 @@
 package org.centrexcursionistalcoi.app.ui.page.main
 
+import androidx.compose.material3.IconButtonDefaults
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -25,11 +28,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Badge
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -259,7 +260,7 @@ private fun LendingsPage_Content(
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
-                    OutlinedButton(
+                    AppButton(
                         onClick = onLendingSignUpRequested,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp).padding(horizontal = 16.dp)
                     ) { Text(stringResource(Res.string.lending_signup_action)) }
@@ -283,7 +284,7 @@ private fun LendingsPage_Content(
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
                     )
-                    OutlinedButton(
+                    AppOutlinedButton(
                         onClick = onAddInsuranceRequested,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp).padding(horizontal = 16.dp)
                     ) { Text(stringResource(Res.string.lending_no_active_insurances_action)) }
@@ -446,20 +447,19 @@ fun LendingItem_Small(
                         visible = selectedAmount > 0,
                         modifier = Modifier.weight(1f),
                     ) {
-                        ElevatedButton(
-                            contentPadding = PaddingValues(0.dp),
+                        AdaptiveIconButton(
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(),
                             onClick = { onRemoveItemFromShoppingListRequest() },
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                         ) {
                             AppIcon(
                                 imageVector = MaterialSymbols.Remove,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             )
                         }
                     }
-                    ElevatedButton(
-                        contentPadding = PaddingValues(0.dp),
+                    AdaptiveIconButton(
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(),
                         enabled = selectedAmount < items.size,
                         onClick = { onAddItemToShoppingListRequest() },
                         modifier = Modifier.weight(1f),
@@ -467,7 +467,6 @@ fun LendingItem_Small(
                         AppIcon(
                             imageVector = MaterialSymbols.Add,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
                 }
@@ -518,26 +517,24 @@ fun LendingItem_Large(
                     visible = selectedAmount > 0,
                     modifier = Modifier.padding(end = 4.dp),
                 ) {
-                    ElevatedButton(
-                        contentPadding = PaddingValues(0.dp),
+                    AdaptiveIconButton(
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(),
                         onClick = { onRemoveItemFromShoppingListRequest() }
                     ) {
                         AppIcon(
                             imageVector = MaterialSymbols.Remove,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
                 }
-                ElevatedButton(
-                    contentPadding = PaddingValues(0.dp),
+                AdaptiveIconButton(
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(),
                     enabled = selectedAmount < items.size,
                     onClick = { onAddItemToShoppingListRequest() }
                 ) {
                     AppIcon(
                         imageVector = MaterialSymbols.Add,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
             }

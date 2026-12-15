@@ -1,8 +1,9 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -16,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
@@ -398,7 +398,7 @@ fun DataRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = onClick != null) { onClick?.invoke() }
+            .adaptiveClickable(enabled = onClick != null) { onClick?.invoke() }
             .padding(horizontal = 12.dp)
             .padding(top = 8.dp)
     ) {
@@ -472,7 +472,7 @@ fun MemoryActions(
             modifier = Modifier.padding(12.dp)
         )
 
-        OutlinedButton(
+        AppOutlinedButton(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             onClick = onEditorRequest,
         ) {
@@ -540,7 +540,7 @@ fun MemoryViewButtons(
             AppIcon(MaterialSymbols.Save, stringResource(Res.string.save))
         }
         if (fpm.isOpeningFileSupported) {
-            OutlinedButton(
+            AppOutlinedButton(
                 onClick = {
                     fpm.openFile { memory.fetchDocumentFilePath() }
                 },

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen.spaces
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -256,7 +256,7 @@ fun SpaceDetailsScreen(
                 Text(stringResource(Res.string.spaces_occupied_range, range.checkIn.formatted(), range.checkOut.formatted()))
             }
             item("book") {
-                Button(
+                AppButton(
                     onClick = onBook,
                     enabled = !(space.isClosed && space.closedUntil == null),
                     modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
