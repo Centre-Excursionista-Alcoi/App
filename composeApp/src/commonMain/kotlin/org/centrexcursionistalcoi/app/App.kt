@@ -150,7 +150,7 @@ private fun App(
         onBack = { navigator.goBack() },
     ) { key ->
         when (key) {
-            is Destination.Loading -> screen(key) {
+            is Destination.Loading -> adaptiveNavEntry(key, barShown = false) {
                 LoadingScreen(
                     onLoggedIn = {
                         // A link the user opened wins over what a notification would open
@@ -171,8 +171,8 @@ private fun App(
                     },
                 )
             }
-            is Destination.Login -> screen(key) { route ->
-                val changedPassword = route.changedPassword
+            is Destination.Login -> adaptiveNavEntry(key, barShown = false) {
+                val changedPassword = key.changedPassword
 
                 AuthScreen(
                     changedPassword = changedPassword,
@@ -181,21 +181,21 @@ private fun App(
                     },
                 )
             }
-            is Destination.Logout -> screen(key) {
+            is Destination.Logout -> adaptiveNavEntry(key, barShown = false) {
                 LogoutScreen(
                     afterLogout = {
                         navigator.navigateClearingStack(Destination.Loading)
                     }
                 )
             }
-            is Destination.Main -> screen(key) { route ->
-                val showingAdminItemTypeId = route.showingAdminItemTypeId
-                val showingAdminLendingsScreen = route.showingAdminLendingsScreen
+            is Destination.Main -> adaptiveNavEntry(key, barShown = false) {
+                val showingAdminItemTypeId = key.showingAdminItemTypeId
+                val showingAdminLendingsScreen = key.showingAdminLendingsScreen
 
                 MainScreen(
                     showingAdminItemTypeId = showingAdminItemTypeId,
                     showingAdminLendingsScreen = showingAdminLendingsScreen,
-                    showingFemecvAccount = route.showingFemecvAccount,
+                    showingFemecvAccount = key.showingFemecvAccount,
                     onLendingSignUpRequested = {
                         navigator.navigate(Destination.LendingSignUp)
                     },
@@ -231,10 +231,10 @@ private fun App(
                     onSpaceLendingClick = { navigator.navigate(Destination.SpaceLendingDetails(it)) },
                 )
             }
-            is Destination.Security -> screen(key) {
+            is Destination.Security -> adaptiveNavEntry(key, barShown = false) {
                 SecurityScreen(onBack = { navigator.goBack() })
             }
-            is Destination.Settings -> screen(key) {
+            is Destination.Settings -> adaptiveNavEntry(key, barShown = false) {
                 SettingsScreen(
                     onBack = {
                         navigator.goBack()
@@ -248,8 +248,8 @@ private fun App(
                 )
             }
 
-            is Destination.LendingDetails -> screen(key) { route ->
-                val lendingId = route.lendingId
+            is Destination.LendingDetails -> adaptiveNavEntry(key, barShown = false) {
+                val lendingId = key.lendingId
 
                 LendingDetailsScreen(
                     lendingId = lendingId,
@@ -260,9 +260,9 @@ private fun App(
                 )
             }
 
-            is Destination.ItemTypeDetails -> screen(key) { route ->
-                val typeId = route.typeId
-                val displayName = route.displayName
+            is Destination.ItemTypeDetails -> adaptiveNavEntry(key, barShown = false) {
+                val typeId = key.typeId
+                val displayName = key.displayName
 
                 InventoryItemTypeDetailsScreen(
                     typeId = typeId,
@@ -271,8 +271,8 @@ private fun App(
                 )
             }
 
-            is Destination.Admin.LendingManagement -> screen(key) { route ->
-                val lendingId = route.lendingId
+            is Destination.Admin.LendingManagement -> adaptiveNavEntry(key, barShown = false) {
+                val lendingId = key.lendingId
 
                 LendingManagementScreen(
                     lendingId = lendingId,
@@ -280,7 +280,7 @@ private fun App(
                 )
             }
 
-            is Destination.LendingSignUp -> screen(key) {
+            is Destination.LendingSignUp -> adaptiveNavEntry(key, barShown = false) {
                 LendingSignUpScreen(
                     onSignUpComplete = {
                         navigator.navigatePoppingUpTo(Destination.Main(), Destination.Main::class)
@@ -288,8 +288,8 @@ private fun App(
                     onBackRequested = { navigator.goBack() }
                 )
             }
-            is Destination.LendingCreation -> screen(key) { route ->
-                val items = route.shoppingList
+            is Destination.LendingCreation -> adaptiveNavEntry(key, barShown = false) {
+                val items = key.shoppingList
 
                 LaunchedEffect(items) {
                     // If there are no items, go back
@@ -303,59 +303,43 @@ private fun App(
                     }
                 ) { navigator.goBack() }
             }
-            is Destination.SpaceDetails -> screen(key) { route ->
+            is Destination.SpaceDetails -> adaptiveNavEntry(key, barShown = false) {
                 SpaceDetailsScreen(
-                    spaceId = route.spaceId,
-                    onBook = { navigator.navigate(Destination.SpaceLendingCreation(route.spaceId)) },
+                    spaceId = key.spaceId,
+                    onBook = { navigator.navigate(Destination.SpaceLendingCreation(key.spaceId)) },
                     onBack = { navigator.goBack() },
                 )
             }
-            is Destination.SpaceLendingCreation -> screen(key) { route ->
+            is Destination.SpaceLendingCreation -> adaptiveNavEntry(key, barShown = false) {
                 SpaceLendingCreationScreen(
-                    spaceId = route.spaceId,
-                    lendingId = route.lendingId,
+                    spaceId = key.spaceId,
+                    lendingId = key.lendingId,
                     onDone = { lendingId ->
                         // Leave the booking form: show the lending in its place
                         navigator.goBack()
-                        if (route.lendingId == null) navigator.navigate(Destination.SpaceLendingDetails(lendingId))
+                        if (key.lendingId == null) navigator.navigate(Destination.SpaceLendingDetails(lendingId))
                     },
                     onBack = { navigator.goBack() },
                 )
             }
-            is Destination.SpaceLendingDetails -> screen(key) { route ->
+            is Destination.SpaceLendingDetails -> adaptiveNavEntry(key, barShown = false) {
                 SpaceLendingDetailsScreen(
-                    lendingId = route.lendingId,
+                    lendingId = key.lendingId,
                     onEdit = { lending -> navigator.navigate(Destination.SpaceLendingCreation(lending.space, lending.id)) },
                     onBack = { navigator.goBack() },
                 )
             }
-            is Destination.LendingMemoryEditor -> screen(key) { route ->
-                val lendingId = route.lendingId
+            is Destination.LendingMemoryEditor -> adaptiveNavEntry(key, barShown = false) {
+                val lendingId = key.lendingId
 
                 ActivityMemoryEditor(lendingId = lendingId, memoryId = null) { navigator.goBack() }
             }
-            is Destination.MemoryEditor -> screen(key) { route ->
-                val memoryId = route.memoryId
+            is Destination.MemoryEditor -> adaptiveNavEntry(key, barShown = false) {
+                val memoryId = key.memoryId
 
                 ActivityMemoryEditor(lendingId = null, memoryId = memoryId) { navigator.goBack() }
             }
             else -> error("Unknown destination: $key")
         }
     }
-}
-
-/**
- * Every screen draws its own bars, so the entry asks the navigation display for none. The padding the entry
- * receives is not applied: screens handle their own insets.
- */
-@OptIn(ExperimentalCalfNavigationApi::class)
-private fun <D : NavKey> screen(key: D, content: @Composable (D) -> Unit) = adaptiveNavEntry(
-    key = key,
-    barShown = false,
-) {
-    LaunchedEffect(Unit) {
-        log.d { "Rendering screen ${key::class.simpleName}" }
-    }
-
-    content(key)
 }
