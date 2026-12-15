@@ -1,5 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.animation.AnimatedVisibility
@@ -18,17 +21,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -246,7 +246,7 @@ private fun AuthScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = onBrowserLoginCancel) { Text(stringResource(Res.string.cancel)) }
+                AppTextButton(onClick = onBrowserLoginCancel) { Text(stringResource(Res.string.cancel)) }
             },
         )
     }
@@ -396,19 +396,19 @@ private fun AuthScreen_Form(
 
     Row(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
         if (auxText != null) {
-            TextButton(
+            AppTextButton(
                 enabled = !isLoading,
                 onClick = onAux,
                 modifier = Modifier.weight(1f).padding(end = 4.dp)
             ) { Text(auxText) }
         }
-        OutlinedButton(
+        AppOutlinedButton(
             enabled = !isLoading,
             onClick = onSwitch,
             modifier = Modifier.weight(1f).padding(end = 4.dp)
         ) { Text(switchText) }
         if (showSubmit) {
-            Button(
+            AppButton(
                 enabled = isValid && !isLoading,
                 onClick = onSubmit,
                 modifier = Modifier.weight(1f).padding(start = 4.dp)
@@ -452,7 +452,7 @@ private fun AuthScreen_Login(
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                AppTextButton(onClick = {
                     showingForgotPasswordDialog = false
                     onForgotPassword(email.text).invokeOnCompletion {
                         showingForgotPasswordDialog = false
@@ -462,7 +462,7 @@ private fun AuthScreen_Login(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showingForgotPasswordDialog = false }) {
+                AppTextButton(onClick = { showingForgotPasswordDialog = false }) {
                     Text(stringResource(Res.string.cancel))
                 }
             }
@@ -485,7 +485,7 @@ private fun AuthScreen_Login(
         isPasskeysSupported = canUseSavedCredentials,
     ) {
         if (canSignInWithBrowser) {
-            Button(
+            AppButton(
                 enabled = !isLoading,
                 onClick = onBrowserLoginRequest,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
@@ -501,7 +501,7 @@ private fun AuthScreen_Login(
             )
         }
         if (canUseSavedCredentials) {
-            Button(
+            AppButton(
                 enabled = !isLoading,
                 onClick = onSavedCredentialRequest,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
@@ -655,7 +655,7 @@ private fun AuthScreen_Register_Code(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
             onKeyboardAction = { if (isValid) onCodeEntered(code.text) },
         )
-        TextButton(
+        AppTextButton(
             enabled = !isLoading,
             onClick = { onCodeRequest(email) },
             modifier = Modifier.padding(horizontal = 8.dp),
@@ -706,7 +706,7 @@ private fun AuthScreen_Register_Method(
                 onCreatePasskey = onRegisterWithPasskeyRequest,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             )
-            TextButton(
+            AppTextButton(
                 enabled = !isLoading,
                 onClick = { usePassword = true },
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -752,7 +752,7 @@ private fun AuthScreen_Register_Method(
                 showNextButton = false,
             )
             if (canRegisterWithPasskey) {
-                TextButton(
+                AppTextButton(
                     enabled = !isLoading,
                     onClick = { usePassword = false },
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),

@@ -1,11 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,13 +60,13 @@ fun MessageDialog(
         title = title,
         text = message,
         materialConfirmButton = {
-            TextButton(
+            AppTextButton(
                 onClick = onConfirm,
-                colors = if (errorStyle) ButtonDefaults.textButtonColors(contentColor = colors.error) else ButtonDefaults.textButtonColors(),
+                destructive = errorStyle,
             ) { Text(confirmText) }
         },
         materialDismissButton = dismissText?.takeIf { it.isNotBlank() }?.let { label ->
-            { TextButton(onClick = onDismiss) { Text(label) } }
+            { AppTextButton(onClick = onDismiss) { Text(label) } }
         },
         materialIcon = icon?.let { { AppIcon(it, title) } },
         containerColor = if (errorStyle) colors.errorContainer else AlertDialogDefaults.containerColor,

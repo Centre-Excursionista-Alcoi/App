@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -16,7 +17,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
@@ -332,7 +332,7 @@ private fun InventoryItemTypesListView(
 
             Spacer(Modifier.height(64.dp))
 
-            OutlinedButton(
+            AppButton(
                 enabled = !isLoading && isDirty,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 onClick = {

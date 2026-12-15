@@ -504,6 +504,32 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   - They can't be previewed off iOS (`@Preview` and the Android/desktop targets always draw the vectors): check a new
     mapping in the iOS simulator. A mapped icon given a custom size with `Modifier.size(...)` resizes the box, not the
     glyph.
+- **Buttons: use `AppButton`, `AppOutlinedButton` and `AppTextButton`** (`ui/reusable/buttons/AppButtons.kt`), never
+  Material's `Button`/`OutlinedButton`/`TextButton`/`ElevatedButton`. They are Calf's `AdaptiveButton` (Material 3 on
+  Android/desktop; Cupertino, or Liquid Glass on iOS 26+, on iOS) with the look of each Material variant. **Pick the
+  variant by the role of the action, not by how it looks on Android**, so the same kind of action looks the same
+  everywhere in the app:
+  - `AppButton` (filled): *the* action of a screen, form or card, so normally one per group: submit, save, log in, book,
+    confirm, "grant permission". Forms in the management lists end with one (not an outlined button).
+  - `AppOutlinedButton`: a secondary action in the content: add to calendar, upload an image, copy, call, "view
+    document", an action next to a filled one.
+  - `AppTextButton`: low emphasis: the buttons of every dialog (confirm *and* cancel/close, `AlertDialog` slots
+    included), links ("forgot password", "resend code"), and the actions of a list row (edit, delete, open, close).
+  - Next to each other, a dialog or row keeps one level of emphasis (all text); a screen-level pair is filled + outlined
+    (or text for the dismissive one: "deny" next to "grant").
+  - `destructive = true` for an irreversible action (delete, leave, cancel a booking, refund, reject): the error color, on
+    any variant. Don't build it with `ButtonDefaults.*Colors(contentColor = error)` — the buttons take no `colors`,
+    `shape`, `border`, `elevation` or `contentPadding`, because Calf ignores them on iOS and the variants set them for
+    Material. If a button needs another look, change the variant or add a parameter here, not a one-off.
+  - **What iOS shows**: every variant is a pill (Calf's choice). Before iOS 26 only the fill tells them apart (filled vs
+    plain colored text, so outlined and text look alike); on iOS 26 filled is tinted glass and the others untinted glass
+    with colored text. The outline of `AppOutlinedButton` is Material only.
+  - **Clickable areas** (rows, cards, images that aren't buttons) use `Modifier.adaptiveClickable(...)` from Calf, not
+    `clickable`: same parameters, but on iOS it scales slightly on press instead of drawing a ripple. Use `selectable` /
+    `toggleable` when the area carries selection semantics (the radio rows), and `onClick` on Material cards as it is.
+  - A button that only holds an icon is not one of these: use `AdaptiveIconButton` (see the quantity +/− in
+    `LendingsPage`), and `FloatingActionButton`s stay Material (Calf has none). Dialogs that are only a title, a message
+    and one or two buttons are `MessageDialog`/`JobMessageDialog` instead, which draw their own buttons.
 - **Apostrophes/quotes in `strings.xml` do NOT need Android-resource-style backslash escaping** in this
   Compose Multiplatform resources file — a bare `'` is correct. If you see a literal `\'` rendered on screen
   (rather than a clean apostrophe), that's exactly this mistake. There's already a cleanup script for a

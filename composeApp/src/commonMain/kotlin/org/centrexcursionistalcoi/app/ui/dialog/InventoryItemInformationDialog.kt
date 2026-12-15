@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
@@ -15,10 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -119,7 +119,7 @@ fun InventoryItemInformationDialog(
                 }
             },
             confirmButton = {
-                TextButton(
+                AppTextButton(
                     onClick = {
                         job?.cancel()
                         writingNFC = false
@@ -166,7 +166,7 @@ fun InventoryItemInformationDialog(
                 )
 
                 if (item.manufacturerTraceabilityCode == null) {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { showingScanner = true },
                     ) { Text(stringResource(Res.string.inventory_item_set_manufacturer_details)) }
@@ -217,7 +217,7 @@ fun InventoryItemInformationDialog(
                 }
 
                 if (nfcLogic.isSupported) {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { writingNFC = true },
                     ) { Text(stringResource(Res.string.nfc_write)) }
@@ -227,7 +227,7 @@ fun InventoryItemInformationDialog(
                         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                     )
 
-                    OutlinedButton(
+                    AppOutlinedButton(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { readingNFC = true },
                     ) { Text(stringResource(Res.string.nfc_store)) }
@@ -245,7 +245,7 @@ fun InventoryItemInformationDialog(
             null
         },
         confirmButton = {
-            TextButton(onClick = onDismissRequest) {
+            AppTextButton(onClick = onDismissRequest) {
                 Text(stringResource(Res.string.close))
             }
         },

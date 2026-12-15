@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import cea_app.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -19,12 +19,12 @@ fun EditDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            AppTextButton(onClick = onDismissRequest) {
                 Text(stringResource(Res.string.cancel))
             }
         },
         confirmButton = {
-            TextButton(onClick = onSubmit, enabled = enabled) {
+            AppTextButton(onClick = onSubmit, enabled = enabled) {
                 Text(stringResource(Res.string.update))
             }
         },

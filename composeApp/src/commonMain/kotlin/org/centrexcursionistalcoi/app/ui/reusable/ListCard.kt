@@ -1,9 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -19,7 +20,6 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -85,13 +85,13 @@ fun <T> ListCard(
             onDismissRequest = { showingDetails = null },
             dismissButton = if (onEditRequested != null) {
                 {
-                    TextButton(onClick = { onEditRequested(item) }) {
+                    AppTextButton(onClick = { onEditRequested(item) }) {
                         Text(stringResource(Res.string.edit))
                     }
                 }
             } else null,
             confirmButton = {
-                TextButton(onClick = { showingDetails = null }) {
+                AppTextButton(onClick = { showingDetails = null }) {
                     Text(stringResource(Res.string.close))
                 }
             },
@@ -162,7 +162,7 @@ fun <T> ListCard(
                     } else null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable(enabled = detailsDialogContent != null || onClick != null) {
+                        .adaptiveClickable(enabled = detailsDialogContent != null || onClick != null) {
                             if (onClick != null) {
                                 onClick(item)
                             } else if (detailsDialogContent != null) {

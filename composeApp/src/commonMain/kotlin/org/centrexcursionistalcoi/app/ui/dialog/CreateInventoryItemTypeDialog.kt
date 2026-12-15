@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,7 +10,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -94,7 +94,7 @@ fun CreateInventoryItemTypeDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 enabled = !isLoading && displayName.isNotBlank(),
                 onClick = {
                     isLoading = true
@@ -103,7 +103,7 @@ fun CreateInventoryItemTypeDialog(
             ) { Text(stringResource(Res.string.create)) }
         },
         dismissButton = {
-            TextButton(
+            AppTextButton(
                 enabled = !isLoading,
                 onClick = { onDismissRequested() }
             ) { Text(stringResource(Res.string.cancel)) }

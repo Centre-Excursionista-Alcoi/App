@@ -1,10 +1,10 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -499,7 +499,7 @@ private fun <T> ListView_ListColumn(
                     },
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .clickable(enabled = itemEnabled(item)) { onSelectedItemChange(item) },
+                        .adaptiveClickable(enabled = itemEnabled(item)) { onSelectedItemChange(item) },
                     colors = ListItemDefaults.colors(
                         containerColor = containerColor,
                         headlineColor = contentColor,

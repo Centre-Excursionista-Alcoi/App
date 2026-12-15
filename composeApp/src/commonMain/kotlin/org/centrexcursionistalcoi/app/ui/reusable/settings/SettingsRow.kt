@@ -1,7 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.reusable.settings
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
-import androidx.compose.foundation.clickable
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -53,7 +53,7 @@ fun SettingsRow(
             }
         },
         modifier = Modifier
-            .clickable(enabled = onClick != null, onClick = { onClick?.invoke() })
+            .adaptiveClickable(enabled = onClick != null, onClick = { onClick?.invoke() })
             .clip(shape)
     )
 }

@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.animation.AnimatedContent
@@ -22,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -333,7 +333,7 @@ private fun LendingManagementScreenContent_ExtraContent(
 ) {
     when (lending.status()) {
         Lending.Status.CONFIRMED -> {
-            ElevatedButton(
+            AppButton(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 onClick = { onGiveRequested(lending) }
             ) {
@@ -341,7 +341,7 @@ private fun LendingManagementScreenContent_ExtraContent(
             }
         }
         Lending.Status.TAKEN -> {
-            ElevatedButton(
+            AppButton(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 onClick = { onReceiveRequested(lending) }
             ) {

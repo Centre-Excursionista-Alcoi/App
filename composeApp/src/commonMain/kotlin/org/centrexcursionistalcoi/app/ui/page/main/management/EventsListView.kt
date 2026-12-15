@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.material3.Icon
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
@@ -13,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -307,7 +307,7 @@ private fun EventsListView(
 
             LinearLoadingIndicator(progress)
 
-            OutlinedButton(
+            AppButton(
                 enabled = !isLoading && isDirty && isValid,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 onClick = {

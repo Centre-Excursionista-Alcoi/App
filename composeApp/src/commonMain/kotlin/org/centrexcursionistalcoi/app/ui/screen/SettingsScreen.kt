@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -15,7 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -320,7 +320,7 @@ private fun SettingsScreen(
                     }
                     Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).padding(bottom = 8.dp)) {
                         val uriHandler = LocalUriHandler.current
-                        OutlinedButton(
+                        AppOutlinedButton(
                             modifier = Modifier.weight(1f),
                             onClick = { uriHandler.openUri("https://arnyminerz.com") },
                         ) {
@@ -328,7 +328,7 @@ private fun SettingsScreen(
                             Text(stringResource(Res.string.settings_dev_credit_website))
                         }
                         Spacer(Modifier.width(8.dp))
-                        OutlinedButton(
+                        AppOutlinedButton(
                             modifier = Modifier.weight(1f),
                             onClick = { uriHandler.openUri("mailto:arnyminerz@proton.me") },
                         ) {

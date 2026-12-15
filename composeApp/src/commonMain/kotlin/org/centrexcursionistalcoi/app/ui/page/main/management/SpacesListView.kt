@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.foundation.layout.Arrangement
@@ -68,7 +70,7 @@ fun SpacesListView(model: SpacesManagementViewModel = koinViewModel()) {
 
     LazyColumnWidthWrapper(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         item("add") {
-            Button(onClick = { creating = true }, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+            AppButton(onClick = { creating = true }, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
                 Text(stringResource(Res.string.management_spaces_add))
             }
         }
@@ -100,17 +102,17 @@ fun SpacesListView(model: SpacesManagementViewModel = koinViewModel()) {
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { editing = space }) { Text(stringResource(Res.string.edit)) }
+                        AppTextButton(onClick = { editing = space }) { Text(stringResource(Res.string.edit)) }
                         if (space.isClosed) {
-                            OutlinedButton(onClick = { model.openSpace(space.id) }) {
+                            AppTextButton(onClick = { model.openSpace(space.id) }) {
                                 Text(stringResource(Res.string.management_spaces_open))
                             }
                         } else {
-                            OutlinedButton(onClick = { closing = space }) {
+                            AppTextButton(onClick = { closing = space }) {
                                 Text(stringResource(Res.string.management_spaces_close))
                             }
                         }
-                        OutlinedButton(onClick = { deleting = space }) { Text(stringResource(Res.string.delete)) }
+                        AppTextButton(destructive = true, onClick = { deleting = space }) { Text(stringResource(Res.string.delete)) }
                     }
                 }
             }
@@ -379,7 +381,7 @@ private fun SpaceEditorDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 enabled = name.isNotBlank() && description.isNotBlank() && numbersValid,
                 onClick = {
                     onSave(
@@ -405,7 +407,7 @@ private fun SpaceEditorDialog(
             ) { Text(stringResource(Res.string.management_spaces_save)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) }
+            AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) }
         },
     )
 }
@@ -425,10 +427,10 @@ private fun CloseSpaceDialog(onDismiss: () -> Unit, onClose: (reason: String) ->
             )
         },
         confirmButton = {
-            TextButton(onClick = { onClose(reason) }) { Text(stringResource(Res.string.management_spaces_close)) }
+            AppTextButton(onClick = { onClose(reason) }) { Text(stringResource(Res.string.management_spaces_close)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) }
+            AppTextButton(onClick = onDismiss) { Text(stringResource(Res.string.management_spaces_cancel)) }
         },
     )
 }

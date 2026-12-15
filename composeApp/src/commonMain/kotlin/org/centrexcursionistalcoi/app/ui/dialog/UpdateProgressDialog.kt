@@ -1,11 +1,11 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -40,7 +40,7 @@ fun UpdateProgressDialog() {
         },
         confirmButton = {
             if (progress == null) {
-                TextButton(
+                AppTextButton(
                     onClick = { PlatformAppUpdates.startUpdate() }
                 ) { Text(stringResource(Res.string.update_available_action)) }
             }

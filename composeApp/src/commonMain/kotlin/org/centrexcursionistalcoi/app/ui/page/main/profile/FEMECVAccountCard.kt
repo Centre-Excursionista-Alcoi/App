@@ -1,5 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -81,7 +84,7 @@ fun FEMECVAccountCard(
                 }
             },
             dismissButton = {
-                TextButton(
+                AppTextButton(
                     enabled = !isLoading,
                     onClick = { showLoginDialog = false }
                 ) {
@@ -89,7 +92,7 @@ fun FEMECVAccountCard(
                 }
             },
             confirmButton = {
-                TextButton(
+                AppTextButton(
                     enabled = !isLoading && username.isNotBlank() && password.text.isNotBlank(),
                     onClick = {
                         isLoading = true
@@ -129,7 +132,7 @@ fun FEMECVAccountCard(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                Button(
+                AppButton(
                     onClick = { showLoginDialog = true },
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                 ) {
@@ -144,7 +147,7 @@ fun FEMECVAccountCard(
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }
-            OutlinedButton(
+            AppOutlinedButton(
                 onClick = {
                     isDisconnecting = true
                     onDisconnectRequested().invokeOnCompletion {
@@ -157,7 +160,7 @@ fun FEMECVAccountCard(
                 Text(stringResource(Res.string.femecv_sync_disable))
             }
         } else {
-            OutlinedButton(
+            AppButton(
                 onClick = { showLoginDialog = true },
                 modifier = Modifier.fillMaxWidth(),
             ) {

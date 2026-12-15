@@ -1,9 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.buttons
 
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,10 +45,10 @@ fun DeleteButton(
         )
     }
 
-    TextButton(
+    AppTextButton(
         modifier = modifier,
         enabled = enabled,
-        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+        destructive = true,
         onClick = {
             if (requireConfirmation) {
                 showingDialog = true
@@ -84,10 +81,10 @@ fun <T> DeleteButton(
         )
     }
 
-    TextButton(
+    AppTextButton(
         modifier = modifier,
         enabled = enabled,
-        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+        destructive = true,
         onClick = { showingDialog = true }
     ) {
         Text(stringResource(Res.string.delete))

@@ -1,8 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.reusable
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,7 +77,7 @@ fun Scanner(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (permissionResult == CameraPermissionResult.Denied) {
-                    OutlinedButton(
+                    AppButton(
                         onClick = {
                             scope.launch {
                                 permissionResult = permissionHelper.requestForPermission(Permission.Camera)
@@ -85,7 +85,7 @@ fun Scanner(
                         }
                     ) { Text(stringResource(Res.string.permission_grant)) }
                 } else {
-                    OutlinedButton(
+                    AppButton(
                         onClick = {
                             permissionHelper.openSettings()
                         }

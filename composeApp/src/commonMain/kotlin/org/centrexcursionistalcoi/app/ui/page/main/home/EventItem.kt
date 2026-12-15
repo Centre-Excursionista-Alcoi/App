@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,11 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -107,7 +106,7 @@ fun EventItem(
             }
 
             if (platformCalendarSync.isSupported) {
-                OutlinedButton(
+                AppOutlinedButton(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
                         platformCalendarSync.addCalendarEvent(event)
@@ -172,13 +171,10 @@ fun EventItem(
 
                 var isLoading by remember { mutableStateOf(false) }
                 if (assistanceConfirmed) {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         enabled = canChangeAssistance && !isLoading,
                         modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                        ),
+                        destructive = true,
                         onClick = {
                             isLoading = true
                             onRejectAssistanceRequest().invokeOnCompletion {
@@ -187,7 +183,7 @@ fun EventItem(
                         },
                     ) { Text(stringResource(Res.string.event_reject_assistance)) }
                 } else {
-                    Button(
+                    AppButton(
                         enabled = canChangeAssistance && isUserInDepartment && !isLoading && meetsRequirements && (!event.requiresInsurance || activeInsurancesForEvent.isNotEmpty()),
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {

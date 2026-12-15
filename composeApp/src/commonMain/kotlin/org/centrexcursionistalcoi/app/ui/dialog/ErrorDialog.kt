@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,7 +10,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -64,7 +64,7 @@ fun ErrorDialog(exception: Throwable? = null, message: String? = exception?.mess
             }
         },
         confirmButton = {
-            TextButton(
+            AppTextButton(
                 onClick = {
                     val msg = message ?: exception.toString()
                     shareLauncher.launch(
@@ -76,7 +76,7 @@ fun ErrorDialog(exception: Throwable? = null, message: String? = exception?.mess
             }
         },
         dismissButton = {
-            TextButton(
+            AppTextButton(
                 onClick = onDismissRequest,
             ) {
                 Text(stringResource(Res.string.close))

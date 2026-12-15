@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.background
@@ -23,7 +24,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -505,7 +505,7 @@ fun MemoryEditor_Content(
             }
             item { Spacer(Modifier.width(8.dp)) }
         }
-        OutlinedButton(
+        AppOutlinedButton(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             onClick = { imagePicker.launch() },
             enabled = !isSaving,

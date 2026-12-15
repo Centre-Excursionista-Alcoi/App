@@ -1,6 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
-import androidx.compose.foundation.clickable
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.LocalContentColor
@@ -22,7 +22,7 @@ fun FormSwitchRow(
 ) {
     Row(
         modifier = modifier.then(
-            Modifier.clickable(enabled = enabled) { onCheckedChange(!checked) }
+            Modifier.adaptiveClickable(enabled = enabled) { onCheckedChange(!checked) }
         ),
         verticalAlignment = Alignment.CenterVertically
     ) {

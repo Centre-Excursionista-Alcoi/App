@@ -1,6 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
-import androidx.compose.foundation.clickable
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -39,13 +39,13 @@ fun FormImagePicker(
         AsyncByteImage(
             bytes = originalImage,
             contentDescription = null,
-            modifier = modifier.clickable(enabled = !isLoading) { filePicker.launch() }
+            modifier = modifier.adaptiveClickable(enabled = !isLoading) { filePicker.launch() }
         )
     } else if (image != null) {
         AsyncImage(
             model = image,
             contentDescription = null,
-            modifier = modifier.clickable(enabled = !isLoading) { filePicker.launch() }
+            modifier = modifier.adaptiveClickable(enabled = !isLoading) { filePicker.launch() }
         )
     } else {
         OutlinedCard(
