@@ -78,10 +78,11 @@ sentry-multiplatform = "0.30.0"
 sentry-jvmSdk = "8.67.0"
 sqlite = "3.54.1.0"
 telegram-bot = "10.0.0"
-# {"message":"client version 1.32 is too old. Minimum supported API version is 1.44, please upgrade your client to a newer version"}
-testcontainers = "1.21.4"
 turbine = "1.2.1"
 webauthn4j = "0.32.1.RELEASE"
+# Real PostgreSQL binaries for tests, no Docker. Keep the binaries on the major version of production (compose.yml).
+zonky-embeddedPostgres = "2.2.3"
+zonky-postgresBinaries = "17.12.0"
 xmlutil = "1.0.2.1"
 zoomable = "2.16.0"
 
@@ -207,8 +208,8 @@ sentry-kotlinExtensions = { module = "io.sentry:sentry-kotlin-extensions", versi
 sentry-asyncProfiler = { module = "io.sentry:sentry-async-profiler", version.ref = "sentry-jvmSdk" }
 sqlite = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
 telegram-bot = { module = "io.github.kotlin-telegram-bot.kotlin-telegram-bot:telegram", version.ref = "telegram-bot" }
-testcontainers-junit-jupiter = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
-testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
+zonky-embeddedPostgres = { module = "io.zonky.test:embedded-postgres", version.ref = "zonky-embeddedPostgres" }
+zonky-postgresBinariesBom = { module = "io.zonky.test.postgres:embedded-postgres-binaries-bom", version.ref = "zonky-postgresBinaries" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 webauthn4j-core = { module = "com.webauthn4j:webauthn4j-core", version.ref = "webauthn4j" }
 xmlutil-serialization = { module = "io.github.pdvrieze.xmlutil:serialization", version.ref = "xmlutil" }
@@ -245,7 +246,6 @@ ksoup = ["ksoup-core", "ksoup-network"]
 markdownRenderer = ["markdownRenderer-core", "markdownRenderer-m3", "markdownRenderer-coil3"]
 qrose = ["qrose-twod", "qrose-oned"]
 sentry-jvm = ["sentry-jvm", "sentry-kotlinExtensions", "sentry-asyncProfiler"]
-testcontainers = ["testcontainers-junit-jupiter", "testcontainers-postgresql"]
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
