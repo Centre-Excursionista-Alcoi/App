@@ -12,8 +12,27 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextFieldLabelScope
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import cea_app.composeapp.generated.resources.Res
+import cea_app.composeapp.generated.resources.password_hide
+import cea_app.composeapp.generated.resources.password_show
+import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
+import org.centrexcursionistalcoi.app.ui.icons.AppIcon
+import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
+import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Visibility
+import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.VisibilityOff
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 
@@ -121,46 +140,42 @@ fun AppTextField(
 }
 
 /**
- * A text field for a secret (a password), like [OutlinedSecureTextField]: its text is obfuscated, and it can't be copied.
- * Use [PasswordFormField] for a password: it adds the show/hide button and the autofill semantics.
+ * A password field, like [OutlinedSecureTextField]: the text is obfuscated (the last typed character shows for a moment), it
+ * can't be copied, and a button shows or hides it. The icon is the Cupertino eye on iOS ([AppIcon]).
+ *
+ * @param semanticsIsNewPassword Tells password managers it is a new password (choosing one) and not the existing one.
+ * @param showNextButton Whether the keyboard's action is "next" (another field follows) instead of "done".
  */
 @Composable
 fun AppSecureTextField(
     state: TextFieldState,
+    label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    inputTransformation: InputTransformation? = null,
-    textStyle: TextStyle = LocalTextStyle.current,
-    label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
-    placeholder: @Composable (() -> Unit)? = null,
-    leadingIcon: @Composable (() -> Unit)? = null,
-    trailingIcon: @Composable (() -> Unit)? = null,
-    prefix: @Composable (() -> Unit)? = null,
-    suffix: @Composable (() -> Unit)? = null,
-    supportingText: @Composable (() -> Unit)? = null,
-    isError: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    textObfuscationMode: TextObfuscationMode = TextObfuscationMode.RevealLastTyped,
-    interactionSource: MutableInteractionSource? = null,
+    semanticsIsNewPassword: Boolean = false,
+    showNextButton: Boolean = false,
 ) {
+    var displayingPassword by remember { mutableStateOf(false) }
+
     OutlinedSecureTextField(
         state = state,
-        modifier = modifier,
         enabled = enabled,
-        inputTransformation = inputTransformation,
-        textStyle = textStyle,
-        label = label,
-        placeholder = placeholder,
-        leadingIcon = leadingIcon,
-        trailingIcon = trailingIcon,
-        prefix = prefix,
-        suffix = suffix,
-        supportingText = supportingText,
-        isError = isError,
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        textObfuscationMode = textObfuscationMode,
-        interactionSource = interactionSource,
+        label = { Text(label) },
+        modifier = modifier.semantics {
+            contentType = if (semanticsIsNewPassword) ContentType.NewPassword else ContentType.Password
+        },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = if (showNextButton) ImeAction.Next else ImeAction.Done,
+        ),
+        trailingIcon = {
+            AdaptiveIconButton(onClick = { displayingPassword = !displayingPassword }) {
+                AppIcon(
+                    if (displayingPassword) MaterialSymbols.VisibilityOff else MaterialSymbols.Visibility,
+                    stringResource(if (displayingPassword) Res.string.password_hide else Res.string.password_show),
+                )
+            }
+        },
+        textObfuscationMode = if (displayingPassword) TextObfuscationMode.Visible else TextObfuscationMode.RevealLastTyped,
     )
 }

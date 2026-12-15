@@ -111,7 +111,7 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Passkey
 import org.centrexcursionistalcoi.app.ui.resources.GenderedStringResource
 import org.centrexcursionistalcoi.app.ui.reusable.ColumnWidthWrapper
 import org.centrexcursionistalcoi.app.ui.reusable.PasskeyExplanationCard
-import org.centrexcursionistalcoi.app.ui.reusable.form.PasswordFormField
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppSecureTextField
 import org.centrexcursionistalcoi.app.ui.utils.unknown
 import org.centrexcursionistalcoi.app.data.BrowserLoginRequest
 import org.centrexcursionistalcoi.app.viewmodel.BrowserLoginExpiredException
@@ -531,7 +531,7 @@ private fun AuthScreen_Login(
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
         )
-        PasswordFormField(
+        AppSecureTextField(
             state = password,
             label = stringResource(Res.string.password),
             modifier = Modifier
@@ -729,7 +729,7 @@ private fun AuthScreen_Register_Method(
                     },
                 lineLimits = TextFieldLineLimits.SingleLine,
             )
-            PasswordFormField(
+            AppSecureTextField(
                 state = password,
                 label = stringResource(Res.string.password),
                 modifier = Modifier
@@ -740,7 +740,7 @@ private fun AuthScreen_Register_Method(
                 semanticsIsNewPassword = true,
                 showNextButton = true,
             )
-            PasswordFormField(
+            AppSecureTextField(
                 state = passwordConfirm,
                 label = stringResource(Res.string.confirm_password),
                 modifier = Modifier

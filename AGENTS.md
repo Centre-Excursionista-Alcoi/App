@@ -543,8 +543,8 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   Both take a null callback to only show the state when the row around them handles the tap. They draw in Material's 48 dp box,
   so a row doesn't change size with the platform; a `Modifier.size(...)` on `AppCheckbox` resizes that box, not the glyph.
 - **Text fields: use `AppTextField`** (`ui/reusable/form/AppTextField.kt`, a `String` overload and a `TextFieldState` one), never
-  `OutlinedTextField`/`TextField`; for a secret, `PasswordFormField` (or `AppSecureTextField` under it), never
-  `OutlinedSecureTextField`. Calf has no adaptive text field, so this is where one goes: it is Material's
+  `OutlinedTextField`/`TextField`; for a password, `AppSecureTextField` (same file: obfuscated text, the show/hide button
+  with its Cupertino eye on iOS, and the autofill semantics), never `OutlinedSecureTextField`. Calf has no adaptive text field, so this is where one goes: it is Material's
   `OutlinedTextField` on every platform for now, but every field is drawn through it, so an iOS look changes in one place. It
   takes `OutlinedTextField`'s parameters minus `shape` and `colors`: if a field needs another look, change it there or add a
   parameter, don't restyle it at the call site. The tap-to-open fields (dropdowns, pickers, autocomplete) are `readOnly`

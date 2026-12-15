@@ -24,7 +24,7 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.CloudOff
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.CloudSync
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.centrexcursionistalcoi.app.ui.reusable.InformationCard
-import org.centrexcursionistalcoi.app.ui.reusable.form.PasswordFormField
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppSecureTextField
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -61,7 +61,7 @@ fun FEMECVAccountCard(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                         enabled = !isLoading,
                     )
-                    PasswordFormField(
+                    AppSecureTextField(
                         state = password,
                         label = stringResource(Res.string.femecv_password),
                         modifier = Modifier.fillMaxWidth(),
