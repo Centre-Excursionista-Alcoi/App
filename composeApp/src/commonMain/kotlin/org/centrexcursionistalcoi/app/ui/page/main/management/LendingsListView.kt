@@ -186,6 +186,7 @@ fun LendingsListView(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LendingsListView(
     snackbarHostState: SnackbarHostState,
