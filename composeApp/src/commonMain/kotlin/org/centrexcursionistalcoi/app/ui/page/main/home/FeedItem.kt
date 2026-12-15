@@ -39,7 +39,7 @@ fun FeedItem(
 ) {
     var showingDialog by remember { mutableStateOf(false) }
     if (showingDialog) {
-        val sheetState = rememberAdaptiveSheetState(initialValue = SheetValue.Hidden)
+        val sheetState = rememberAdaptiveSheetState()
 
         AdaptiveBottomSheet(
             adaptiveSheetState = sheetState,
