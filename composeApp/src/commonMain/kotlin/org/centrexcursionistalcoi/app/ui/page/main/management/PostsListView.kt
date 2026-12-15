@@ -1,9 +1,9 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -263,7 +263,7 @@ private fun PostsListView(
         }
         post.link?.let { link ->
             Row(
-                modifier = Modifier.clickable { uriHandler.openUri(link) },
+                modifier = Modifier.adaptiveClickable { uriHandler.openUri(link) },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AppIcon(MaterialSymbols.Link, null, tint = Color(0xff267ae8))

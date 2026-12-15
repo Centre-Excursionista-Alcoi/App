@@ -1,6 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.reusable.settings
 
-import androidx.compose.foundation.clickable
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -48,7 +48,7 @@ fun <T: Any> SettingsOptionsRow(
                                 containerColor = if (option == selection) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
                                 headlineColor = if (option == selection) MaterialTheme.colorScheme.onPrimaryContainer else Color.Unspecified,
                             ),
-                            modifier = Modifier.fillMaxWidth().clickable {
+                            modifier = Modifier.fillMaxWidth().adaptiveClickable {
                                 onOptionSelected(option)
                                 showingDialog = false
                             }

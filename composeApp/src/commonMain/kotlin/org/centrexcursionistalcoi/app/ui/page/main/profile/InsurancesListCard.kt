@@ -1,7 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -97,7 +97,7 @@ fun InsurancesListCard(
                         InsuranceStatusText(insurance, today)
                     }
                 },
-                modifier = Modifier.fillMaxWidth().clickable { displayingInsurance = insurance }
+                modifier = Modifier.fillMaxWidth().adaptiveClickable { displayingInsurance = insurance }
             )
         }
     }

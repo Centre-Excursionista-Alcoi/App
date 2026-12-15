@@ -1,8 +1,8 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -470,7 +470,7 @@ private fun InventoryItemTypesListView(
                 overlineContent = item.nfcId
                     ?.let { { Text(stringResource(Res.string.inventory_item_nfc_id, it.toHexString())) } },
                 colors = ListItemDefaults.colors(containerColor = backgroundColor),
-                modifier = Modifier.clickable { showingItemDialog = item },
+                modifier = Modifier.adaptiveClickable { showingItemDialog = item },
             )
         }
     }

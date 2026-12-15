@@ -1,9 +1,9 @@
 package org.centrexcursionistalcoi.app.ui.page.main.home
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -79,7 +79,7 @@ fun PostItem(post: ReferencedPost) {
 
             post.link?.let { link ->
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).clickable { uriHandler.openUri(link) },
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).adaptiveClickable { uriHandler.openUri(link) },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     AppIcon(MaterialSymbols.Link, null, tint = Color(0xff267ae8))

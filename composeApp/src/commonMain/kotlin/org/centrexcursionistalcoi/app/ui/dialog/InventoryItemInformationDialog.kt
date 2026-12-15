@@ -1,11 +1,11 @@
 package org.centrexcursionistalcoi.app.ui.dialog
 
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppOutlinedButton
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -204,7 +204,7 @@ fun InventoryItemInformationDialog(
                                 AppIcon(
                                     MaterialSymbols.Delete,
                                     stringResource(Res.string.delete),
-                                    modifier = Modifier.clickable { onReadManufacturerData("") }
+                                    modifier = Modifier.adaptiveClickable { onReadManufacturerData("") }
                                 )
                             }
                             Column(
