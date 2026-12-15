@@ -33,7 +33,7 @@ import cea_app.composeapp.generated.resources.reset_password_title
 import org.centrexcursionistalcoi.app.error.Error
 import org.centrexcursionistalcoi.app.exception.ServerException
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppButton
-import org.centrexcursionistalcoi.app.ui.reusable.form.PasswordFormField
+import org.centrexcursionistalcoi.app.ui.reusable.form.AppSecureTextField
 import org.centrexcursionistalcoi.app.viewmodel.ResetPasswordViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -87,7 +87,7 @@ fun ResetPasswordScreen(
                 )
             }
 
-            PasswordFormField(
+            AppSecureTextField(
                 state = password,
                 label = stringResource(Res.string.password),
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
@@ -95,7 +95,7 @@ fun ResetPasswordScreen(
                 semanticsIsNewPassword = true,
                 showNextButton = true,
             )
-            PasswordFormField(
+            AppSecureTextField(
                 state = passwordConfirm,
                 label = stringResource(Res.string.confirm_password),
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
