@@ -43,7 +43,7 @@ kotlin {
         namespace = "org.centrexcursionistalcoi.app.android"
         compileSdk {
             version = release(libs.versions.android.compileSdk.get().toInt()) {
-                minorApiLevel = 0
+                minorApiLevel = 2
             }
         }
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -211,7 +211,6 @@ kotlin {
         jvmMain {
             dependsOn(coroutinesWorkersMain)
             dependencies {
-                implementation(compose.desktop.currentOs)
                 implementation(libs.kotlinx.coroutines.swing)
                 implementation(libs.ktor.client.java)
             }

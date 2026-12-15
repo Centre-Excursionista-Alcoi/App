@@ -34,7 +34,7 @@ android {
     namespace = "org.centrexcursionistalcoi.app"
     compileSdk {
         version = release(libs.versions.android.compileSdk.get().toInt()) {
-            minorApiLevel = 0
+            minorApiLevel = 2
         }
     }
 
