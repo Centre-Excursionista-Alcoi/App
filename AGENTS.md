@@ -544,11 +544,14 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   so a row doesn't change size with the platform; a `Modifier.size(...)` on `AppCheckbox` resizes that box, not the glyph.
 - **Text fields: use `AppTextField`** (`ui/reusable/form/AppTextField.kt`, a `String` overload and a `TextFieldState` one), never
   `OutlinedTextField`/`TextField`; for a password, `AppSecureTextField` (same file: obfuscated text, the show/hide button
-  with its Cupertino eye on iOS, and the autofill semantics), never `OutlinedSecureTextField`. Calf has no adaptive text field, so this is where one goes: it is Material's
-  `OutlinedTextField` on every platform for now, but every field is drawn through it, so an iOS look changes in one place. It
-  takes `OutlinedTextField`'s parameters minus `shape` and `colors`: if a field needs another look, change it there or add a
-  parameter, don't restyle it at the call site. The tap-to-open fields (dropdowns, pickers, autocomplete) are `readOnly`
-  `AppTextField`s too. A `return@OutlinedTextField` label in an `onValueChange` is now `return@AppTextField`.
+  with its Cupertino eye on iOS, and the autofill semantics), never `OutlinedSecureTextField`. Calf has no adaptive text
+  field, so the look is ours: Material's outlined field on Android/desktop, and on iOS (`usesCupertinoIcons`) a filled rounded
+  field with no outline or underline, a ✕ clear button while it is focused and has text (not when `readOnly`, or when the caller
+  gives a `trailingIcon`), and a red border in error. The label still floats on iOS so a form keeps its layout, and it is
+  still Compose text input, not an embedded `UITextField` (focus, IME and selection are worse through `UIKitView`). The
+  tap-to-open fields (dropdowns, pickers, autocomplete) are `readOnly` `AppTextField`s too. They take Material's parameters
+  minus `shape` and `colors`: if a field needs another look, change it there or add a parameter, don't restyle it at the call
+  site. A `return@OutlinedTextField` label in an `onValueChange` is now `return@AppTextField`. It can't be previewed off iOS.
 - **A PR check warns when new code skips these components** (`.github/workflows/ui-components.yml`, which runs
   `.github/scripts/check_ui_components.py`): it annotates the lines a PR *adds* that call Material's `Button`,
   `OutlinedButton`, `TextButton`, `IconButton`, `Icon`, `AlertDialog`, `ModalBottomSheet`, `Switch`,

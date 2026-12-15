@@ -1,48 +1,112 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.TextFieldLabelScope
+import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
 import cea_app.composeapp.generated.resources.Res
+import cea_app.composeapp.generated.resources.clear
 import cea_app.composeapp.generated.resources.password_hide
 import cea_app.composeapp.generated.resources.password_show
+import com.mohamedrejeb.calf.cupertino.icons.CupertinoIcon
+import com.mohamedrejeb.calf.cupertino.icons.CupertinoIcons
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
+import com.mohamedrejeb.calf.ui.gesture.adaptiveClickable
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.Visibility
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.VisibilityOff
+import org.centrexcursionistalcoi.app.ui.platform.usesCupertinoIcons
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.text.TextStyle
 
 /*
- * The app's text field. Calf has no adaptive text field, so this is where one would go: every field in the app is drawn
- * through here, so its look (e.g. an iOS style) can change in one place. Today it is Material's OutlinedTextField on
- * every platform.
+ * The app's text fields. Calf has no adaptive text field, so this is where the platform's look is decided: every field in
+ * the app is drawn through here.
  *
- * It takes OutlinedTextField's parameters, minus `shape` and `colors`: like the buttons (AppButtons.kt), a field that needs
- * another look should change here (or get a parameter), not be restyled at the call site.
+ * - Android and desktop: Material's outlined field.
+ * - iOS (usesCupertinoIcons): a filled rounded field with no outline, a clear button while it is focused and has text, and
+ *   a red border when it is in error (iOS has no floating-label/outline fields: the label still floats, so forms keep their
+ *   layout). It is still Compose text input, not a UITextField: the keyboard, focus and selection are Compose's, which
+ *   behave better than UIKit text views embedded in Compose.
+ *
+ * They take the parameters of Material's fields minus `shape` and `colors`: like the buttons (AppButtons.kt), a field that
+ * needs another look should change here (or get a parameter), not be restyled at the call site.
  */
+
+private val IosFieldShape = RoundedCornerShape(10.dp)
+
+/** iOS's fields are a faint gray fill, with no indicator line, in either theme. */
+@Composable
+private fun iosFieldColors(): TextFieldColors {
+    val fill = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)
+    return TextFieldDefaults.colors(
+        focusedContainerColor = fill,
+        unfocusedContainerColor = fill,
+        errorContainerColor = fill,
+        disabledContainerColor = fill.copy(alpha = 0.04f),
+        focusedIndicatorColor = Color.Transparent,
+        unfocusedIndicatorColor = Color.Transparent,
+        errorIndicatorColor = Color.Transparent,
+        disabledIndicatorColor = Color.Transparent,
+    )
+}
+
+/** The red border that marks an iOS field in error, since it has no outline to color. */
+@Composable
+private fun Modifier.iosErrorBorder(isError: Boolean): Modifier =
+    if (isError) border(1.dp, MaterialTheme.colorScheme.error, IosFieldShape) else this
+
+/** iOS's "clear text" button: the ✕ in a circle, shown at the end of a focused field with text. */
+@Composable
+private fun IosClearButton(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.size(40.dp).adaptiveClickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        CupertinoIcon(
+            iconCode = CupertinoIcons.xmarkCircleFill,
+            size = 18.dp,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            contentDescription = stringResource(Res.string.clear),
+        )
+    }
+}
 
 /**
  * A text field holding a [String], like [OutlinedTextField]. It has no `visualTransformation`: Compose deprecated the text
@@ -71,17 +135,45 @@ fun AppTextField(
     minLines: Int = 1,
     interactionSource: MutableInteractionSource? = null,
 ) {
-    OutlinedTextField(
+    if (!usesCupertinoIcons) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = modifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = textStyle,
+            label = label,
+            placeholder = placeholder,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            prefix = prefix,
+            suffix = suffix,
+            supportingText = supportingText,
+            isError = isError,
+                keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            singleLine = singleLine,
+            maxLines = maxLines,
+            minLines = minLines,
+            interactionSource = interactionSource,
+        )
+        return
+    }
+    val source = interactionSource ?: remember { MutableInteractionSource() }
+    val focused by source.collectIsFocusedAsState()
+    val clearable = focused && value.isNotEmpty() && enabled && !readOnly
+    TextField(
         value = value,
         onValueChange = onValueChange,
-        modifier = modifier,
+        modifier = modifier.iosErrorBorder(isError),
         enabled = enabled,
         readOnly = readOnly,
         textStyle = textStyle,
         label = label,
         placeholder = placeholder,
         leadingIcon = leadingIcon,
-        trailingIcon = trailingIcon,
+        trailingIcon = trailingIcon ?: if (clearable) ({ IosClearButton { onValueChange("") } }) else null,
         prefix = prefix,
         suffix = suffix,
         supportingText = supportingText,
@@ -91,7 +183,9 @@ fun AppTextField(
         singleLine = singleLine,
         maxLines = maxLines,
         minLines = minLines,
-        interactionSource = interactionSource,
+        interactionSource = source,
+        shape = IosFieldShape,
+        colors = iosFieldColors(),
     )
 }
 
@@ -117,9 +211,35 @@ fun AppTextField(
     lineLimits: TextFieldLineLimits = TextFieldLineLimits.Default,
     interactionSource: MutableInteractionSource? = null,
 ) {
-    OutlinedTextField(
+    if (!usesCupertinoIcons) {
+        OutlinedTextField(
+            state = state,
+            modifier = modifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            inputTransformation = inputTransformation,
+            textStyle = textStyle,
+            label = label,
+            placeholder = placeholder,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            prefix = prefix,
+            suffix = suffix,
+            supportingText = supportingText,
+            isError = isError,
+            keyboardOptions = keyboardOptions,
+            onKeyboardAction = onKeyboardAction,
+            lineLimits = lineLimits,
+            interactionSource = interactionSource,
+        )
+        return
+    }
+    val source = interactionSource ?: remember { MutableInteractionSource() }
+    val focused by source.collectIsFocusedAsState()
+    val clearable = focused && state.text.isNotEmpty() && enabled && !readOnly
+    TextField(
         state = state,
-        modifier = modifier,
+        modifier = modifier.iosErrorBorder(isError),
         enabled = enabled,
         readOnly = readOnly,
         inputTransformation = inputTransformation,
@@ -127,7 +247,7 @@ fun AppTextField(
         label = label,
         placeholder = placeholder,
         leadingIcon = leadingIcon,
-        trailingIcon = trailingIcon,
+        trailingIcon = trailingIcon ?: if (clearable) ({ IosClearButton { state.clearText() } }) else null,
         prefix = prefix,
         suffix = suffix,
         supportingText = supportingText,
@@ -135,7 +255,9 @@ fun AppTextField(
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
         lineLimits = lineLimits,
-        interactionSource = interactionSource,
+        interactionSource = source,
+        shape = IosFieldShape,
+        colors = iosFieldColors(),
     )
 }
 
@@ -157,25 +279,44 @@ fun AppSecureTextField(
 ) {
     var displayingPassword by remember { mutableStateOf(false) }
 
-    OutlinedSecureTextField(
-        state = state,
-        enabled = enabled,
-        label = { Text(label) },
-        modifier = modifier.semantics {
-            contentType = if (semanticsIsNewPassword) ContentType.NewPassword else ContentType.Password
-        },
-        keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Password,
-            imeAction = if (showNextButton) ImeAction.Next else ImeAction.Done,
-        ),
-        trailingIcon = {
-            AdaptiveIconButton(onClick = { displayingPassword = !displayingPassword }) {
-                AppIcon(
-                    if (displayingPassword) MaterialSymbols.VisibilityOff else MaterialSymbols.Visibility,
-                    stringResource(if (displayingPassword) Res.string.password_hide else Res.string.password_show),
-                )
-            }
-        },
-        textObfuscationMode = if (displayingPassword) TextObfuscationMode.Visible else TextObfuscationMode.RevealLastTyped,
+    val fieldModifier = modifier.semantics {
+        contentType = if (semanticsIsNewPassword) ContentType.NewPassword else ContentType.Password
+    }
+    val keyboardOptions = KeyboardOptions(
+        keyboardType = KeyboardType.Password,
+        imeAction = if (showNextButton) ImeAction.Next else ImeAction.Done,
     )
+    val toggle: @Composable () -> Unit = {
+        AdaptiveIconButton(onClick = { displayingPassword = !displayingPassword }) {
+            AppIcon(
+                if (displayingPassword) MaterialSymbols.VisibilityOff else MaterialSymbols.Visibility,
+                stringResource(if (displayingPassword) Res.string.password_hide else Res.string.password_show),
+            )
+        }
+    }
+    val obfuscation = if (displayingPassword) TextObfuscationMode.Visible else TextObfuscationMode.RevealLastTyped
+
+    if (usesCupertinoIcons) {
+        SecureTextField(
+            state = state,
+            enabled = enabled,
+            label = { Text(label) },
+            modifier = fieldModifier,
+            keyboardOptions = keyboardOptions,
+            trailingIcon = toggle,
+            textObfuscationMode = obfuscation,
+            shape = IosFieldShape,
+            colors = iosFieldColors(),
+        )
+    } else {
+        OutlinedSecureTextField(
+            state = state,
+            enabled = enabled,
+            label = { Text(label) },
+            modifier = fieldModifier,
+            keyboardOptions = keyboardOptions,
+            trailingIcon = toggle,
+            textObfuscationMode = obfuscation,
+        )
+    }
 }
