@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -143,16 +144,17 @@ fun SpaceKeysInventory(model: SpacesManagementViewModel, spaces: List<Space>) {
         )
     }
     deletingType?.let { type ->
-        AlertDialog(
-            onDismissRequest = { deletingType = null },
-            title = { Text(type.name) },
-            confirmButton = {
-                TextButton(onClick = {
-                    deletingType = null
-                    model.deleteKeyType(type.id)
-                }) { Text(stringResource(Res.string.delete)) }
+        MessageDialog(
+            title = stringResource(Res.string.delete),
+            message = type.name,
+            confirmText = stringResource(Res.string.delete),
+            onConfirm = {
+                deletingType = null
+                model.deleteKeyType(type.id)
             },
-            dismissButton = { TextButton(onClick = { deletingType = null }) { Text(stringResource(Res.string.cancel)) } },
+            dismissText = stringResource(Res.string.cancel),
+            onDismiss = { deletingType = null },
+            destructive = true,
         )
     }
 }

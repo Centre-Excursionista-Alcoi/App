@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.profile
 
+import org.centrexcursionistalcoi.app.ui.dialog.JobMessageDialog
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -87,37 +88,18 @@ fun DepartmentsListCard(
 
     var leavingDepartment by remember { mutableStateOf<Department?>(null) }
     leavingDepartment?.let { department ->
-        var isLoading by remember { mutableStateOf(false) }
-        AlertDialog(
-            onDismissRequest = { if (!isLoading) leavingDepartment = null },
-            title = { Text(stringResource(if (isLeavingKick) Res.string.departments_kick_title else Res.string.departments_leave_title)) },
-            text = {
-                Text(
-                    stringResource(
-                        if (isLeavingKick) Res.string.departments_kick_message else Res.string.departments_kick_message,
-                        department.displayName
-                    )
-                )
-            },
-            dismissButton = {
-                TextButton(enabled = !isLoading, onClick = { leavingDepartment = null }) {
-                    Text(stringResource(Res.string.close))
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    enabled = !isLoading,
-                    onClick = {
-                        isLoading = true
-                        onLeaveDepartmentRequested?.invoke(department)?.invokeOnCompletion {
-                            isLoading = false
-                            leavingDepartment = null
-                        }
-                    }
-                ) {
-                    Text(stringResource(Res.string.departments_leave))
-                }
-            }
+        JobMessageDialog(
+            title = stringResource(if (isLeavingKick) Res.string.departments_kick_title else Res.string.departments_leave_title),
+            message = stringResource(
+                if (isLeavingKick) Res.string.departments_kick_message else Res.string.departments_kick_message,
+                department.displayName
+            ),
+            confirmText = stringResource(Res.string.departments_leave),
+            onConfirm = { onLeaveDepartmentRequested?.invoke(department) },
+            dismissText = stringResource(Res.string.close),
+            onDismiss = { leavingDepartment = null },
+            onCompleted = { leavingDepartment = null },
+            destructive = true,
         )
     }
 

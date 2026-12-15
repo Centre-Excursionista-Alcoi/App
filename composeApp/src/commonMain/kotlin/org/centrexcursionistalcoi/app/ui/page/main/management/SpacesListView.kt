@@ -1,5 +1,6 @@
 package org.centrexcursionistalcoi.app.ui.page.main.management
 
+import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -145,18 +146,17 @@ fun SpacesListView(model: SpacesManagementViewModel = koinViewModel()) {
         )
     }
     deleting?.let { space ->
-        AlertDialog(
-            onDismissRequest = { deleting = null },
-            text = { Text(stringResource(Res.string.management_spaces_delete_confirm)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    deleting = null
-                    model.deleteSpace(space.id)
-                }) { Text(stringResource(Res.string.management_spaces_delete)) }
+        MessageDialog(
+            title = stringResource(Res.string.management_spaces_delete),
+            message = stringResource(Res.string.management_spaces_delete_confirm),
+            confirmText = stringResource(Res.string.management_spaces_delete),
+            onConfirm = {
+                deleting = null
+                model.deleteSpace(space.id)
             },
-            dismissButton = {
-                TextButton(onClick = { deleting = null }) { Text(stringResource(Res.string.management_spaces_cancel)) }
-            },
+            dismissText = stringResource(Res.string.management_spaces_cancel),
+            onDismiss = { deleting = null },
+            destructive = true,
         )
     }
 }
