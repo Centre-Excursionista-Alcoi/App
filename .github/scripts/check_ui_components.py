@@ -69,6 +69,8 @@ RULES = [
     (call("RadioButton"), "Material RadioButton", "AppRadioButton"),
     (call("OutlinedTextField", "TextField"), "Material text field",
      "AppTextField (ui/reusable/form), the one place a field's look is decided"),
+    (call("OutlinedSecureTextField", "SecureTextField"), "Material secure text field",
+     "AppSecureTextField (ui/reusable/form), or PasswordFormField for a password"),
     (re.compile(r"(?<![A-Za-z0-9_])clickable\s*[({]"), "Modifier.clickable",
      "Modifier.adaptiveClickable (com.mohamedrejeb.calf.ui.gesture); selectable/toggleable keep their semantics"),
 ]

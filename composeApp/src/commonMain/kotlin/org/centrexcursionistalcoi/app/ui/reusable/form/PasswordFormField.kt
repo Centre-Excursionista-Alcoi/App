@@ -5,7 +5,6 @@ import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
-import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,7 +34,7 @@ fun PasswordFormField(
 ) {
     var displayingPassword by remember { mutableStateOf(false) }
 
-    OutlinedSecureTextField(
+    AppSecureTextField(
         state = state,
         enabled = enabled,
         label = { Text(label) },
