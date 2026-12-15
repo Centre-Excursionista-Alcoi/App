@@ -1,5 +1,7 @@
 package org.centrexcursionistalcoi.app.ui.screen
 
+import com.mohamedrejeb.calf.ui.datepicker.rememberAdaptiveDateRangePickerState
+import com.mohamedrejeb.calf.ui.datepicker.AdaptiveDateRangePicker
 import org.centrexcursionistalcoi.app.ui.icons.AppIcon
 import com.mohamedrejeb.calf.ui.button.AdaptiveIconButton
 import androidx.compose.foundation.layout.Row
@@ -16,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePickerDefaults
-import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.ListItem
@@ -25,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -217,7 +217,7 @@ private fun LendingCreationScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item("dates") {
-                val state = rememberDateRangePickerState(
+                val state = rememberAdaptiveDateRangePickerState(
                     initialSelectedStartDateMillis = from?.toEpochMillis(),
                     initialSelectedEndDateMillis = to?.toEpochMillis(),
                     selectableDates = FutureSelectableDates(from = today, inclusive = false),
@@ -231,7 +231,7 @@ private fun LendingCreationScreen(
                         }
                 }
 
-                DateRangePicker(
+                AdaptiveDateRangePicker(
                     state = state,
                     title = {},
                     modifier = Modifier.fillMaxWidth().height(400.dp).padding(horizontal = 12.dp).padding(bottom = 8.dp),

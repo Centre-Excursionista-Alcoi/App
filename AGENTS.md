@@ -530,10 +530,15 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   - A button that only holds an icon is not one of these: use `AdaptiveIconButton` (see the quantity +/− in
     `LendingsPage`), and `FloatingActionButton`s stay Material (Calf has none). Dialogs that are only a title, a message
     and one or two buttons are `MessageDialog`/`JobMessageDialog` instead, which draw their own buttons.
+- **Date and time pickers are Calf's** (`AdaptiveDatePicker`, `AdaptiveDateRangePicker`, `AdaptiveTimePicker`, with their
+  `rememberAdaptive...State`): on iOS they are the native `UIDatePicker`/calendar views, embedded in Compose. Their states
+  keep Material's `selectableDates` and `…Millis` API, so `SelectableDates`/`DatePickerDefaults` are still the Material types.
+  The dialog around them (`DatePickerDialog`, an `AlertDialog` with a form) stays Material: Calf has no adaptive version of a
+  dialog that holds content.
 - **A PR check warns when new code skips these components** (`.github/workflows/ui-components.yml`, which runs
   `.github/scripts/check_ui_components.py`): it annotates the lines a PR *adds* that call Material's `Button`,
   `OutlinedButton`, `TextButton`, `IconButton`, `Icon`, `AlertDialog`, `ModalBottomSheet`, `Switch`,
-  `CircularProgressIndicator`, the time picker, or `Modifier.clickable`, naming the replacement. It only warns (use
+  `CircularProgressIndicator`, the time and date pickers, or `Modifier.clickable`, naming the replacement. It only warns (use
   `--strict` to make it fail), and old code is never reported. When a flagged line is right as it is (an `AlertDialog`
   with a form, a painter-based `Icon`), put `ui-check:ignore` in a comment on that line or the one above, with the reason;
   `ui-check:ignore-file` anywhere in a file skips the file. Run it locally with

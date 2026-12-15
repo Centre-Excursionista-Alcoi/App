@@ -1,16 +1,16 @@
 package org.centrexcursionistalcoi.app.ui.reusable.form
 
+import com.mohamedrejeb.calf.ui.datepicker.rememberAdaptiveDateRangePickerState
+import com.mohamedrejeb.calf.ui.datepicker.rememberAdaptiveDatePickerState
+import com.mohamedrejeb.calf.ui.datepicker.AdaptiveDateRangePicker
+import com.mohamedrejeb.calf.ui.datepicker.AdaptiveDatePicker
 import org.centrexcursionistalcoi.app.ui.reusable.buttons.AppTextButton
-import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,7 +51,7 @@ fun DatePickerFormField(
     }
 
     if (showingPicker) {
-        val state = rememberDatePickerState(
+        val state = rememberAdaptiveDatePickerState(
             initialSelectedDateMillis = value?.toEpochDays()?.times(24 * 60 * 60 * 1000),
             selectableDates = selectableDates,
         )
@@ -71,14 +71,14 @@ fun DatePickerFormField(
                 }
             }
         ) {
-            DatePicker(
+            AdaptiveDatePicker(
                 state = state
             )
         }
     }
 
     if (showingRange) {
-        val state = rememberDateRangePickerState(
+        val state = rememberAdaptiveDateRangePickerState(
             selectableDates = selectableDates,
         )
 
@@ -98,7 +98,7 @@ fun DatePickerFormField(
                 }
             }
         ) {
-            DateRangePicker(
+            AdaptiveDateRangePicker(
                 state = state
             )
         }
