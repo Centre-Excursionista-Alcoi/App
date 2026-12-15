@@ -137,7 +137,7 @@ fun <T> ListCard(
                     targetValue = if (shouldHighlight) MaterialTheme.colorScheme.primary else Color.Unspecified
                 )
                 ListItem(
-                    headlineContent = {
+                    content = {
                         if (sharedContentStateKey != null) {
                             with(sharedTransitionScope) {
                                 Text(

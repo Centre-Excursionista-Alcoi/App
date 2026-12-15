@@ -40,7 +40,7 @@ fun <T: Any> SettingsOptionsRow(
                 LazyColumn(modifier = Modifier.fillMaxWidth()) {
                     items(items = options, key = key) { option ->
                         ListItem(
-                            headlineContent = { Text(toString(option)) },
+                            content = { Text(toString(option)) },
                             leadingContent = optionLeadingContent?.let {
                                 { it(option) }
                             },

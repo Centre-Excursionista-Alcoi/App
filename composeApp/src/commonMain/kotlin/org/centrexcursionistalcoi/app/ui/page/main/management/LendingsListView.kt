@@ -442,7 +442,7 @@ private fun LendingRow(
 private fun SpaceLendingRow(entry: LendingListEntry.Space, onClick: () -> Unit) {
     OutlinedCard(onClick = onClick, modifier = Modifier.fillMaxWidth().padding(8.dp)) {
         ListItem(
-            headlineContent = { Text(entry.spaceName) },
+            content = { Text(entry.spaceName) },
             supportingContent = {
                 Text("${entry.lending.checkIn.formatted()} → ${entry.lending.checkOut.formatted()} · ${entry.lending.stage.label()}")
             },

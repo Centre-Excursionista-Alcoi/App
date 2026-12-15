@@ -272,7 +272,7 @@ private fun LendingCreationScreen(
                         Color.Unspecified
 
                     ListItem(
-                        headlineContent = { Text("${type?.displayName ?: unknown()} ($amount)") },
+                        content = { Text("${type?.displayName ?: unknown()} ($amount)") },
                         supportingContent = if (!itemAllocated) {
                             {
                                 Text(

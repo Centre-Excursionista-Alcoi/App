@@ -29,7 +29,7 @@ fun SettingsRow(
 ) {
     ListItem(
         colors = colors,
-        headlineContent = { Text(title) },
+        content = { Text(title) },
         leadingContent = {
             Icon(
                 imageVector = icon ?: MaterialSymbols.Square,

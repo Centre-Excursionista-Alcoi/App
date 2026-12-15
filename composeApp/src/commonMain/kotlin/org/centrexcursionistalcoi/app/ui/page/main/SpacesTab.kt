@@ -95,7 +95,7 @@ fun SpacesTab(
             items(lendings, key = { "lending_${it.id}" }) { lending ->
                 val space = spaces.find { it.id == lending.space }
                 ListItem(
-                    headlineContent = { Text(space?.name.orEmpty()) },
+                    content = { Text(space?.name.orEmpty()) },
                     supportingContent = {
                         Text("${lending.checkIn.formatted()} → ${lending.checkOut.formatted()} · ${lending.stage.label()}")
                     },

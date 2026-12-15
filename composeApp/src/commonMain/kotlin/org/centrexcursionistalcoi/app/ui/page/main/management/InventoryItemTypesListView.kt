@@ -457,7 +457,7 @@ private fun InventoryItemTypesListView(
             val isHighlighted = item.id == highlightItemId || (item.nfcId != null && item.nfcId contentEquals highlightItemNfcId)
             val backgroundColor by animateColorAsState(if (isHighlighted) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
             ListItem(
-                headlineContent = {
+                content = {
                     Text(
                         text = item.id.toString(),
                         fontFamily = FontFamily.Monospace,

@@ -76,7 +76,7 @@ fun InsurancesListCard(
                         modifier = Modifier.size(32.dp)
                     )
                 },
-                headlineContent = {
+                content = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {

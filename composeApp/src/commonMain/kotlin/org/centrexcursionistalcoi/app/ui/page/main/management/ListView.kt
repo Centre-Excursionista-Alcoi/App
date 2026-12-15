@@ -481,7 +481,7 @@ private fun <T> ListView_ListColumn(
                 val contentColor by animateColorAsState(if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else Color.Unspecified)
 
                 ListItem(
-                    headlineContent = {
+                    content = {
                         Text(
                             text = itemDisplayName(item),
                             style = itemTextStyle?.invoke(item) ?: LocalTextStyle.current,

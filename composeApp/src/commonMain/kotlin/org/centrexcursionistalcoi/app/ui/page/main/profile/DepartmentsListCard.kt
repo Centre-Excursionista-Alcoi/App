@@ -137,7 +137,7 @@ fun DepartmentsListCard(
                     val imageFile by department.rememberImageFile()
                     AsyncByteImage(imageFile, modifier = Modifier.size(36.dp))
                 },
-                headlineContent = {
+                content = {
                     Text(department.displayName)
                 },
                 supportingContent = {
