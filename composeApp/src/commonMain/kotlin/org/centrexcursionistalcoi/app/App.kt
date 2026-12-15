@@ -2,6 +2,7 @@ package org.centrexcursionistalcoi.app
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -14,6 +15,9 @@ import androidx.navigation3.runtime.NavKey
 import com.mohamedrejeb.calf.navigation.AdaptiveNavDisplay
 import com.mohamedrejeb.calf.navigation.ExperimentalCalfNavigationApi
 import com.mohamedrejeb.calf.navigation.adaptiveNavEntry
+import cea_app.composeapp.generated.resources.Res
+import cea_app.composeapp.generated.resources.security_title
+import cea_app.composeapp.generated.resources.settings_title
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
 import com.diamondedge.logging.logging
@@ -50,6 +54,8 @@ import org.centrexcursionistalcoi.app.ui.screen.admin.LendingManagementScreen
 import org.centrexcursionistalcoi.app.ui.theme.AppTheme
 import org.centrexcursionistalcoi.app.viewmodel.PlatformInitializerViewModel
 import org.centrexcursionistalcoi.app.viewmodel.SessionExpiryViewModel
+import org.centrexcursionistalcoi.app.ui.reusable.buttons.BackButton
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -142,12 +148,14 @@ private fun App(
     if (updateProgress != null && !restartRequired) UpdateProgressDialog()
     if (restartRequired) UpdateRestartRequiredDialog()
 
+    val settingsTitle = stringResource(Res.string.settings_title)
+    val securityTitle = stringResource(Res.string.security_title)
+
     LaunchedEffect(Unit) { log.d { "Rendering AdaptiveNavDisplay..." } }
 
     AdaptiveNavDisplay(
         backStack = navigator.backStack,
         modifier = Modifier.fillMaxSize().imePadding(),
-        onBack = { navigator.goBack() },
     ) { key ->
         when (key) {
             is Destination.Loading -> adaptiveNavEntry(key, barShown = false) {
@@ -231,14 +239,22 @@ private fun App(
                     onSpaceLendingClick = { navigator.navigate(Destination.SpaceLendingDetails(it)) },
                 )
             }
-            is Destination.Security -> adaptiveNavEntry(key, barShown = false) {
-                SecurityScreen(onBack = { navigator.goBack() })
+            is Destination.Security -> adaptiveNavEntry(
+                key = key,
+                title = { Text(securityTitle) },
+                navigationIcon = { BackButton { navigator.goBack() } },
+                iosTitle = securityTitle,
+            ) { padding ->
+                SecurityScreen(contentPadding = padding)
             }
-            is Destination.Settings -> adaptiveNavEntry(key, barShown = false) {
+            is Destination.Settings -> adaptiveNavEntry(
+                key = key,
+                title = { Text(settingsTitle) },
+                navigationIcon = { BackButton { navigator.goBack() } },
+                iosTitle = settingsTitle,
+            ) { padding ->
                 SettingsScreen(
-                    onBack = {
-                        navigator.goBack()
-                    },
+                    contentPadding = padding,
                     onSecurityRequested = {
                         navigator.navigate(Destination.Security)
                     },
