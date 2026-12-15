@@ -17,8 +17,12 @@ updates:
     schedule:
       interval: "daily"
     ignore:
-      # AGP versions are tied to the Kotlin Multiplatform version, so they're bumped by hand together with Kotlin:
+      # Kotlin, Gradle and AGP versions are tied to each other, so they're bumped together by the "Update Kotlin
+      # toolchain" workflow instead, to versions the compatibility table lists as working together:
       # https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html
+      - dependency-name: "gradle" # The Gradle wrapper
+      - dependency-name: "org.jetbrains.kotlin.*" # The Kotlin Gradle plugins
+      - dependency-name: "org.jetbrains.kotlin:*"
       - dependency-name: "com.android.application"
       - dependency-name: "com.android.kotlin.multiplatform.library"
       - dependency-name: "com.android.tools.build:gradle"
