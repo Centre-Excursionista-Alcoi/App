@@ -489,6 +489,7 @@
     <string name="femecv_credentials_invalid_message">FEMECV no longer accepts the username or password you saved, so your licenses are not being updated. Sign in again to keep them in sync.</string>
     <string name="femecv_credentials_invalid_action">Update credentials</string>
     <string name="femecv_sync_disable">Disconnect</string>
+    <string name="femecv_sync">Sync</string>
     <string name="femecv_sync_login">Login</string>
     <string name="femecv_username">Username</string>
     <string name="femecv_password">Password</string>

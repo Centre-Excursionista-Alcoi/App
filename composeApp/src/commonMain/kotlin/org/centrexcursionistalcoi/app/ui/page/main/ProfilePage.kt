@@ -56,7 +56,6 @@ import org.koin.compose.viewmodel.koinViewModel
 // See: https://en.wikipedia.org/wiki/ISO/IEC_7810
 private const val TD1_ASPECT_RATIO = 1.586f
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ColumnScope.ProfilePage(
     scrollToFemecvAccount: Boolean = false,
@@ -76,6 +75,7 @@ fun ColumnScope.ProfilePage(
         onCreateInsurance = model::createInsurance,
         onFEMECVConnectRequested = model::connectFEMECV,
         onFEMECVDisconnectRequested = model::disconnectFEMECV,
+        onFEMECVSyncRequested = model::syncFEMECV,
         departments = departments,
         onJoinDepartmentRequested = model::requestJoinDepartment,
         onLeaveDepartmentRequested = model::leaveDepartment,
@@ -85,12 +85,12 @@ fun ColumnScope.ProfilePage(
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private fun ColumnScope.ProfilePage(
     profile: ProfileResponse,
     onCreateInsurance: CreateInsuranceRequest,
     onFEMECVConnectRequested: (username: String, password: CharArray) -> Deferred<Throwable?>,
     onFEMECVDisconnectRequested: () -> Job,
+    onFEMECVSyncRequested: () -> Job,
     departments: List<Department>?,
     onJoinDepartmentRequested: (Department) -> Job,
     onLeaveDepartmentRequested: (Department) -> Job,
@@ -186,6 +186,7 @@ private fun ColumnScope.ProfilePage(
                 profile = profile,
                 onConnectRequested = onFEMECVConnectRequested,
                 onDisconnectRequested = onFEMECVDisconnectRequested,
+                onSyncRequested = onFEMECVSyncRequested,
             )
         }
 

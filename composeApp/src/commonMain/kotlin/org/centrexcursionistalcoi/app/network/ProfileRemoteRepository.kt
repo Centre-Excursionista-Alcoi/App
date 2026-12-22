@@ -12,6 +12,7 @@ import kotlinx.datetime.LocalDate
 import org.centrexcursionistalcoi.app.data.Sports
 import org.centrexcursionistalcoi.app.data.fileWithContext
 import org.centrexcursionistalcoi.app.database.ProfileRepository
+import org.centrexcursionistalcoi.app.error.Error
 import org.centrexcursionistalcoi.app.exception.InternetAccessNotAvailable
 import org.centrexcursionistalcoi.app.exception.ResourceNotModifiedException
 import org.centrexcursionistalcoi.app.exception.ServerException
@@ -164,5 +165,20 @@ class ProfileRemoteRepository(
             progressNotifier?.let { monitorDownloadProgress(it) }
         }
         if (!response.status.isSuccess()) throw ServerException.fromResponse(response)
+    }
+
+    suspend fun syncFEMECV(progressNotifier: ProgressNotifier? = null) {
+        val response = httpClient.post(Api.Profile.FEMECVSync.Sync()) {
+            progressNotifier?.let { monitorDownloadProgress(it) }
+        }
+        if (!response.status.isSuccess()) {
+            val exception = ServerException.fromResponse(response)
+            // The server has flagged the credentials: get that into the profile, so it can be shown
+            if (exception.errorCode == Error.ERROR_FEMECV_INVALID_CREDENTIALS) synchronize()
+            throw exception
+        }
+
+        // After refreshing, synchronize the profile to update local data
+        synchronize()
     }
 }

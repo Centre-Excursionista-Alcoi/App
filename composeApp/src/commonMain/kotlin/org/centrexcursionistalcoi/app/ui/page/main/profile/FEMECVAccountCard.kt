@@ -13,9 +13,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cea_app.composeapp.generated.resources.*
 import io.ktor.util.*
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -25,6 +27,7 @@ import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.CloudSync
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
 import org.centrexcursionistalcoi.app.ui.reusable.InformationCard
 import org.centrexcursionistalcoi.app.ui.reusable.form.AppSecureTextField
+import org.centrexcursionistalcoi.app.ui.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -34,6 +37,7 @@ fun FEMECVAccountCard(
     profile: ProfileResponse,
     onConnectRequested: (username: String, password: CharArray) -> Deferred<Throwable?>,
     onDisconnectRequested: () -> Job,
+    onSyncRequested: () -> Job,
 ) {
     var showLoginDialog by remember { mutableStateOf(false) }
     if (showLoginDialog) {
@@ -114,6 +118,7 @@ fun FEMECVAccountCard(
     }
 
     var isDisconnecting by remember { mutableStateOf(false) }
+    var isSyncing by remember { mutableStateOf(false) }
 
     InformationCard(
         title = stringResource(Res.string.femecv_sync_title),
@@ -148,17 +153,34 @@ fun FEMECVAccountCard(
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }
-            AppOutlinedButton(
-                onClick = {
-                    isDisconnecting = true
-                    onDisconnectRequested().invokeOnCompletion {
-                        isDisconnecting = false
-                    }
-                },
-            ) {
-                AppIcon(imageVector = MaterialSymbols.CloudOff, contentDescription = stringResource(Res.string.femecv_sync_disable))
+            Row {
+                AppOutlinedButton(
+                    enabled = !isSyncing && !isDisconnecting,
+                    onClick = {
+                        isSyncing = true
+                        onSyncRequested().invokeOnCompletion {
+                            isSyncing = false
+                        }
+                    },
+                ) {
+                    AppIcon(imageVector = MaterialSymbols.CloudSync, contentDescription = stringResource(Res.string.femecv_sync))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(Res.string.femecv_sync))
+                }
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(Res.string.femecv_sync_disable))
+                AppOutlinedButton(
+                    enabled = !isSyncing && !isDisconnecting,
+                    onClick = {
+                        isDisconnecting = true
+                        onDisconnectRequested().invokeOnCompletion {
+                            isDisconnecting = false
+                        }
+                    },
+                ) {
+                    AppIcon(imageVector = MaterialSymbols.CloudOff, contentDescription = stringResource(Res.string.femecv_sync_disable))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(Res.string.femecv_sync_disable))
+                }
             }
         } else {
             AppButton(
@@ -170,5 +192,29 @@ fun FEMECVAccountCard(
                 Text(stringResource(Res.string.femecv_sync_enable))
             }
         }
+    }
+}
+
+@Preview
+@Composable
+fun FEMECVAccountCard_Preview() {
+    AppTheme {
+        FEMECVAccountCard(
+            profile = ProfileResponse(
+                sub = "",
+                fullName = "",
+                memberNumber = 0U,
+                email = "",
+                groups = emptyList(),
+                departments = emptyList(),
+                lendingUser = null,
+                insurances = emptyList(),
+                femecvSyncEnabled = true,
+                femecvLastSync = null
+            ),
+            onConnectRequested = { _, _ -> CompletableDeferred() },
+            onDisconnectRequested = { CompletableDeferred<Unit>() },
+            onSyncRequested = { CompletableDeferred<Unit>() }
+        )
     }
 }

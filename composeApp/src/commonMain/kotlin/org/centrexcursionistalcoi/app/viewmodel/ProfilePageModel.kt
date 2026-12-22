@@ -7,6 +7,7 @@ import kotlinx.datetime.LocalDate
 import org.centrexcursionistalcoi.app.data.Department
 import org.centrexcursionistalcoi.app.database.DepartmentsRepository
 import org.centrexcursionistalcoi.app.database.ProfileRepository
+import org.centrexcursionistalcoi.app.error.Error
 import org.centrexcursionistalcoi.app.exception.ServerException
 import org.centrexcursionistalcoi.app.network.DepartmentsRemoteRepository
 import org.centrexcursionistalcoi.app.network.ProfileRemoteRepository
@@ -52,6 +53,15 @@ class ProfilePageModel(
 
     fun disconnectFEMECV() = launch {
         profileRemoteRepository.disconnectFEMECV()
+    }
+
+    fun syncFEMECV() = launch {
+        try {
+            profileRemoteRepository.syncFEMECV()
+        } catch (e: ServerException) {
+            // Not a failure of the app: the profile now says the credentials are wrong, and the card asks for new ones
+            if (e.errorCode != Error.ERROR_FEMECV_INVALID_CREDENTIALS) throw e
+        }
     }
 
     fun requestJoinDepartment(department: Department) = launch {
