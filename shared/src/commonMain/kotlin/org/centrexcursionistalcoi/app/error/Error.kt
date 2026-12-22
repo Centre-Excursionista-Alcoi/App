@@ -193,6 +193,26 @@ sealed interface Error {
     }
 
     @Serializable
+    @SerialName("FEMECVInvalidCredentials")
+    class FEMECVInvalidCredentials : Error {
+        override val code: Int = ERROR_FEMECV_INVALID_CREDENTIALS
+        override val description: String = "FEMECV credentials are not valid"
+
+        @Serializable(HttpStatusCodeSerializer::class)
+        override val statusCode: HttpStatusCode = HttpStatusCode.PreconditionFailed
+    }
+
+    @Serializable
+    @SerialName("FEMECVNoCredentials")
+    class FEMECVNoCredentials : Error {
+        override val code: Int = ERROR_FEMECV_NO_CREDENTIALS
+        override val description: String = "You have no stored FEMECV credentials"
+
+        @Serializable(HttpStatusCodeSerializer::class)
+        override val statusCode: HttpStatusCode = HttpStatusCode.NotAcceptable
+    }
+
+    @Serializable
     @SerialName("DeviceIdIsRequired")
     class DeviceIdIsRequired() : Error {
         override val code: Int = ERROR_DEVICE_ID_IS_REQUIRED
@@ -746,6 +766,8 @@ sealed interface Error {
         const val ERROR_SPACE_KEYS_UNAVAILABLE = 58
         const val ERROR_PAYMENT_GATEWAY_UNAVAILABLE = 59
         const val ERROR_PAYMENT_REJECTED = 60
+        const val ERROR_FEMECV_INVALID_CREDENTIALS = 61
+        const val ERROR_FEMECV_NO_CREDENTIALS = 62
 
         fun serializer(code: Int): KSerializer<out Error>? = when (code) {
             0 -> Unknown.serializer()
@@ -809,6 +831,8 @@ sealed interface Error {
             ERROR_SPACE_KEYS_UNAVAILABLE -> SpaceKeysUnavailable.serializer()
             ERROR_PAYMENT_GATEWAY_UNAVAILABLE -> PaymentGatewayUnavailable.serializer()
             ERROR_PAYMENT_REJECTED -> PaymentRejected.serializer()
+            ERROR_FEMECV_INVALID_CREDENTIALS -> FEMECVInvalidCredentials.serializer()
+            ERROR_FEMECV_NO_CREDENTIALS -> FEMECVNoCredentials.serializer()
             else -> null
         }
     }

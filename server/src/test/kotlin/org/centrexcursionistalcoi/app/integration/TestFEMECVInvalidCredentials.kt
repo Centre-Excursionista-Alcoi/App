@@ -154,6 +154,70 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
     }
 
     @Test
+    fun `a forced refresh tries flagged credentials, and unflags them if they work`() = runApplicationTest(
+        shouldLogIn = LoginType.USER,
+        databaseInitBlock = {
+            userWithCredentials().apply {
+                femecvCredentialsInvalidSince = now() - 3.days
+                femecvCredentialsReminderAt = now() - 3.days
+            }
+        },
+    ) {
+        femecvWorks()
+
+        reference().refreshFEMECVData(force = true)
+
+        assertEquals(1, loginRequests.get())
+        Database {
+            assertNull(reference().femecvCredentialsInvalidSince)
+            assertNull(reference().femecvCredentialsReminderAt)
+            assertNotNull(reference().femecvLastSync)
+        }
+    }
+
+    @Test
+    fun `a forced refresh with credentials still wrong keeps them flagged`() = runApplicationTest(
+        shouldLogIn = LoginType.USER,
+        databaseInitBlock = { userWithCredentials().apply { femecvCredentialsInvalidSince = now() - 3.days } },
+    ) {
+        loginAnswers(wrongPassword)
+
+        assertFailsWith<FEMECVInvalidCredentialsException> { reference().refreshFEMECVData(force = true) }
+
+        assertEquals(1, loginRequests.get())
+        assertNotNull(Database { reference().femecvCredentialsInvalidSince })
+    }
+
+    @Test
+    fun `the sync request refreshes flagged credentials`() = runApplicationTest(
+        shouldLogIn = LoginType.USER,
+        databaseInitBlock = { userWithCredentials().apply { femecvCredentialsInvalidSince = now() - 3.days } },
+    ) {
+        femecvWorks()
+
+        client.post(Api.Profile.FEMECVSync.Sync()).assertStatusCode(HttpStatusCode.OK)
+
+        assertEquals(1, loginRequests.get())
+        val profile = client.get(Api.Profile()).body<ProfileResponse>()
+        assertFalse(profile.femecvCredentialsInvalid)
+        assertNotNull(profile.femecvLastSync)
+        assertTrue(profile.insurances.isNotEmpty())
+    }
+
+    @Test
+    fun `the sync request reports credentials that are still wrong`() = runApplicationTest(
+        shouldLogIn = LoginType.USER,
+        databaseInitBlock = { userWithCredentials().apply { femecvCredentialsInvalidSince = now() - 3.days } },
+    ) {
+        loginAnswers(wrongPassword)
+
+        client.post(Api.Profile.FEMECVSync.Sync()).assertStatusCode(HttpStatusCode.PreconditionFailed)
+
+        assertEquals(1, loginRequests.get())
+        assertNotNull(Database { reference().femecvCredentialsInvalidSince })
+    }
+
+    @Test
     fun `entering the credentials again fixes it`() = runApplicationTest(
         shouldLogIn = LoginType.USER,
         databaseInitBlock = {

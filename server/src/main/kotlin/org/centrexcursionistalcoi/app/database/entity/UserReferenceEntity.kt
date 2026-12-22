@@ -127,21 +127,25 @@ class UserReferenceEntity(id: EntityID<String>) : Entity<String>(id), LastUpdate
     /**
      * Downloads the user's FEMECV licenses. Does nothing if they have no credentials saved, or FEMECV rejected them
      * (see [markFEMECVCredentialsInvalid]).
+     * @param force Try even if FEMECV rejected the credentials before. Only for when the user asks for it: each attempt
+     * with a wrong password could get their FEMECV account locked.
      * @throws org.centrexcursionistalcoi.app.integration.femecv.FEMECVInvalidCredentialsException if FEMECV rejects the credentials now.
      */
-    suspend fun refreshFEMECVData() {
+    suspend fun refreshFEMECVData(force: Boolean = false) {
         val username = femecvUsername
         val password = femecvPassword
         if (username == null || password == null) return
-        if (Database { femecvCredentialsInvalidSince } != null) return
+        if (!force && Database { femecvCredentialsInvalidSince } != null) return
         val licenses = try {
             FEMECV.getLicenses(username, password)
         } catch (e: FEMECVInvalidCredentialsException) {
             markFEMECVCredentialsInvalid()
             throw e
         }
+        // FEMECV accepted them: if they were rejected before, they're not anymore
+        Database { clearFEMECVCredentialsInvalid() }
         val existingLicenseEntities = Database { UserInsuranceEntity.find { (UserInsurances.userSub eq sub.value) and (UserInsurances.femecvLicense neq null) }.toList() }
-        for ((license, certificate) in licenses) {
+        for ([license, certificate] in licenses) {
             val matchingEntity = existingLicenseEntities.find { it.femecvLicense?.id == license.id }
             if (matchingEntity != null) {
                 // License already exists, ignore

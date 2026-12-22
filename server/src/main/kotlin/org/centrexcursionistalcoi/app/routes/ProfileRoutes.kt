@@ -34,6 +34,7 @@ import org.centrexcursionistalcoi.app.database.UserPreferenceStore
 import org.centrexcursionistalcoi.app.database.UserPreferenceKey
 import org.centrexcursionistalcoi.app.integration.FEMECV
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVException
+import org.centrexcursionistalcoi.app.integration.femecv.FEMECVInvalidCredentialsException
 import org.centrexcursionistalcoi.app.now
 import org.centrexcursionistalcoi.app.request.CreateInsuranceRequest
 import org.centrexcursionistalcoi.app.request.LendingSignUpRequest
@@ -275,6 +276,23 @@ fun Route.profileRoutes() {
                 stream.toByteReadChannel().copyTo(this)
             }
         } ?: call.respond(HttpStatusCode.NotFound)
+    }
+    post<Api.Profile.FEMECVSync.Sync> {
+        val session = getUserSessionOrFail() ?: return@post
+        val userReference = Database { UserReferenceEntity[session.sub] }
+
+        if (userReference.femecvUsername == null || userReference.femecvPassword == null) {
+            call.respondError(Error.FEMECVNoCredentials())
+            return@post
+        }
+
+        try {
+            userReference.refreshFEMECVData(force = true)
+            call.respond(HttpStatusCode.OK)
+        } catch (_: FEMECVInvalidCredentialsException) {
+            // Credentials are no longer valid
+            call.respondError(Error.FEMECVInvalidCredentials())
+        }
     }
     post<Api.Profile.FCMToken> {
         val session = getUserSessionOrFail() ?: return@post

@@ -147,6 +147,9 @@ object Api {
                 @Resource("{year}")
                 class ByYear(val year: Int, val parent: Image = Image())
             }
+
+            @Resource("sync")
+            class Sync(val parent: FEMECVSync = FEMECVSync())
         }
 
         @Resource("fcmToken")
