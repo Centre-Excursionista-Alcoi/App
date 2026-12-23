@@ -29,7 +29,7 @@ class TestFEMECV {
         val engine = femecvApi()
         FEMECV.engine = engine
 
-        val license = FEMECV.getLicenses("mail@example.com", "password123").single()
+        val license = FEMECV.getLicenses("mail@example.com", "password123").active.single()
 
         assertEquals("ABC123456", license.code)
         assertEquals(123456, license.id)
@@ -52,7 +52,10 @@ class TestFEMECV {
         val unreadable = valid.replace("123456\"", "3\"").replace("2025-12-31", "someday")
         FEMECV.engine = femecvApi(current = "[$valid,$cancelled,$unreadable]")
 
-        assertEquals(listOf(123456), FEMECV.getLicenses("user", "password").map { it.id })
+        val result = FEMECV.getLicenses("user", "password")
+
+        assertEquals(listOf(123456), result.active.map { it.id })
+        assertEquals(setOf(2), result.cancelledIds)
     }
 
     @Test
@@ -75,7 +78,7 @@ class TestFEMECV {
     @Test
     fun `the insurance depends on the season`() = runTest {
         FEMECV.engine = femecvApi()
-        val license = FEMECV.getLicenses("user", "password").single()
+        val license = FEMECV.getLicenses("user", "password").active.single()
 
         assertEquals("G-L6-427.000.426", FEMECVInsurance.of(license).policyNumber)
         assertEquals(FEMECVInsurance("FEMECV", ""), FEMECVInsurance.of(license.copy(validFrom = LocalDate(2020, 1, 1))))

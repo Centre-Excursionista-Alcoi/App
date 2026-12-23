@@ -16,6 +16,7 @@ import cea_app.composeapp.generated.resources.Res
 import cea_app.composeapp.generated.resources.insurance
 import cea_app.composeapp.generated.resources.insurance_add_title
 import cea_app.composeapp.generated.resources.insurance_status_active
+import cea_app.composeapp.generated.resources.insurance_status_cancelled
 import cea_app.composeapp.generated.resources.insurance_status_expired
 import cea_app.composeapp.generated.resources.insurance_status_upcoming
 import cea_app.composeapp.generated.resources.insurances_title
@@ -111,10 +112,11 @@ private fun InsuranceStatusText(insurance: UserInsurance, today: LocalDate) {
         UserInsurance.Status.ACTIVE -> stringResource(Res.string.insurance_status_active, localizedLocalDate(insurance.validTo))
         UserInsurance.Status.UPCOMING -> stringResource(Res.string.insurance_status_upcoming, localizedLocalDate(insurance.validFrom))
         UserInsurance.Status.EXPIRED -> stringResource(Res.string.insurance_status_expired, localizedLocalDate(insurance.validTo))
+        UserInsurance.Status.CANCELLED -> stringResource(Res.string.insurance_status_cancelled)
     }
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall,
-        color = if (status == UserInsurance.Status.EXPIRED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = if (status == UserInsurance.Status.EXPIRED || status == UserInsurance.Status.CANCELLED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

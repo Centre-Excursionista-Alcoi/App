@@ -184,7 +184,7 @@ fun Route.eventsRoutes() {
             }
             val validInsurances = Database {
                 UserInsuranceEntity
-                    .find { (UserInsurances.userSub eq session.sub) and (UserInsurances.validFrom lessEq from) and (UserInsurances.validTo greaterEq to) }
+                    .find { (UserInsurances.userSub eq session.sub) and (UserInsurances.validFrom lessEq from) and (UserInsurances.validTo greaterEq to) and (UserInsurances.cancelled eq false) }
                     .count()
             }
             if (validInsurances <= 0) {

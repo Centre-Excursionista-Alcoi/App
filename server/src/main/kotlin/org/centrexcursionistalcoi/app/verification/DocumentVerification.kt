@@ -7,12 +7,16 @@ import kotlin.time.Instant
 import kotlin.uuid.Uuid
 import org.centrexcursionistalcoi.app.AppLinks
 import org.centrexcursionistalcoi.app.database.table.DocumentVerifications
+import org.centrexcursionistalcoi.app.now
+import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.isNull
 import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
 import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.update
 
-enum class DocumentType { MEMORY }
+enum class DocumentType { MEMORY, INSURANCE_CERTIFICATE }
 
 /**
  * A document the server generated, as recorded by [DocumentVerification.record].
@@ -24,6 +28,8 @@ data class VerifiedDocument(
     val type: DocumentType,
     val subject: Uuid?,
     val generatedAt: Instant,
+    /** Since when it isn't valid anymore, if it was revoked. It's still authentic. */
+    val revokedAt: Instant?,
 )
 
 /**
@@ -79,6 +85,18 @@ object DocumentVerification {
         }
     }
 
+    /** Revokes every document of [type] about [subject] that isn't already. */
+    context(_: JdbcTransaction)
+    fun revoke(type: DocumentType, subject: Uuid) {
+        DocumentVerifications.update({
+            (DocumentVerifications.type eq type) and
+                    (DocumentVerifications.subject eq subject) and
+                    DocumentVerifications.revokedAt.isNull()
+        }) {
+            it[revokedAt] = now()
+        }
+    }
+
     context(_: JdbcTransaction)
     fun find(code: String): VerifiedDocument? =
         DocumentVerifications.selectAll().where { DocumentVerifications.id eq code }.singleOrNull()?.toDocument()
@@ -94,5 +112,6 @@ object DocumentVerification {
         type = this[DocumentVerifications.type],
         subject = this[DocumentVerifications.subject],
         generatedAt = this[DocumentVerifications.generatedAt],
+        revokedAt = this[DocumentVerifications.revokedAt],
     )
 }

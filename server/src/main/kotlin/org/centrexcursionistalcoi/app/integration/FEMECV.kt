@@ -147,20 +147,31 @@ object FEMECV : PeriodicWorker(
     }
 
     /**
-     * The current and past licenses of a member, without the cancelled ones. They come with no certificate: it can only
+     * The licenses of a member.
+     * @property active Those not cancelled.
+     * @property cancelledIds The ids of those FEMECV says are cancelled. A license missing from both says nothing.
+     */
+    data class Licenses(val active: List<LicenseData>, val cancelledIds: Set<Int>)
+
+    /**
+     * The current and past licenses of a member. They come with no certificate: it can only
      * be downloaded from the website, which the server can't log in to.
      */
-    suspend fun getLicenses(username: String, password: String): List<LicenseData> = newClient().use { client ->
+    suspend fun getLicenses(username: String, password: String): Licenses = newClient().use { client ->
         val token = login(username, password, client)
 
         // It's not clear what isTemporals filters, so both are asked for
         val licenses = listOf("false", "true").flatMap { temporary ->
             requestLicenses(client, token, "llicencies/meu?isTemporals=$temporary&estat[]=LLIESTTRA") +
                     requestLicenses(client, token, "llicencies/meu/tancades?isTemporals=$temporary")
-        }.distinctBy { it.idLlicencia }.filter { it.dataBaixa == null }
+        }
+        val (cancelled, notCancelled) = licenses.partition { it.dataBaixa != null }
+        val cancelledIds = cancelled.mapNotNull { it.idLlicencia.toIntOrNull() }.toSet()
+        // The same license can be in several lists: if any says it's cancelled, it is
+        val current = notCancelled.distinctBy { it.idLlicencia }.filter { it.idLlicencia.toIntOrNull() !in cancelledIds }
 
         // One license that can't be read (e.g. a very old one) must not stop the others
-        val read = licenses.mapNotNull { license ->
+        val read = current.mapNotNull { license ->
             try {
                 license.toLicenseData()
             } catch (e: IllegalArgumentException) {
@@ -168,10 +179,10 @@ object FEMECV : PeriodicWorker(
                 null
             }
         }
-        if (licenses.isNotEmpty() && read.isEmpty()) throw FEMECVException("None of the licenses could be read")
+        if (current.isNotEmpty() && read.isEmpty()) throw FEMECVException("None of the licenses could be read")
 
         logger.info("Retrieved ${read.size} licenses")
-        read
+        Licenses(read, cancelledIds)
     }
 
     /**

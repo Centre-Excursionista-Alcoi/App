@@ -614,6 +614,8 @@
     <string name="insurance_status_active">Válido hasta %1$s</string>
     <string name="insurance_status_upcoming">Se inicia el %1$s</string>
     <string name="insurance_status_expired">Expiró el %1$s</string>
+    <string name="insurance_status_cancelled">Anulado</string>
+    <string name="insurance_cancelled_message">Este seguro ha sido anulado: ya no te cubre.</string>
     <string name="login_saved_credential_action">Inicia sesión con una passkey o contraseña guardada</string>
     <string name="login_browser_action">Iniciar sesión con el navegador</string>
     <string name="login_browser_title">Termina en el navegador</string>

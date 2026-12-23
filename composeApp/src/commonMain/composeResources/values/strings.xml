@@ -302,6 +302,8 @@
     <string name="insurance_status_active">Valid until %1$s</string>
     <string name="insurance_status_upcoming">Starts on %1$s</string>
     <string name="insurance_status_expired">Expired on %1$s</string>
+    <string name="insurance_status_cancelled">Cancelled</string>
+    <string name="insurance_cancelled_message">This insurance was cancelled: it doesn't cover you anymore.</string>
 
     <string name="departments_title">Departments</string>
     <string name="departments_join_choose">Choose a department</string>

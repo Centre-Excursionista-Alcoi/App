@@ -22,6 +22,9 @@ object DocumentVerifications : IdTable<String>("document_verifications") {
     val subject = uuid("subject").nullable()
     val generatedAt = timestamp("generated_at").defaultExpression(DatabaseNowExpression)
 
+    /** Since when the document isn't valid anymore, e.g. the license it certifies was cancelled. */
+    val revokedAt = timestamp("revoked_at").nullable()
+
     init {
         index(false, sha256)
     }
