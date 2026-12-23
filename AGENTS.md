@@ -458,6 +458,10 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   (`FEMECV.remindInvalidCredentialsIfDue`: a `PushNotification.FemecvCredentialsInvalid`, at most once every 7 days).
   Entering credentials again (`POST /profile/femecvSync`, after a successful login) or disconnecting clears the flag.
   Tapping the notification opens `Destination.Main(showingFemecvAccount = true)`: the profile, scrolled to the FEMECV card.
+- **FEMECV is behind AWS WAF**, which may answer a bot challenge (`202`, `x-amzn-waf-action`) or `403` instead of the
+  page. Those, `429` and `5xx` are `FEMECVUnavailableException` (answered as `Error.FEMECVUnavailable`, 503), never wrong
+  credentials; the daily sync stops asking after the first one. Don't try to get around the challenge: access has to be
+  arranged with FEMECV.
 - Auth routes are rate-limited per client IP (`plugins/RateLimits.kt`); limits are lifted when `isTesting`.
 - In server tests, `loginAsFakeUser()`/`loginAs(user)` start a real session for the user (creating it if needed)
   and make the test client send its access token with every request; `logout()` stops that. To test the token

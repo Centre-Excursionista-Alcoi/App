@@ -207,6 +207,8 @@
     <string name="femecv_credentials_invalid_title">Tus credenciales de la FEMECV son incorrectas</string>
     <string name="femecv_credentials_invalid_message">La FEMECV ya no acepta el usuario o la contraseña que guardaste, así que tus licencias no se están actualizando. Vuelve a iniciar sesión para mantenerlas sincronizadas.</string>
     <string name="femecv_credentials_invalid_action">Actualizar las credenciales</string>
+    <string name="femecv_unavailable_title">La FEMECV no está disponible</string>
+    <string name="femecv_unavailable_message">No hemos podido conectar con la FEMECV. No es un problema de tu usuario ni de tu contraseña. Vuelve a intentarlo más tarde.</string>
     <string name="femecv_sync_disable">Desconectar</string>
     <string name="femecv_sync_login">Iniciar Sesión</string>
     <string name="femecv_username">Nombre de Usuario</string>
