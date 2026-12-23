@@ -90,7 +90,7 @@ private fun ColumnScope.ProfilePage(
     onCreateInsurance: CreateInsuranceRequest,
     onFEMECVConnectRequested: (username: String, password: CharArray) -> Deferred<Throwable?>,
     onFEMECVDisconnectRequested: () -> Job,
-    onFEMECVSyncRequested: () -> Job,
+    onFEMECVSyncRequested: () -> Deferred<Throwable?>,
     departments: List<Department>?,
     onJoinDepartmentRequested: (Department) -> Job,
     onLeaveDepartmentRequested: (Department) -> Job,

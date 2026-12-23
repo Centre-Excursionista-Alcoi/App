@@ -35,6 +35,7 @@ import org.centrexcursionistalcoi.app.database.UserPreferenceKey
 import org.centrexcursionistalcoi.app.integration.FEMECV
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVException
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVInvalidCredentialsException
+import org.centrexcursionistalcoi.app.integration.femecv.FEMECVUnavailableException
 import org.centrexcursionistalcoi.app.now
 import org.centrexcursionistalcoi.app.request.CreateInsuranceRequest
 import org.centrexcursionistalcoi.app.request.LendingSignUpRequest
@@ -224,6 +225,8 @@ fun Route.profileRoutes() {
 
         try {
             FEMECV.login(username, password)
+        } catch (e: FEMECVUnavailableException) {
+            throw e // Answered as Error.FEMECVUnavailable: the credentials couldn't be checked
         } catch (e: FEMECVException) {
             return@post call.respondText("FEMECV login failed: ${e.message}", status = HttpStatusCode.Unauthorized)
         }
@@ -240,6 +243,9 @@ fun Route.profileRoutes() {
 
         try {
             userReference.refreshFEMECVData()
+        } catch (e: FEMECVUnavailableException) {
+            // The account is linked: the licenses come with a later sync
+            logger.warn("Linked a FEMECV account, but could not sync it: ${e.message}")
         } catch (e: FEMECVException) {
             return@post call.respondText("FEMECV data sync failed: ${e.message}", status = HttpStatusCode.InternalServerError)
         }

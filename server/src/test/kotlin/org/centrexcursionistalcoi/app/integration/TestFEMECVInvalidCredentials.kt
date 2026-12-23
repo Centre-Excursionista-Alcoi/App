@@ -8,6 +8,7 @@ import io.ktor.client.plugins.resources.delete
 import io.ktor.client.plugins.resources.get
 import io.ktor.client.plugins.resources.post
 import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -16,6 +17,7 @@ import io.ktor.http.headersOf
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -32,6 +34,7 @@ import org.centrexcursionistalcoi.app.database.Database
 import org.centrexcursionistalcoi.app.database.entity.UserReferenceEntity
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVException
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVInvalidCredentialsException
+import org.centrexcursionistalcoi.app.integration.femecv.FEMECVUnavailableException
 import org.centrexcursionistalcoi.app.notifications.Push
 import org.centrexcursionistalcoi.app.now
 import org.centrexcursionistalcoi.app.push.PushNotification
@@ -39,6 +42,7 @@ import org.centrexcursionistalcoi.app.request.LinkFEMECVRequest
 import org.centrexcursionistalcoi.app.response.ProfileResponse
 import org.centrexcursionistalcoi.app.routes.Api
 import org.centrexcursionistalcoi.app.security.UserSession
+import org.centrexcursionistalcoi.app.test.FakeAdminUser
 import org.centrexcursionistalcoi.app.test.FakeUser
 import org.centrexcursionistalcoi.app.test.LoginType
 import org.centrexcursionistalcoi.app.json
@@ -292,4 +296,74 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
         FEMECV.syncUsers()
         assertEquals(2, loginRequests.get())
     }
+
+    /** FEMECV's firewall answers every request with a challenge. */
+    private fun femecvChallenges() {
+        FEMECV.engine = MockEngine {
+            loginRequests.incrementAndGet()
+            respond("", HttpStatusCode.Accepted, headersOf("x-amzn-waf-action", "challenge"))
+        }
+    }
+
+    @Test
+    fun `a firewall challenge or block is reported as FEMECV being unavailable`() = runTest {
+        femecvChallenges()
+        assertFailsWith<FEMECVUnavailableException> { FEMECV.login("user", "right") }
+
+        for (status in listOf(HttpStatusCode.Forbidden, HttpStatusCode.TooManyRequests, HttpStatusCode.ServiceUnavailable)) {
+            FEMECV.engine = MockEngine { respond("", status) }
+            assertFailsWith<FEMECVUnavailableException> { FEMECV.login("user", "right") }
+        }
+    }
+
+    @Test
+    fun `a challenge after logging in is not taken as having no licenses`() = runTest {
+        FEMECV.engine = MockEngine { request ->
+            if (request.url.encodedPath == "/FormLogin.php") {
+                respond("", HttpStatusCode.Found)
+            } else {
+                respond("", HttpStatusCode.Accepted, headersOf("x-amzn-waf-action", "challenge"))
+            }
+        }
+
+        assertFailsWith<FEMECVUnavailableException> { FEMECV.getLicenses("user", "password") }
+    }
+
+    @Test
+    fun `linking and syncing answer that FEMECV is unavailable`() = runApplicationTest(
+        shouldLogIn = LoginType.USER, databaseInitBlock = userWithCredentials,
+    ) {
+        femecvChallenges()
+
+        val link = client.post(Api.Profile.FEMECVSync()) {
+            contentType(ContentType.Application.Json)
+            setBody(json.encodeToString(LinkFEMECVRequest.serializer(), LinkFEMECVRequest("user", "new-password")))
+        }
+        link.assertStatusCode(HttpStatusCode.ServiceUnavailable)
+        assertContains(link.bodyAsText(), "FEMECVUnavailable")
+
+        client.post(Api.Profile.FEMECVSync.Sync()).assertStatusCode(HttpStatusCode.ServiceUnavailable)
+
+        assertNull(Database { reference().femecvCredentialsInvalidSince })
+        assertEquals("password", Database { reference().femecvPassword })
+    }
+
+    @Test
+    fun `the daily sync stops asking an unavailable FEMECV`() = runApplicationTest(
+        shouldLogIn = LoginType.USER,
+        databaseInitBlock = {
+            userWithCredentials()
+            FakeAdminUser.provideEntity().apply {
+                femecvUsername = "admin"
+                femecvPassword = "password"
+            }
+        },
+    ) {
+        femecvChallenges()
+
+        assertFalse(FEMECV.syncUsers())
+
+        assertEquals(1, loginRequests.get())
+    }
 }
+

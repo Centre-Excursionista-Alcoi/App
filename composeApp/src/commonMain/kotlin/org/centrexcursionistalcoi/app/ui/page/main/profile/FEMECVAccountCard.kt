@@ -21,7 +21,10 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import org.centrexcursionistalcoi.app.error.Error
+import org.centrexcursionistalcoi.app.exception.ServerException
 import org.centrexcursionistalcoi.app.response.ProfileResponse
+import org.centrexcursionistalcoi.app.ui.dialog.MessageDialog
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.CloudOff
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.CloudSync
 import org.centrexcursionistalcoi.app.ui.icons.materialsymbols.MaterialSymbols
@@ -37,14 +40,24 @@ fun FEMECVAccountCard(
     profile: ProfileResponse,
     onConnectRequested: (username: String, password: CharArray) -> Deferred<Throwable?>,
     onDisconnectRequested: () -> Job,
-    onSyncRequested: () -> Job,
+    onSyncRequested: () -> Deferred<Throwable?>,
 ) {
+    var showUnavailableDialog by remember { mutableStateOf(false) }
+    if (showUnavailableDialog) MessageDialog(
+        title = stringResource(Res.string.femecv_unavailable_title),
+        message = stringResource(Res.string.femecv_unavailable_message),
+        confirmText = stringResource(Res.string.close),
+        onConfirm = { showUnavailableDialog = false },
+        onDismiss = { showUnavailableDialog = false },
+    )
+
     var showLoginDialog by remember { mutableStateOf(false) }
     if (showLoginDialog) {
         var username by remember { mutableStateOf("") }
         val password = rememberTextFieldState()
         var error by remember { mutableStateOf<String?>(null) }
         var isLoading by remember { mutableStateOf(false) }
+        val unavailableMessage = stringResource(Res.string.femecv_unavailable_message)
 
         AlertDialog(
             onDismissRequest = { if (!isLoading) showLoginDialog = false },
@@ -106,7 +119,11 @@ fun FEMECVAccountCard(
                         job.invokeOnCompletion {
                             val err = job.getCompleted()
                             if (err == null) showLoginDialog = false
-                            else error = err.message
+                            else error = if ((err as? ServerException)?.errorCode == Error.ERROR_FEMECV_UNAVAILABLE) {
+                                unavailableMessage
+                            } else {
+                                err.message
+                            }
                             isLoading = false
                         }
                     }
@@ -158,7 +175,9 @@ fun FEMECVAccountCard(
                     enabled = !isSyncing && !isDisconnecting,
                     onClick = {
                         isSyncing = true
-                        onSyncRequested().invokeOnCompletion {
+                        val job = onSyncRequested()
+                        job.invokeOnCompletion {
+                            if (job.getCompleted() != null) showUnavailableDialog = true
                             isSyncing = false
                         }
                     },
@@ -214,7 +233,7 @@ fun FEMECVAccountCard_Preview() {
             ),
             onConnectRequested = { _, _ -> CompletableDeferred() },
             onDisconnectRequested = { CompletableDeferred<Unit>() },
-            onSyncRequested = { CompletableDeferred<Unit>() }
+            onSyncRequested = { CompletableDeferred() }
         )
     }
 }

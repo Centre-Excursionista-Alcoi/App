@@ -10,6 +10,7 @@ import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.forms.submitForm
 import io.ktor.client.request.get
+import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsBytes
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
@@ -23,6 +24,7 @@ import org.centrexcursionistalcoi.app.database.entity.UserReferenceEntity
 import org.centrexcursionistalcoi.app.database.table.UserReferences
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVException
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVInvalidCredentialsException
+import org.centrexcursionistalcoi.app.integration.femecv.FEMECVUnavailableException
 import org.centrexcursionistalcoi.app.integration.femecv.LicenseData
 import org.centrexcursionistalcoi.app.notifications.Push
 import org.centrexcursionistalcoi.app.now
@@ -61,6 +63,23 @@ object FEMECV : PeriodicWorker(
     internal fun isInvalidCredentialsMessage(message: String?): Boolean =
         message != null && credentialsErrorRegex.containsMatchIn(message)
 
+    /**
+     * FEMECV's pages are behind AWS WAF, which answers with a challenge only a browser can solve (a `202` with no
+     * content) or a `403`, instead of the page. That, a rate limit and a server error say nothing about the request.
+     * @throws FEMECVUnavailableException if [response] is one of those.
+     */
+    private fun checkAvailable(response: HttpResponse) {
+        val wafAction = response.headers["x-amzn-waf-action"]
+        val status = response.status
+        val blocked = status == HttpStatusCode.Accepted || status == HttpStatusCode.Forbidden ||
+                status == HttpStatusCode.TooManyRequests || status.value >= 500
+        if (wafAction == null && !blocked) return
+
+        val reason = "status=${status.value}" + wafAction?.let { ", waf=$it" }.orEmpty()
+        logger.warn("FEMECV is not available ($reason)")
+        throw FEMECVUnavailableException("FEMECV is not available ($reason)")
+    }
+
     @VisibleForTesting
     var engine: HttpClientEngine = Java.create()
 
@@ -95,6 +114,7 @@ object FEMECV : PeriodicWorker(
                 append("pasUsu_OBL", password)
             }
         )
+        checkAvailable(response)
         if (response.status == HttpStatusCode.Found) {
             // Login successful, session has been stored in cookies
             logger.debug("Logged in to FEMECV")
@@ -116,6 +136,7 @@ object FEMECV : PeriodicWorker(
 
     suspend fun downloadLicenseCertificate(client: HttpClient, id: Int): ByteArray {
         val response = client.get("/print/printAutoritzacioLlicencia.php?accio=accio_imprimir_autoritzacio&idLlicencia=$id")
+        checkAvailable(response)
         return if (response.status.isSuccess()) {
             response.bodyAsBytes()
         } else {
@@ -125,6 +146,7 @@ object FEMECV : PeriodicWorker(
 
     suspend fun getLicense(client: HttpClient, id: Int): Pair<LicenseData, ByteArray> {
         val response = client.get("/FormLlicencia.php?accio=edit&idLlicencia=$id")
+        checkAvailable(response)
         val body = response.bodyAsText()
         if (response.status.isSuccess()) {
             val document = Ksoup.parse(body)
@@ -178,6 +200,7 @@ object FEMECV : PeriodicWorker(
         login(username, password, client)
 
         val response = client.get("/PanellControlUsuariFederat.php?accio=edit")
+        checkAvailable(response)
         val body = response.bodyAsText()
         if (response.status.isSuccess()) {
             val document = Ksoup.parse(body)
@@ -222,15 +245,19 @@ object FEMECV : PeriodicWorker(
     }
 
     override suspend fun run() {
-        syncUsers()
+        if (!syncUsers()) return
 
         logger.info("Updating last synchronization time...")
         Database { ConfigEntity[ConfigEntity.LastFEMECVSync] = now() }
     }
 
-    /** Refreshes the licenses of every user with FEMECV credentials, or reminds those whose credentials are wrong. */
+    /**
+     * Refreshes the licenses of every user with FEMECV credentials, or reminds those whose credentials are wrong.
+     * Once FEMECV turns out to be unavailable, nothing else is asked of it until the next run.
+     * @return `false` if FEMECV was unavailable.
+     */
     @VisibleForTesting
-    internal suspend fun syncUsers() {
+    internal suspend fun syncUsers(): Boolean {
         logger.info("Starting periodic FEMECV sync...")
         val users = Database {
             UserReferenceEntity.find {
@@ -239,6 +266,7 @@ object FEMECV : PeriodicWorker(
         }
 
         logger.debug("Found ${users.count()} users with FEMECV credentials.")
+        var available = true
         for (user in users) {
             try {
                 if (Database { user.femecvCredentialsInvalidSince } != null) {
@@ -247,15 +275,20 @@ object FEMECV : PeriodicWorker(
                     remindInvalidCredentialsIfDue(user)
                     continue
                 }
-                user.refreshFEMECVData()
+                if (available) user.refreshFEMECVData()
             } catch (e: FEMECVInvalidCredentialsException) {
                 // Already saved and told to the user by refreshFEMECVData
                 logger.warn("FEMECV rejected the credentials of user ${user.sub.value}")
+            } catch (e: FEMECVUnavailableException) {
+                // Once per run: every other user would get the same, and asking more could make a block last longer
+                available = false
+                logger.error("Could not sync with FEMECV: ${e.message}")
             } catch (e: FEMECVException) {
                 logger.error("Error syncing FEMECV data for user ${user.id.value} (${user.sub}): ${e.message}")
             } catch (e: Exception) {
                 logger.error("Unexpected error syncing FEMECV data for user ${user.id.value} (${user.sub}): ${e.message}", e)
             }
         }
+        return available
     }
 }

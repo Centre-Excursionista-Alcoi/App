@@ -55,12 +55,18 @@ class ProfilePageModel(
         profileRemoteRepository.disconnectFEMECV()
     }
 
-    fun syncFEMECV() = launch {
+    /** Completes with the error to show to the user, if FEMECV couldn't be reached. */
+    fun syncFEMECV(): Deferred<Throwable?> = async {
         try {
             profileRemoteRepository.syncFEMECV()
+            null
         } catch (e: ServerException) {
-            // Not a failure of the app: the profile now says the credentials are wrong, and the card asks for new ones
-            if (e.errorCode != Error.ERROR_FEMECV_INVALID_CREDENTIALS) throw e
+            when (e.errorCode) {
+                // Not a failure of the app: the profile now says the credentials are wrong, and the card asks for new ones
+                Error.ERROR_FEMECV_INVALID_CREDENTIALS -> null
+                Error.ERROR_FEMECV_UNAVAILABLE -> e
+                else -> throw e
+            }
         }
     }
 

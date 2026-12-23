@@ -305,6 +305,8 @@
     <string name="femecv_sync_title">FEMECV ஒத்திசைவு</string>
     <string name="femecv_sync_enable">FEMECV இல் உள்நுழையவும்</string>
     <string name="femecv_sync_connected">FEMECV உடன் ஒத்திசைத்தல்</string>
+    <string name="femecv_unavailable_title">FEMECV தற்போது கிடைக்கவில்லை</string>
+    <string name="femecv_unavailable_message">FEMECV உடன் இணைக்க முடியவில்லை. இது உங்கள் பயனர் பெயர் அல்லது கடவுச்சொல்லில் உள்ள சிக்கல் அல்ல. பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="femecv_sync_disable">துண்டிக்கவும்</string>
     <string name="femecv_sync_login">புகுபதிவு</string>
     <string name="femecv_username">பயனர் பெயர்</string>
