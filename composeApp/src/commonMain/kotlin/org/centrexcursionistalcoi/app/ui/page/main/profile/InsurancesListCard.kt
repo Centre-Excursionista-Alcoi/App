@@ -69,7 +69,7 @@ fun InsurancesListCard(
             ListItem(
                 leadingContent = {
                     AppIcon(
-                        if (insurance.insuranceCompany == "FEMECV")
+                        if (insurance.femecvLicense != null || insurance.insuranceCompany == "FEMECV")
                             BrandIcons.FEMECV
                         else
                             MaterialSymbols.HealthAndSafety,
@@ -93,7 +93,8 @@ fun InsurancesListCard(
                 },
                 supportingContent = {
                     Column {
-                        Text(insurance.policyNumber, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        // A FEMECV license of a season whose policy isn't known shows its own number instead
+                        Text(insurance.policyNumber.ifBlank { insurance.femecvLicense?.code.orEmpty() }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         InsuranceStatusText(insurance, today)
                     }
                 },

@@ -27,6 +27,7 @@ import cea_app.composeapp.generated.resources.femecv_2026
 import cea_app.composeapp.generated.resources.insurance
 import cea_app.composeapp.generated.resources.insurance_company
 import cea_app.composeapp.generated.resources.insurance_end_date
+import cea_app.composeapp.generated.resources.insurance_license_number
 import cea_app.composeapp.generated.resources.insurance_policy_number
 import cea_app.composeapp.generated.resources.insurance_start_date
 import cea_app.composeapp.generated.resources.insurance_view_document
@@ -123,7 +124,12 @@ private fun InsuranceDialog(
                 }
 
                 InsuranceInfoText(Res.string.insurance_company, insurance.insuranceCompany)
-                InsuranceInfoText(Res.string.insurance_policy_number, insurance.policyNumber)
+                if (insurance.policyNumber.isNotBlank()) {
+                    InsuranceInfoText(Res.string.insurance_policy_number, insurance.policyNumber)
+                }
+                if (femecvLicense != null) {
+                    InsuranceInfoText(Res.string.insurance_license_number, femecvLicense.code)
+                }
                 InsuranceInfoText(Res.string.insurance_start_date, insurance.validFrom.toString())
                 InsuranceInfoText(Res.string.insurance_end_date, insurance.validTo.toString())
 

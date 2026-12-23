@@ -118,6 +118,7 @@
     <string name="insurance_add_title" translatable="false">Afegir Segur</string>
     <string name="insurance_company" translatable="false">Companyia Asseguradora</string>
     <string name="insurance_policy_number" translatable="false">Número de Pòlissa</string>
+    <string name="insurance_license_number">Número de llicència</string>
     <string name="insurance_start_date" translatable="false">Data d'Inici</string>
     <string name="insurance_end_date" translatable="false">Data de fi</string>
     <string name="insurance_view_document" translatable="false">Veure Document</string>
