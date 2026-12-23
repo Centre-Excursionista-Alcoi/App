@@ -247,7 +247,7 @@ fun Route.lendingsRoutes() {
         // Make sure the user has an active insurance
         val validInsurances = Database {
             UserInsuranceEntity
-                .find { (UserInsurances.userSub eq session.sub) and (UserInsurances.validFrom lessEq from) and (UserInsurances.validTo greaterEq to) }
+                .find { (UserInsurances.userSub eq session.sub) and (UserInsurances.validFrom lessEq from) and (UserInsurances.validTo greaterEq to) and (UserInsurances.cancelled eq false) }
                 .count()
         }
         if (validInsurances <= 0) {
@@ -642,7 +642,7 @@ fun Route.lendingsRoutes() {
         // Make sure the user has an active insurance
         val validInsurances = Database {
             UserInsuranceEntity
-                .find { (UserInsurances.userSub eq session.sub) and (UserInsurances.validFrom lessEq from) and (UserInsurances.validTo greaterEq to) }
+                .find { (UserInsurances.userSub eq session.sub) and (UserInsurances.validFrom lessEq from) and (UserInsurances.validTo greaterEq to) and (UserInsurances.cancelled eq false) }
                 .count()
         }
         if (validInsurances <= 0) {

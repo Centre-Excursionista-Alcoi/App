@@ -88,6 +88,8 @@ You may optionally connect your account to the **FEMECV (Federació d’Esports 
 We are **not affiliated with or endorsed by FEMECV**.<br/>
 Fetched data is stored securely on our servers only for processing and display within the App.
 
+For each license FEMECV confirms, we generate a **signed insurance certificate** (PDF) with your name, ID number (NIF), member number, license and insurance details, and dates. Only you and administrators can download it. It can be checked on our verification page with the code printed on it, for which we keep that code, the file's fingerprint and when it was generated (and revoked, if FEMECV cancels the license).
+
 ### **d. Usage and Diagnostic Data**
 
 For performance monitoring and error tracking, we use **Sentry**, hosted in the **European Union**.<br/>

@@ -630,6 +630,8 @@
     <string name="insurance_status_active">Vàlida fins al %1$s</string>
     <string name="insurance_status_upcoming">S'inicia el %1$s</string>
     <string name="insurance_status_expired">Va expirar el %1$s</string>
+    <string name="insurance_status_cancelled">Anul·lada</string>
+    <string name="insurance_cancelled_message">Aquesta assegurança s'ha anul·lat: ja no et cobreix.</string>
     <string name="insurance_documents">Documents</string>
     <string name="insurance_view_document_number">Veure Document %1$d</string>
     <string name="login_saved_credential_action">Inicia sessió amb una passkey o contrasenya desada</string>

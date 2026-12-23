@@ -117,6 +117,12 @@ loads (and fails to decrypt) the old value first.
   `DocumentVerifications` with the SHA-256 of the file as stored. The page checks a code, an uploaded file, or both, and
   never shows anything from the document itself. `/verify` is a web-only path: when adding another, add it to both
   `WEB_ONLY_PATHS` (`WellKnownRoutes.kt` for iOS, `MainActivity` for Android), or the app opens the link instead.
+- **FEMECV insurances get a certificate the club signs** (`pdf/InsuranceCertificates.kt`, design in
+  `InsuranceCertificatePdf.kt`), attached as their document by the sync, only for licenses FEMECV has just answered.
+  Never certify an insurance the server hasn't checked (e.g. one the user uploaded). It's generated once: changing
+  the design doesn't regenerate existing ones. When FEMECV marks a license as cancelled (`dataBaixa`, never just its
+  absence), the sync revokes the certificate (`document_verifications.revoked_at`, shown by `/verify`) and removes it, and marks the insurance `cancelled`: it then counts for nothing
+  (`UserInsurance.isActive`, and the server's lending and event checks, which query the table and must filter it).
 - **File contents live in object storage, not the database** (`storage/`). With `S3_ENDPOINT`, `S3_BUCKET`,
   `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` set (Cloudflare R2 in production; `S3_REGION` defaults to `auto`)
   they go to that bucket; without them, a development server stores them in `FILES_PATH` (default `./files`,
