@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import cea_app.composeapp.generated.resources.Res
 import cea_app.composeapp.generated.resources.close
 import cea_app.composeapp.generated.resources.femecv_2026
+import cea_app.composeapp.generated.resources.femecv_2027
 import cea_app.composeapp.generated.resources.insurance
 import cea_app.composeapp.generated.resources.insurance_company
 import cea_app.composeapp.generated.resources.insurance_end_date
@@ -89,7 +90,8 @@ fun InsuranceDialog(
 }
 
 private val femecvLicenseCardDrawable = mapOf(
-    2026 to Res.drawable.femecv_2026
+    2026 to Res.drawable.femecv_2026,
+    2027 to Res.drawable.femecv_2027,
 )
 
 @Composable
