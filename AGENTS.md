@@ -450,18 +450,21 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   returned URL with the platform's URI handler, and lets them check the result (the server also updates the lending, which
   syncs). A 503 (`ERROR_PAYMENT_GATEWAY_UNAVAILABLE`) is shown as a message (`PaymentIssue`), never the generic error dialog.
 - **FEMECV credentials FEMECV rejects are flagged, not retried** (`UserReferences.femecvCredentialsInvalidSince`).
-  `FEMECV.login` throws `FEMECVInvalidCredentialsException` (a `FEMECVException`) only for a login error that is about the
-  username or password; anything else (FEMECV down, page changed) stays a plain `FEMECVException` and is retried the next day.
+  `FEMECV.login` throws `FEMECVInvalidCredentialsException` (a `FEMECVException`) only for a rejected login; anything else
+  (FEMECV down, API changed) stays a plain `FEMECVException` and is retried the next day.
   `UserReferenceEntity.refreshFEMECVData` then flags the user, updates the profile (`ProfileResponse.femecvCredentialsInvalid`: the
   app shows a banner on the home page and an "update credentials" card) and, from then on, does nothing for them, so FEMECV isn't
   hit with a wrong password every day (it could lock the account). The daily sync only reminds them
   (`FEMECV.remindInvalidCredentialsIfDue`: a `PushNotification.FemecvCredentialsInvalid`, at most once every 7 days).
   Entering credentials again (`POST /profile/femecvSync`, after a successful login) or disconnecting clears the flag.
   Tapping the notification opens `Destination.Main(showingFemecvAccount = true)`: the profile, scrolled to the FEMECV card.
-- **FEMECV is behind AWS WAF**, which may answer a bot challenge (`202`, `x-amzn-waf-action`) or `403` instead of the
-  page. Those, `429` and `5xx` are `FEMECVUnavailableException` (answered as `Error.FEMECVUnavailable`, 503), never wrong
-  credentials; the daily sync stops asking after the first one. Don't try to get around the challenge: access has to be
-  arranged with FEMECV.
+- **FEMECV is read through the API of its own app** (`/api.php/api/v1.0`, `integration/FEMECV.kt`): a JSON login that
+  answers a token, then the current and past licenses. It's their private API: it can change without notice. Their
+  website can't be used (AWS WAF challenge and reCAPTCHA on the login: don't try to get around them), so licenses come
+  **without a certificate**. The API doesn't say the insurer or policy: add each season's to `FEMECVInsurance`. The
+  answers carry ID and health card numbers and addresses: declare only what's needed, and never log or quote a body.
+  A wrong password or an unknown user is a `404` with no body (treated, like a `401`, as a rejected login). A WAF challenge, `403`, `429` or `5xx` is `FEMECVUnavailableException` (`Error.FEMECVUnavailable`,
+  503), and the daily sync stops asking after the first one.
 - Auth routes are rate-limited per client IP (`plugins/RateLimits.kt`); limits are lifted when `isTesting`.
 - In server tests, `loginAsFakeUser()`/`loginAs(user)` start a real session for the user (creating it if needed)
   and make the test client send its access token with every request; `logout()` stops that. To test the token

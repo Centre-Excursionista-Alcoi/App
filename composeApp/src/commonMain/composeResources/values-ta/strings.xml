@@ -160,6 +160,7 @@
     <string name="insurance">காப்பீடு</string>
     <string name="insurance_company">காப்பீட்டு நிறுவனம்</string>
     <string name="insurance_policy_number">கொள்கை எண்</string>
+    <string name="insurance_license_number">உரிம எண்</string>
     <string name="insurance_start_date">தொடக்க தேதி</string>
     <string name="insurance_end_date">முடிவு தேதி</string>
     <string name="insurance_view_document">ஆவணத்தைக் காண்க</string>

@@ -108,7 +108,6 @@ dependencies {
     implementation(libs.aws.urlConnectionClient)
 
     // XML Parsing
-    implementation(libs.bundles.ksoup)
 
     // PDF generation
     implementation(libs.pdfbox)

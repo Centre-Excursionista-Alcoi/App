@@ -54,7 +54,6 @@ kotlinx-serialization = "1.13.0"
 kotlinx-serialization-csv = "3.2.2"
 kotlinx-kover = "0.9.11"
 kscan = "0.10.0"
-ksoup = "0.2.6"
 ksp = "2.3.16"
 ktor = "3.6.3"
 localina = "1.0.0-beta2"
@@ -163,8 +162,6 @@ kotlinx-html = { module = "org.jetbrains.kotlinx:kotlinx-html", version.ref = "k
 kotlinx-serializationCsv = { module = "de.brudaswen.kotlinx.serialization:kotlinx-serialization-csv", version.ref = "kotlinx-serialization-csv" }
 kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 kscan = { module = "io.github.ismai117:KScan", version.ref = "kscan" }
-ksoup-core = { module = "com.fleeksoft.ksoup:ksoup", version.ref = "ksoup" }
-ksoup-network = { module = "com.fleeksoft.ksoup:ksoup-network", version.ref = "ksoup" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
 ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
@@ -243,7 +240,6 @@ ktor-server = [
     "ktor-server-core", "ktor-server-forwardedHeader", "ktor-server-netty", "ktor-server-rateLimit",
     "ktor-server-resources", "ktor-server-sessions", "ktor-server-sse", "ktor-server-statusPages",
 ]
-ksoup = ["ksoup-core", "ksoup-network"]
 markdownRenderer = ["markdownRenderer-core", "markdownRenderer-m3", "markdownRenderer-coil3"]
 qrose = ["qrose-twod", "qrose-oned"]
 sentry-jvm = ["sentry-jvm", "sentry-kotlinExtensions", "sentry-asyncProfiler"]

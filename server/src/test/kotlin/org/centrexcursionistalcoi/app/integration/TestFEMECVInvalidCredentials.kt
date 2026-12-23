@@ -10,7 +10,6 @@ import io.ktor.client.plugins.resources.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.http.headersOf
@@ -28,7 +27,6 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
 import kotlinx.coroutines.test.runTest
 import org.centrexcursionistalcoi.app.ApplicationTestBase
-import org.centrexcursionistalcoi.app.ResourcesUtils
 import org.centrexcursionistalcoi.app.assertStatusCode
 import org.centrexcursionistalcoi.app.database.Database
 import org.centrexcursionistalcoi.app.database.entity.UserReferenceEntity
@@ -54,34 +52,19 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
 
     private val loginRequests = AtomicInteger()
 
-    private val wrongPassword = "<div class=\"errorBox\">El usuario o la contraseña no son correctos, vuélvalo a intentar por favor.</div>"
-
-    private fun loginAnswers(body: String) {
-        FEMECV.engine = MockEngine { request ->
-            if (request.url.encodedPath == "/FormLogin.php") {
-                loginRequests.incrementAndGet()
-                respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, ContentType.Text.Html.toString()))
-            } else {
-                respond("Not Found", HttpStatusCode.NotFound)
-            }
+    /** FEMECV answers every login with [status] and [body]. */
+    private fun loginAnswers(status: HttpStatusCode, body: String = "") {
+        FEMECV.engine = MockEngine {
+            loginRequests.incrementAndGet()
+            respond(body, status)
         }
     }
 
+    private fun wrongPassword() = loginAnswers(HttpStatusCode.NotFound)
+
     /** FEMECV accepts any login, and has one license. */
     private fun femecvWorks() {
-        FEMECV.engine = MockEngine { request ->
-            val html = ContentType.Text.Html.toString()
-            when (request.url.encodedPath) {
-                "/FormLogin.php" -> {
-                    loginRequests.incrementAndGet()
-                    respond("", HttpStatusCode.Found, headersOf(HttpHeaders.Location, "/PanellControlUsuariFederat.php"))
-                }
-                "/PanellControlUsuariFederat.php" -> respond(ResourcesUtils.bytesFromResource("/femecv/licencias.html"), HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, html))
-                "/FormLlicencia.php" -> respond(ResourcesUtils.bytesFromResource("/femecv/licencia.html"), HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, html))
-                "/print/printAutoritzacioLlicencia.php" -> respond(ByteArray(16) { it.toByte() }, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, ContentType.Application.Pdf.toString()))
-                else -> respond("Not Found", HttpStatusCode.NotFound)
-            }
-        }
+        FEMECV.engine = femecvApi(onLogin = { loginRequests.incrementAndGet() })
     }
 
     private val userWithCredentials: org.jetbrains.exposed.v1.jdbc.JdbcTransaction.() -> UserReferenceEntity = {
@@ -96,18 +79,17 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
     private val userSession get() = UserSession(sub = FakeUser.SUB, fullName = "User", email = "user@example.com", groups = emptyList())
 
     @Test
-    fun `only an error about the username or the password is told apart`() = runTest {
-        loginAnswers(wrongPassword)
-        assertFailsWith<FEMECVInvalidCredentialsException> { FEMECV.login("user", "wrong") }
+    fun `only a rejected login is told apart`() = runTest {
+        for (status in listOf(HttpStatusCode.NotFound, HttpStatusCode.Unauthorized)) {
+            loginAnswers(status)
+            assertFailsWith<FEMECVInvalidCredentialsException> { FEMECV.login("user", "wrong") }
+        }
 
-        loginAnswers("<div class=\"errorBox\">Usuari o contrasenya incorrectes</div>")
-        assertFailsWith<FEMECVInvalidCredentialsException> { FEMECV.login("user", "wrong") }
-
-        // FEMECV having trouble, or changing its page, is not the user's fault
-        loginAnswers("<div class=\"errorBox\">Servicio no disponible por mantenimiento</div>")
+        // FEMECV having trouble, or changing its API, is not the user's fault
+        loginAnswers(HttpStatusCode.BadRequest)
         assertFailsWith<FEMECVException> { FEMECV.login("user", "right") }.also { assertFalse(it is FEMECVInvalidCredentialsException) }
 
-        loginAnswers("<html><body>Something else</body></html>")
+        loginAnswers(HttpStatusCode.OK, "<html><body>Something else</body></html>")
         assertFailsWith<FEMECVException> { FEMECV.login("user", "right") }.also { assertFalse(it is FEMECVInvalidCredentialsException) }
     }
 
@@ -115,7 +97,7 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
     fun `wrong credentials are saved, shown in the profile and not tried again`() = runApplicationTest(
         shouldLogIn = LoginType.USER, databaseInitBlock = userWithCredentials,
     ) {
-        loginAnswers(wrongPassword)
+        wrongPassword()
 
         val first = client.get(Api.Profile())
         first.assertStatusCode(HttpStatusCode.OK)
@@ -133,7 +115,7 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
     fun `the user is reminded once every 7 days`() = runApplicationTest(
         shouldLogIn = LoginType.USER, databaseInitBlock = userWithCredentials,
     ) {
-        loginAnswers(wrongPassword)
+        wrongPassword()
 
         Push.flow(userSession).test {
             // The first failure tells them
@@ -184,7 +166,7 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
         shouldLogIn = LoginType.USER,
         databaseInitBlock = { userWithCredentials().apply { femecvCredentialsInvalidSince = now() - 3.days } },
     ) {
-        loginAnswers(wrongPassword)
+        wrongPassword()
 
         assertFailsWith<FEMECVInvalidCredentialsException> { reference().refreshFEMECVData(force = true) }
 
@@ -213,7 +195,7 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
         shouldLogIn = LoginType.USER,
         databaseInitBlock = { userWithCredentials().apply { femecvCredentialsInvalidSince = now() - 3.days } },
     ) {
-        loginAnswers(wrongPassword)
+        wrongPassword()
 
         client.post(Api.Profile.FEMECVSync.Sync()).assertStatusCode(HttpStatusCode.PreconditionFailed)
 
@@ -252,7 +234,7 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
         shouldLogIn = LoginType.USER,
         databaseInitBlock = { userWithCredentials().apply { femecvCredentialsInvalidSince = now() - 3.days } },
     ) {
-        loginAnswers(wrongPassword)
+        wrongPassword()
 
         val response = client.post(Api.Profile.FEMECVSync()) {
             contentType(ContentType.Application.Json)
@@ -287,7 +269,7 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
     fun `a FEMECV outage is not taken as wrong credentials`() = runApplicationTest(
         shouldLogIn = LoginType.USER, databaseInitBlock = userWithCredentials,
     ) {
-        loginAnswers("<html><body>Maintenance</body></html>")
+        loginAnswers(HttpStatusCode.OK, "<html><body>Maintenance</body></html>")
 
         assertFailsWith<FEMECVException> { reference().refreshFEMECVData() }
 
@@ -319,8 +301,8 @@ class TestFEMECVInvalidCredentials : ApplicationTestBase() {
     @Test
     fun `a challenge after logging in is not taken as having no licenses`() = runTest {
         FEMECV.engine = MockEngine { request ->
-            if (request.url.encodedPath == "/FormLogin.php") {
-                respond("", HttpStatusCode.Found)
+            if (request.url.encodedPath.endsWith("/login/federat/usuari")) {
+                respond("""{"access_token":"token"}""", HttpStatusCode.OK)
             } else {
                 respond("", HttpStatusCode.Accepted, headersOf("x-amzn-waf-action", "challenge"))
             }

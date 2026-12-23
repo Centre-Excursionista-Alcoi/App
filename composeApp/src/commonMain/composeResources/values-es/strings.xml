@@ -123,6 +123,7 @@
     <string name="insurance">Seguro</string>
     <string name="insurance_company">Compañía de Seguros</string>
     <string name="insurance_policy_number">Número de Póliza</string>
+    <string name="insurance_license_number">Número de licencia</string>
     <string name="insurance_start_date">Fecha de Inicio</string>
     <string name="insurance_end_date">Fecha de Fin</string>
     <string name="insurance_view_document">Ver Documento</string>
