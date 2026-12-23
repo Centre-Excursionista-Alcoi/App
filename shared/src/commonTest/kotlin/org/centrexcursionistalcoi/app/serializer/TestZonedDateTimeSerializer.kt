@@ -2,7 +2,7 @@ package org.centrexcursionistalcoi.app.serializer
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.serialization.json.Json
 import org.centrexcursionistalcoi.app.data.ZonedDateTime
 import kotlin.test.Test
@@ -12,7 +12,7 @@ class TestZonedDateTimeSerializer {
     @Test
     fun testSerialization() {
         val zonedDateTime = ZonedDateTime(
-            timeZone = TimeZone.of("Europe/Madrid"),
+            timeZone = TimeZoneContext.System.get("Europe/Madrid"),
             date = LocalDate(2024, 6, 15),
             time = LocalTime(14, 30)
         )
