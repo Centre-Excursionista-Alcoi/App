@@ -378,7 +378,7 @@ object PdfGeneratorService {
      * Draws [code] on [page], above the page number, with a link to the page that verifies the document: the whole
      * line can be clicked.
      */
-    private fun drawVerificationFooter(page: PDPage, stream: PDPageContentStream, code: String, font: PDFont) {
+    internal fun drawVerificationFooter(page: PDPage, stream: PDPageContentStream, code: String, font: PDFont) {
         val url = DocumentVerification.url(code)
         val text = "Codi de verificació: ${DocumentVerification.format(code)} · Comprova'n l'autenticitat a $url"
         val size = 8f

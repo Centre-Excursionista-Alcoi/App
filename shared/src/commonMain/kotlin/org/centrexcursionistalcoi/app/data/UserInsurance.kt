@@ -29,6 +29,8 @@ data class UserInsurance(
      * insurance could have several.
      */
     val documents: List<Uuid> = listOfNotNull(documentId),
+    /** Whether its issuer cancelled it: it doesn't cover anything, whatever its dates say. */
+    val cancelled: Boolean = false,
 ): Entity<Uuid>, DocumentFileContainer, DocumentFileListContainer {
     override val documentFile: Uuid? = documentId
 
@@ -41,7 +43,7 @@ data class UserInsurance(
      */
     fun isActive(instant: Instant, timeZone: TimeZone? = null): Boolean {
         val today = instant.toLocalDateTime(timeZone ?: TimeZoneContext.System.currentTimeZone()).date
-        return (validFrom <= today) && (today <= validTo)
+        return !cancelled && (validFrom <= today) && (today <= validTo)
     }
 
     /**
@@ -54,20 +56,21 @@ data class UserInsurance(
         return isActive(now, timeZone)
     }
 
-    /** Whether this insurance covers [today], hasn't started yet, or has already ended. */
+    /** Whether this insurance covers [today], hasn't started yet, has already ended, or was cancelled. */
     fun status(today: LocalDate): Status = when {
+        cancelled -> Status.CANCELLED
         today < validFrom -> Status.UPCOMING
         today > validTo -> Status.EXPIRED
         else -> Status.ACTIVE
     }
 
     /** Declared in display order: active insurances first, then upcoming, then expired. */
-    enum class Status { ACTIVE, UPCOMING, EXPIRED }
+    enum class Status { ACTIVE, UPCOMING, EXPIRED, CANCELLED }
 }
 
 /**
  * Sorts insurances for display relative to [today]: active ones first (the soonest to expire on top), then upcoming
- * ones (the soonest to start on top), then expired ones (the most recently expired on top).
+ * ones (the soonest to start on top), then expired ones (the most recently expired on top), and cancelled ones last.
  */
 fun List<UserInsurance>.sortedForDisplay(today: LocalDate): List<UserInsurance> = sortedWith(
     compareBy<UserInsurance> { it.status(today) }.thenBy { insurance ->
@@ -75,6 +78,7 @@ fun List<UserInsurance>.sortedForDisplay(today: LocalDate): List<UserInsurance> 
             UserInsurance.Status.ACTIVE -> insurance.validTo.toEpochDays()
             UserInsurance.Status.UPCOMING -> insurance.validFrom.toEpochDays()
             UserInsurance.Status.EXPIRED -> -insurance.validTo.toEpochDays()
+            UserInsurance.Status.CANCELLED -> -insurance.validTo.toEpochDays()
         }
     }
 )

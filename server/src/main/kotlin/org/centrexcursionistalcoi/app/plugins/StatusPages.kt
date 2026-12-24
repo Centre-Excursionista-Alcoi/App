@@ -8,6 +8,7 @@ import io.ktor.server.response.header
 import io.sentry.Sentry
 import org.centrexcursionistalcoi.app.error.Error
 import org.centrexcursionistalcoi.app.error.respondError
+import org.centrexcursionistalcoi.app.integration.femecv.FEMECVUnavailableException
 import org.centrexcursionistalcoi.app.payment.PaymentGatewayUnavailableException
 import org.slf4j.LoggerFactory
 
@@ -19,6 +20,11 @@ fun Application.configureStatusPages() {
             logger.warn("Payment gateway unavailable: ${exception.message}", exception.cause)
             call.response.header(HttpHeaders.RetryAfter, "60")
             call.respondError(Error.PaymentGatewayUnavailable())
+        }
+        exception<FEMECVUnavailableException> { call, exception ->
+            logger.warn(exception.message)
+            call.response.header(HttpHeaders.RetryAfter, "3600")
+            call.respondError(Error.FEMECVUnavailable())
         }
         exception<Exception> { call, exception ->
             Sentry.captureException(exception)

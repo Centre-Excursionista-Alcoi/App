@@ -24,9 +24,12 @@ import androidx.compose.ui.unit.dp
 import cea_app.composeapp.generated.resources.Res
 import cea_app.composeapp.generated.resources.close
 import cea_app.composeapp.generated.resources.femecv_2026
+import cea_app.composeapp.generated.resources.femecv_2027
 import cea_app.composeapp.generated.resources.insurance
+import cea_app.composeapp.generated.resources.insurance_cancelled_message
 import cea_app.composeapp.generated.resources.insurance_company
 import cea_app.composeapp.generated.resources.insurance_end_date
+import cea_app.composeapp.generated.resources.insurance_license_number
 import cea_app.composeapp.generated.resources.insurance_policy_number
 import cea_app.composeapp.generated.resources.insurance_start_date
 import cea_app.composeapp.generated.resources.insurance_view_document
@@ -88,7 +91,8 @@ fun InsuranceDialog(
 }
 
 private val femecvLicenseCardDrawable = mapOf(
-    2026 to Res.drawable.femecv_2026
+    2026 to Res.drawable.femecv_2026,
+    2027 to Res.drawable.femecv_2027,
 )
 
 @Composable
@@ -112,7 +116,7 @@ private fun InsuranceDialog(
                     val isYearly = femecvLicense.validFrom.month == Month.JANUARY && femecvLicense.validFrom.day == 1
                             && femecvLicense.validTo.month == Month.DECEMBER && femecvLicense.validTo.day == 31
                     val cardDrawable = femecvLicenseCardDrawable[femecvLicense.validFrom.year]
-                    if (isYearly && cardDrawable != null) {
+                    if (isYearly && cardDrawable != null && !insurance.cancelled) {
                         // Only yearly licenses have card
                         Image(
                             painter = painterResource(cardDrawable),
@@ -122,8 +126,22 @@ private fun InsuranceDialog(
                     }
                 }
 
+                if (insurance.cancelled) {
+                    Text(
+                        text = stringResource(Res.string.insurance_cancelled_message),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
+
                 InsuranceInfoText(Res.string.insurance_company, insurance.insuranceCompany)
-                InsuranceInfoText(Res.string.insurance_policy_number, insurance.policyNumber)
+                if (insurance.policyNumber.isNotBlank()) {
+                    InsuranceInfoText(Res.string.insurance_policy_number, insurance.policyNumber)
+                }
+                if (femecvLicense != null) {
+                    InsuranceInfoText(Res.string.insurance_license_number, femecvLicense.code)
+                }
                 InsuranceInfoText(Res.string.insurance_start_date, insurance.validFrom.toString())
                 InsuranceInfoText(Res.string.insurance_end_date, insurance.validTo.toString())
 
@@ -209,6 +227,27 @@ fun InsuranceDialog_FEMECV2026_Preview() {
             validFrom = LocalDate(2026, 1, 1),
             validTo = LocalDate(2026, 12, 31),
             documentId = Uuid.random(),
+        ),
+        loadingProgress = MutableStateFlow(null),
+        onShareFile = {},
+        onOpenFile = {},
+        onDismissRequest = {}
+    )
+}
+
+@Preview
+@Composable
+fun InsuranceDialog_Cancelled_Preview() {
+    InsuranceDialog(
+        insurance = UserInsurance(
+            id = Uuid.random(),
+            userSub = "user-sub",
+            insuranceCompany = "GENERALI",
+            policyNumber = "POL123456789",
+            validFrom = LocalDate(2026, 1, 1),
+            validTo = LocalDate(2026, 12, 31),
+            documentId = null,
+            cancelled = true,
         ),
         loadingProgress = MutableStateFlow(null),
         onShareFile = {},

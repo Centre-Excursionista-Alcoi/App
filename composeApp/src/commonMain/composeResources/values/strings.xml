@@ -290,6 +290,7 @@
     <string name="insurance">Insurance</string>
     <string name="insurance_company">Insurance Company</string>
     <string name="insurance_policy_number">Policy Number</string>
+    <string name="insurance_license_number">License number</string>
     <string name="insurance_start_date">Start Date</string>
     <string name="insurance_end_date">End Date</string>
     <string name="insurance_documents">Documents</string>
@@ -301,6 +302,8 @@
     <string name="insurance_status_active">Valid until %1$s</string>
     <string name="insurance_status_upcoming">Starts on %1$s</string>
     <string name="insurance_status_expired">Expired on %1$s</string>
+    <string name="insurance_status_cancelled">Cancelled</string>
+    <string name="insurance_cancelled_message">This insurance was cancelled: it doesn't cover you anymore.</string>
 
     <string name="departments_title">Departments</string>
     <string name="departments_join_choose">Choose a department</string>
@@ -488,6 +491,8 @@
     <string name="femecv_credentials_invalid_title">Your FEMECV credentials are wrong</string>
     <string name="femecv_credentials_invalid_message">FEMECV no longer accepts the username or password you saved, so your licenses are not being updated. Sign in again to keep them in sync.</string>
     <string name="femecv_credentials_invalid_action">Update credentials</string>
+    <string name="femecv_unavailable_title">FEMECV is not available</string>
+    <string name="femecv_unavailable_message">We couldn't connect to FEMECV. This isn't a problem with your username or password. Please try again later.</string>
     <string name="femecv_sync_disable">Disconnect</string>
     <string name="femecv_sync">Sync</string>
     <string name="femecv_sync_login">Login</string>

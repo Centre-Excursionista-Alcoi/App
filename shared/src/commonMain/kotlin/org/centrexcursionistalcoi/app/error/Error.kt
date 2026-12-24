@@ -212,6 +212,17 @@ sealed interface Error {
         override val statusCode: HttpStatusCode = HttpStatusCode.NotAcceptable
     }
 
+    /** FEMECV is down, or doesn't let the server in. Nothing is wrong with the user's credentials. */
+    @Serializable
+    @SerialName("FEMECVUnavailable")
+    class FEMECVUnavailable : Error {
+        override val code: Int = ERROR_FEMECV_UNAVAILABLE
+        override val description: String = "FEMECV is not available right now. Try again later."
+
+        @Serializable(HttpStatusCodeSerializer::class)
+        override val statusCode: HttpStatusCode = HttpStatusCode.ServiceUnavailable
+    }
+
     @Serializable
     @SerialName("DeviceIdIsRequired")
     class DeviceIdIsRequired() : Error {
@@ -768,6 +779,7 @@ sealed interface Error {
         const val ERROR_PAYMENT_REJECTED = 60
         const val ERROR_FEMECV_INVALID_CREDENTIALS = 61
         const val ERROR_FEMECV_NO_CREDENTIALS = 62
+        const val ERROR_FEMECV_UNAVAILABLE = 63
 
         fun serializer(code: Int): KSerializer<out Error>? = when (code) {
             0 -> Unknown.serializer()
@@ -833,6 +845,7 @@ sealed interface Error {
             ERROR_PAYMENT_REJECTED -> PaymentRejected.serializer()
             ERROR_FEMECV_INVALID_CREDENTIALS -> FEMECVInvalidCredentials.serializer()
             ERROR_FEMECV_NO_CREDENTIALS -> FEMECVNoCredentials.serializer()
+            ERROR_FEMECV_UNAVAILABLE -> FEMECVUnavailable.serializer()
             else -> null
         }
     }

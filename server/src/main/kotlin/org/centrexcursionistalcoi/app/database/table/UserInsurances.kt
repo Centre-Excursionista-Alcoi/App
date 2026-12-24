@@ -16,4 +16,7 @@ object UserInsurances : UuidTable("UserInsurances") {
     val validTo = date("validTo")
 
     val femecvLicense = json("femecv_license", json, LicenseData.serializer()).nullable()
+
+    /** Whether its issuer cancelled it: it doesn't cover anything, whatever its dates say. */
+    val cancelled = bool("cancelled").default(false)
 }

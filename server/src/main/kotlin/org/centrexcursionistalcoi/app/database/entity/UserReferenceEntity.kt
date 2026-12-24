@@ -1,6 +1,5 @@
 package org.centrexcursionistalcoi.app.database.entity
 
-import io.ktor.http.ContentType
 import org.centrexcursionistalcoi.app.ADMIN_GROUP_NAME
 import org.centrexcursionistalcoi.app.data.DepartmentMemberInfo
 import org.centrexcursionistalcoi.app.data.LendingUser
@@ -13,10 +12,12 @@ import org.centrexcursionistalcoi.app.database.table.LendingUsers
 import org.centrexcursionistalcoi.app.database.table.UserInsurances
 import org.centrexcursionistalcoi.app.database.table.UserReferences
 import org.centrexcursionistalcoi.app.integration.FEMECV
+import org.centrexcursionistalcoi.app.integration.FEMECVInsurance
 import org.centrexcursionistalcoi.app.integration.femecv.FEMECVInvalidCredentialsException
+import org.centrexcursionistalcoi.app.integration.femecv.LicenseData
 import org.centrexcursionistalcoi.app.now
+import org.centrexcursionistalcoi.app.pdf.InsuranceCertificates
 import org.centrexcursionistalcoi.app.routes.helper.notifyUpdateForEntity
-import org.centrexcursionistalcoi.app.security.FileReadWriteRules
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.eq
@@ -136,7 +137,7 @@ class UserReferenceEntity(id: EntityID<String>) : Entity<String>(id), LastUpdate
         val password = femecvPassword
         if (username == null || password == null) return
         if (!force && Database { femecvCredentialsInvalidSince } != null) return
-        val licenses = try {
+        val (licenses, cancelledIds) = try {
             FEMECV.getLicenses(username, password)
         } catch (e: FEMECVInvalidCredentialsException) {
             markFEMECVCredentialsInvalid()
@@ -145,34 +146,66 @@ class UserReferenceEntity(id: EntityID<String>) : Entity<String>(id), LastUpdate
         // FEMECV accepted them: if they were rejected before, they're not anymore
         Database { clearFEMECVCredentialsInvalid() }
         val existingLicenseEntities = Database { UserInsuranceEntity.find { (UserInsurances.userSub eq sub.value) and (UserInsurances.femecvLicense neq null) }.toList() }
-        for ([license, certificate] in licenses) {
-            val matchingEntity = existingLicenseEntities.find { it.femecvLicense?.id == license.id }
-            if (matchingEntity != null) {
-                // License already exists, ignore
-            } else {
-                val certificateEntity = Database {
-                    FileEntity.create(
-                        bytes = certificate,
-                        name = "certificado.pdf",
-                        contentType = ContentType.Application.Pdf,
-                        rules = FileReadWriteRules(readUsers = listOf(sub.value), readGroups = listOf(ADMIN_GROUP_NAME)),
-                    )
-                }
-
-                Database {
+        for (license in licenses) {
+            val insurance = FEMECVInsurance.of(license)
+            val existing = existingLicenseEntities.find { it.femecvLicense?.id == license.id }
+            Database {
+                if (existing != null) {
+                    // Synced before the insurer of its season was known, or when the license code was shown as the policy
+                    existing.insuranceCompany = insurance.company
+                    existing.policyNumber = insurance.policyNumber
+                    // FEMECV answers it as current: it's not cancelled, even if it was before
+                    existing.cancelled = false
+                } else {
                     UserInsuranceEntity.new {
                         userSub = this@UserReferenceEntity
-                        insuranceCompany = "FEMECV"
-                        policyNumber = license.code
+                        insuranceCompany = insurance.company
+                        policyNumber = insurance.policyNumber
                         validFrom = license.validFrom
                         validTo = license.validTo
                         femecvLicense = license
-                    }.addDocuments(listOf(certificateEntity))
+                    }
                 }
             }
         }
+        cancelInsurances(cancelledIds)
+        certifyInsurances(licenses)
         Database { femecvLastSync = now() }
         updated()
+    }
+
+    /**
+     * Marks the insurances of the licenses FEMECV says are cancelled, and revokes their certificates. A certificate
+     * that can't be revoked doesn't fail the sync: it's tried again in the next one.
+     */
+    private fun cancelInsurances(cancelledIds: Set<Int>) {
+        for (insurance in femecvInsurances(cancelledIds)) {
+            Database { insurance.cancelled = true }
+            try {
+                InsuranceCertificates.revoke(insurance)
+            } catch (e: Exception) {
+                logger.error("Could not revoke the certificate of insurance ${insurance.id.value}", e)
+            }
+        }
+    }
+
+    private fun femecvInsurances(licenseIds: Set<Int>) = Database {
+        UserInsuranceEntity.find { (UserInsurances.userSub eq sub.value) and (UserInsurances.femecvLicense neq null) }
+            .filter { it.femecvLicense?.id in licenseIds }
+    }
+
+    /**
+     * Gives the insurances of [licenses], which FEMECV has just confirmed, the club's certificate. One that can't be
+     * generated doesn't fail the sync: it's tried again in the next one.
+     */
+    private fun certifyInsurances(licenses: List<LicenseData>) {
+        for (insurance in femecvInsurances(licenses.map { it.id }.toSet())) {
+            try {
+                InsuranceCertificates.ensure(insurance)
+            } catch (e: Exception) {
+                logger.error("Could not generate the certificate of insurance ${insurance.id.value}", e)
+            }
+        }
     }
 
     context(_: JdbcTransaction)

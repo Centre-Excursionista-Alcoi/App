@@ -117,6 +117,12 @@ loads (and fails to decrypt) the old value first.
   `DocumentVerifications` with the SHA-256 of the file as stored. The page checks a code, an uploaded file, or both, and
   never shows anything from the document itself. `/verify` is a web-only path: when adding another, add it to both
   `WEB_ONLY_PATHS` (`WellKnownRoutes.kt` for iOS, `MainActivity` for Android), or the app opens the link instead.
+- **FEMECV insurances get a certificate the club signs** (`pdf/InsuranceCertificates.kt`, design in
+  `InsuranceCertificatePdf.kt`), attached as their document by the sync, only for licenses FEMECV has just answered.
+  Never certify an insurance the server hasn't checked (e.g. one the user uploaded). It's generated once: changing
+  the design doesn't regenerate existing ones. When FEMECV marks a license as cancelled (`dataBaixa`, never just its
+  absence), the sync revokes the certificate (`document_verifications.revoked_at`, shown by `/verify`) and removes it, and marks the insurance `cancelled`: it then counts for nothing
+  (`UserInsurance.isActive`, and the server's lending and event checks, which query the table and must filter it).
 - **File contents live in object storage, not the database** (`storage/`). With `S3_ENDPOINT`, `S3_BUCKET`,
   `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` set (Cloudflare R2 in production; `S3_REGION` defaults to `auto`)
   they go to that bucket; without them, a development server stores them in `FILES_PATH` (default `./files`,
@@ -450,14 +456,21 @@ adb shell pm clear <pkg>                  # wipe app data for a clean-slate test
   returned URL with the platform's URI handler, and lets them check the result (the server also updates the lending, which
   syncs). A 503 (`ERROR_PAYMENT_GATEWAY_UNAVAILABLE`) is shown as a message (`PaymentIssue`), never the generic error dialog.
 - **FEMECV credentials FEMECV rejects are flagged, not retried** (`UserReferences.femecvCredentialsInvalidSince`).
-  `FEMECV.login` throws `FEMECVInvalidCredentialsException` (a `FEMECVException`) only for a login error that is about the
-  username or password; anything else (FEMECV down, page changed) stays a plain `FEMECVException` and is retried the next day.
+  `FEMECV.login` throws `FEMECVInvalidCredentialsException` (a `FEMECVException`) only for a rejected login; anything else
+  (FEMECV down, API changed) stays a plain `FEMECVException` and is retried the next day.
   `UserReferenceEntity.refreshFEMECVData` then flags the user, updates the profile (`ProfileResponse.femecvCredentialsInvalid`: the
   app shows a banner on the home page and an "update credentials" card) and, from then on, does nothing for them, so FEMECV isn't
   hit with a wrong password every day (it could lock the account). The daily sync only reminds them
   (`FEMECV.remindInvalidCredentialsIfDue`: a `PushNotification.FemecvCredentialsInvalid`, at most once every 7 days).
   Entering credentials again (`POST /profile/femecvSync`, after a successful login) or disconnecting clears the flag.
   Tapping the notification opens `Destination.Main(showingFemecvAccount = true)`: the profile, scrolled to the FEMECV card.
+- **FEMECV is read through the API of its own app** (`/api.php/api/v1.0`, `integration/FEMECV.kt`): a JSON login that
+  answers a token, then the current and past licenses. It's their private API: it can change without notice. Their
+  website can't be used (AWS WAF challenge and reCAPTCHA on the login: don't try to get around them), so licenses come
+  **without a certificate**. The API doesn't say the insurer or policy: add each season's to `FEMECVInsurance`. The
+  answers carry ID and health card numbers and addresses: declare only what's needed, and never log or quote a body.
+  A wrong password or an unknown user is a `404` with no body (treated, like a `401`, as a rejected login). A WAF challenge, `403`, `429` or `5xx` is `FEMECVUnavailableException` (`Error.FEMECVUnavailable`,
+  503), and the daily sync stops asking after the first one.
 - Auth routes are rate-limited per client IP (`plugins/RateLimits.kt`); limits are lifted when `isTesting`.
 - In server tests, `loginAsFakeUser()`/`loginAs(user)` start a real session for the user (creating it if needed)
   and make the test client send its access token with every request; `logout()` stops that. To test the token

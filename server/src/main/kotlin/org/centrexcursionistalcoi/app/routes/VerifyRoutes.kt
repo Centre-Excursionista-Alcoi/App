@@ -19,6 +19,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlin.time.Instant
 import kotlin.time.toJavaInstant
 import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import org.centrexcursionistalcoi.app.database.Database
@@ -50,6 +51,8 @@ private enum class VerifyState {
     Found,
     /** The file is the document with the code (or, without a code, one generated here). */
     Match,
+    /** The document is authentic, but was revoked. */
+    Revoked,
     /** The file isn't the document with the code: it was changed, or it's another one. */
     Mismatch,
     /** Without a code: no document generated here is that file. */
@@ -76,6 +79,7 @@ private object VerifyPage : WebTemplate("verify") {
             VerifyState.NotFound -> "error" to t("not_found")
             VerifyState.Found -> "info" to t("found")
             VerifyState.Match -> "success" to t("match")
+            VerifyState.Revoked -> "error" to t("revoked")
             VerifyState.Mismatch -> "error" to t("mismatch")
             VerifyState.UnknownFile -> "error" to t("unknown_file")
             VerifyState.TooLarge -> "error" to t("too_large")
@@ -85,6 +89,7 @@ private object VerifyPage : WebTemplate("verify") {
             <dl class="details">
                 <dt>${t("detail_type")}</dt><dd>${args["document_type"].orEmpty().escapeHtml()}</dd>
                 <dt>${t("detail_generated")}</dt><dd>${args["document_generated"].orEmpty().escapeHtml()}</dd>
+                ${args["document_revoked"]?.let { date -> "<dt>${t("detail_revoked")}</dt><dd>${date.escapeHtml()}</dd>" }.orEmpty()}
                 <dt>${t("detail_code")}</dt><dd><code>${it.escapeHtml()}</code></dd>
                 <dt>${t("detail_sha256")}</dt><dd><code class="hash">${args["document_sha256"].orEmpty().escapeHtml()}</code></dd>
             </dl>
@@ -124,6 +129,12 @@ private object VerifyPage : WebTemplate("verify") {
     }
 }
 
+private fun formatDate(instant: Instant, locale: Locale): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.LONG, FormatStyle.SHORT)
+        .withLocale(locale)
+        .withZone(CLUB_TIME_ZONE)
+        .format(instant.toJavaInstant())
+
 private suspend fun RoutingContext.respondVerifyPage(
     state: VerifyState,
     code: String?,
@@ -134,16 +145,12 @@ private suspend fun RoutingContext.respondVerifyPage(
     val html = VerifyPage.render(
         locale,
         mapOf(
-            "state" to state.name,
+            "state" to (if (document?.revokedAt != null) VerifyState.Revoked else state).name,
             "code" to code,
             "document_code" to document?.code,
             "document_type" to document?.let { typeName(it.type, locale) },
-            "document_generated" to document?.let {
-                DateTimeFormatter.ofLocalizedDateTime(FormatStyle.LONG, FormatStyle.SHORT)
-                    .withLocale(locale)
-                    .withZone(CLUB_TIME_ZONE)
-                    .format(it.generatedAt.toJavaInstant())
-            },
+            "document_generated" to document?.let { formatDate(it.generatedAt, locale) },
+            "document_revoked" to document?.revokedAt?.let { formatDate(it, locale) },
             "document_sha256" to document?.sha256,
         ),
     )
@@ -155,6 +162,7 @@ private fun typeName(type: DocumentType, locale: Locale): String = VerifyPage.tr
     locale,
     when (type) {
         DocumentType.MEMORY -> "type_memory"
+        DocumentType.INSURANCE_CERTIFICATE -> "type_insurance_certificate"
     },
 )
 

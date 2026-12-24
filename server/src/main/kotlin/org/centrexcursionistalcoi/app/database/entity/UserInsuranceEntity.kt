@@ -24,6 +24,7 @@ class UserInsuranceEntity(id: EntityID<Uuid>): UuidEntity(id), EntityDataConvert
     var validTo by UserInsurances.validTo
 
     var femecvLicense by UserInsurances.femecvLicense
+    var cancelled by UserInsurances.cancelled
 
     /**
      * The ids of this insurance's documents, in upload order. Read straight from [UserInsuranceDocuments], without
@@ -69,6 +70,7 @@ class UserInsuranceEntity(id: EntityID<Uuid>): UuidEntity(id), EntityDataConvert
             documentId = documents.firstOrNull(),
             documents = documents,
             femecvLicense = femecvLicense,
+            cancelled = cancelled,
         )
     }
 

@@ -123,6 +123,7 @@
     <string name="insurance">Seguro</string>
     <string name="insurance_company">Compañía de Seguros</string>
     <string name="insurance_policy_number">Número de Póliza</string>
+    <string name="insurance_license_number">Número de licencia</string>
     <string name="insurance_start_date">Fecha de Inicio</string>
     <string name="insurance_end_date">Fecha de Fin</string>
     <string name="insurance_view_document">Ver Documento</string>
@@ -207,6 +208,8 @@
     <string name="femecv_credentials_invalid_title">Tus credenciales de la FEMECV son incorrectas</string>
     <string name="femecv_credentials_invalid_message">La FEMECV ya no acepta el usuario o la contraseña que guardaste, así que tus licencias no se están actualizando. Vuelve a iniciar sesión para mantenerlas sincronizadas.</string>
     <string name="femecv_credentials_invalid_action">Actualizar las credenciales</string>
+    <string name="femecv_unavailable_title">La FEMECV no está disponible</string>
+    <string name="femecv_unavailable_message">No hemos podido conectar con la FEMECV. No es un problema de tu usuario ni de tu contraseña. Vuelve a intentarlo más tarde.</string>
     <string name="femecv_sync_disable">Desconectar</string>
     <string name="femecv_sync_login">Iniciar Sesión</string>
     <string name="femecv_username">Nombre de Usuario</string>
@@ -611,6 +614,8 @@
     <string name="insurance_status_active">Válido hasta %1$s</string>
     <string name="insurance_status_upcoming">Se inicia el %1$s</string>
     <string name="insurance_status_expired">Expiró el %1$s</string>
+    <string name="insurance_status_cancelled">Anulado</string>
+    <string name="insurance_cancelled_message">Este seguro ha sido anulado: ya no te cubre.</string>
     <string name="login_saved_credential_action">Inicia sesión con una passkey o contraseña guardada</string>
     <string name="login_browser_action">Iniciar sesión con el navegador</string>
     <string name="login_browser_title">Termina en el navegador</string>

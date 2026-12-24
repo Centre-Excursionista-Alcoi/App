@@ -118,6 +118,7 @@
     <string name="insurance_add_title" translatable="false">Afegir Segur</string>
     <string name="insurance_company" translatable="false">Companyia Asseguradora</string>
     <string name="insurance_policy_number" translatable="false">Número de Pòlissa</string>
+    <string name="insurance_license_number">Número de llicència</string>
     <string name="insurance_start_date" translatable="false">Data d'Inici</string>
     <string name="insurance_end_date" translatable="false">Data de fi</string>
     <string name="insurance_view_document" translatable="false">Veure Document</string>
@@ -187,6 +188,8 @@
     <string name="femecv_credentials_invalid_title">Les teues credencials de la FEMECV són incorrectes</string>
     <string name="femecv_credentials_invalid_message">La FEMECV ja no accepta l'usuari o la contrasenya que vas guardar, així que les teues llicències no s'estan actualitzant. Torna a iniciar sessió per mantindre-les sincronitzades.</string>
     <string name="femecv_credentials_invalid_action">Actualitzar les credencials</string>
+    <string name="femecv_unavailable_title">La FEMECV no està disponible</string>
+    <string name="femecv_unavailable_message">No hem pogut connectar amb la FEMECV. No és un problema del teu usuari ni de la teua contrasenya. Torna-ho a provar més tard.</string>
     <string name="femecv_sync_disable" translatable="false">Desconnectar</string>
     <string name="femecv_sync_login" translatable="false">Iniciar Sessió</string>
     <string name="femecv_username" translatable="false">Nom d'Usuari</string>
@@ -627,6 +630,8 @@
     <string name="insurance_status_active">Vàlida fins al %1$s</string>
     <string name="insurance_status_upcoming">S'inicia el %1$s</string>
     <string name="insurance_status_expired">Va expirar el %1$s</string>
+    <string name="insurance_status_cancelled">Anul·lada</string>
+    <string name="insurance_cancelled_message">Aquesta assegurança s'ha anul·lat: ja no et cobreix.</string>
     <string name="insurance_documents">Documents</string>
     <string name="insurance_view_document_number">Veure Document %1$d</string>
     <string name="login_saved_credential_action">Inicia sessió amb una passkey o contrasenya desada</string>

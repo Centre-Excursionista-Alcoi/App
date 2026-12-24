@@ -16,6 +16,7 @@ import cea_app.composeapp.generated.resources.Res
 import cea_app.composeapp.generated.resources.insurance
 import cea_app.composeapp.generated.resources.insurance_add_title
 import cea_app.composeapp.generated.resources.insurance_status_active
+import cea_app.composeapp.generated.resources.insurance_status_cancelled
 import cea_app.composeapp.generated.resources.insurance_status_expired
 import cea_app.composeapp.generated.resources.insurance_status_upcoming
 import cea_app.composeapp.generated.resources.insurances_title
@@ -69,7 +70,7 @@ fun InsurancesListCard(
             ListItem(
                 leadingContent = {
                     AppIcon(
-                        if (insurance.insuranceCompany == "FEMECV")
+                        if (insurance.femecvLicense != null || insurance.insuranceCompany == "FEMECV")
                             BrandIcons.FEMECV
                         else
                             MaterialSymbols.HealthAndSafety,
@@ -93,7 +94,8 @@ fun InsurancesListCard(
                 },
                 supportingContent = {
                     Column {
-                        Text(insurance.policyNumber, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        // A FEMECV license of a season whose policy isn't known shows its own number instead
+                        Text(insurance.policyNumber.ifBlank { insurance.femecvLicense?.code.orEmpty() }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         InsuranceStatusText(insurance, today)
                     }
                 },
@@ -110,10 +112,11 @@ private fun InsuranceStatusText(insurance: UserInsurance, today: LocalDate) {
         UserInsurance.Status.ACTIVE -> stringResource(Res.string.insurance_status_active, localizedLocalDate(insurance.validTo))
         UserInsurance.Status.UPCOMING -> stringResource(Res.string.insurance_status_upcoming, localizedLocalDate(insurance.validFrom))
         UserInsurance.Status.EXPIRED -> stringResource(Res.string.insurance_status_expired, localizedLocalDate(insurance.validTo))
+        UserInsurance.Status.CANCELLED -> stringResource(Res.string.insurance_status_cancelled)
     }
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall,
-        color = if (status == UserInsurance.Status.EXPIRED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = if (status == UserInsurance.Status.EXPIRED || status == UserInsurance.Status.CANCELLED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

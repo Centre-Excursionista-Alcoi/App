@@ -1,0 +1,17 @@
+[
+  {
+    "idLlicencia": "123456",
+    "codiLlicencia": "ABC123456",
+    "estatLlicencia": "LLIESTTRA",
+    "dataBaixa": null,
+    "federat": { "idFederat": 1, "persona": { "nom": "Test", "nif": "00000000T" } },
+    "club": { "idClub": 7, "nom": "CENTRE EXCURSIONISTA D'ALCOI" },
+    "modalitatLlicencia": {
+      "idModalitat": "5",
+      "nom": "FEMECV 2025",
+      "categoriaLlicencia": { "idCategoria": "11", "subCategoriaLlicencia": { "idSubCategoria": "69" } },
+      "temporadaLlicencia": { "idTemporada": "1", "dataInici": "2025-01-01", "dataFi": "2025-12-31" }
+    },
+    "tempsCompromis": { "dataInici": null, "dataFi": null }
+  }
+]

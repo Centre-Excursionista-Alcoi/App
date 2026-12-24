@@ -8,3 +8,9 @@ open class FEMECVException(message: String?): Exception(message)
  * credentials will fail again.
  */
 class FEMECVInvalidCredentialsException(message: String?): FEMECVException(message)
+
+/**
+ * FEMECV doesn't let the server in (its firewall's bot challenge, a block, a rate limit) or is down. Nothing is known
+ * about the credentials, and trying again right away won't help.
+ */
+class FEMECVUnavailableException(message: String?): FEMECVException(message)
