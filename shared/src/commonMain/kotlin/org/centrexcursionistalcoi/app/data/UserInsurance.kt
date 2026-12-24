@@ -2,6 +2,7 @@ package org.centrexcursionistalcoi.app.data
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
 import org.centrexcursionistalcoi.app.integration.femecv.LicenseData
@@ -41,7 +42,7 @@ data class UserInsurance(
      * @param timeZone The timezone to use. Set to `null` to use system default.
      */
     fun isActive(instant: Instant, timeZone: TimeZone? = null): Boolean {
-        val today = instant.toLocalDateTime(timeZone ?: TimeZone.currentSystemDefault()).date
+        val today = instant.toLocalDateTime(timeZone ?: TimeZoneContext.System.currentTimeZone()).date
         return !cancelled && (validFrom <= today) && (today <= validTo)
     }
 

@@ -4,12 +4,13 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.format.DateTimeComponents
 import kotlinx.datetime.format.DateTimeFormat
 import kotlinx.datetime.format.DateTimeFormatBuilder
 import kotlinx.datetime.format.char
 import kotlinx.datetime.format.format
-import kotlinx.datetime.offsetAt
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
@@ -25,7 +26,7 @@ data class ZonedDateTime(
 ): Comparable<ZonedDateTime> {
     val dateTime: LocalDateTime get() = LocalDateTime(date, time)
 
-    fun toInstant(): Instant = dateTime.toInstant(timeZone)
+    fun toInstant(): Instant = dateTime.toInstant(timeZone, TransitionHandler.USE_OFFSET_BEFORE)
 
     fun offset() = timeZone.offsetAt(toInstant())
 
@@ -71,7 +72,7 @@ data class ZonedDateTime(
             day()
 
             if (!shouldHideTime) appendTime()
-            if (timeZone != TimeZone.currentSystemDefault()) appendTimezone()
+            if (timeZone != TimeZoneContext.System.currentTimeZone()) appendTimezone()
         }
         return format(format)
     }
@@ -95,7 +96,7 @@ data class ZonedDateTime(
             val timeZoneId = parsed.timeZoneId
             require(timeZoneId != null) { "Time zone ID is missing in the serialized string." }
             return ZonedDateTime(
-                timeZone = TimeZone.of(timeZoneId),
+                timeZone = TimeZoneContext.System.get(timeZoneId),
                 date = parsed.toLocalDate(),
                 time = parsed.toLocalTime()
             )
@@ -108,7 +109,7 @@ data class ZonedDateTime(
         }
 
         fun forSystemDefault(localDateTime: LocalDateTime): ZonedDateTime {
-            val timeZone = TimeZone.currentSystemDefault()
+            val timeZone = TimeZoneContext.System.currentTimeZone()
             return ZonedDateTime(timeZone, localDateTime.date, localDateTime.time)
         }
     }
