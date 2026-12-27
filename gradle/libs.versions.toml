@@ -74,7 +74,7 @@ sentry-multiplatform = "0.30.0"
 # The io.sentry.jvm.gradle plugin auto-installs io.sentry:sentry at whatever version it resolves to
 # (currently 8.55.0). Pinned explicitly here so sentry-kotlin-extensions can't drift from it -- a
 # mismatch between Sentry SDK module versions crashes the mixed-versions check at init.
-sentry-jvmSdk = "8.69.0"
+sentry-jvmSdk = "8.69.1"
 sqlite = "3.55.0.0"
 telegram-bot = "10.0.0"
 turbine = "1.2.1"
