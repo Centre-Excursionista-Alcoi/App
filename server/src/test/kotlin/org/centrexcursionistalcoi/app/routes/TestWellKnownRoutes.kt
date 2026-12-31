@@ -67,16 +67,16 @@ class TestWellKnownRoutes : ApplicationTestBase() {
         val components = client.get("/.well-known/apple-app-site-association").association()
             .details.single().jsonObject.getValue("components").jsonArray.map { it.jsonObject }
 
-        // The first match wins: the web-only pages (password reset, document verification) have to be excluded
+        // The first match wins: the web-only pages (document verification, browser login, payments) have to be excluded
         // before "everything" claims them. Android makes the same exception (MainActivity.WEB_ONLY_PATHS), since
         // those pages have no screen in the app.
-        assertEquals(5, components.size)
-        for ((i, path) in listOf("/reset_password", "/verify", "/browser-login", "/pay").withIndex()) {
+        assertEquals(4, components.size)
+        for ((i, path) in listOf("/verify", "/browser-login", "/pay").withIndex()) {
             assertEquals(path, components[i].getValue("/").jsonPrimitive.content)
             assertTrue(components[i].getValue("exclude").jsonPrimitive.boolean)
         }
-        assertEquals("*", components[4].getValue("/").jsonPrimitive.content)
-        assertTrue("exclude" !in components[4])
+        assertEquals("*", components[3].getValue("/").jsonPrimitive.content)
+        assertTrue("exclude" !in components[3])
     }
 
     @Test

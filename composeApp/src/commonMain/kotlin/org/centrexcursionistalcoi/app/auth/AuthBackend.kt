@@ -358,6 +358,27 @@ class AuthBackend(
         }
     }
 
+    /**
+     * Sets a new password with the request id from the email [forgotPassword] sent.
+     * @throws org.centrexcursionistalcoi.app.exception.ServerException if the server refuses it (the request expired
+     * or doesn't exist, or the password isn't safe enough).
+     */
+    suspend fun resetPassword(requestId: String, password: String) {
+        val response = getHttpClient().let { client ->
+            client.submitForm(
+                formParameters = parameters {
+                    append("request_id", requestId)
+                    append("password", password)
+                }
+            ) { resource(client, Api.ResetPassword()) }
+        }
+        if (response.status.isSuccess()) {
+            log.d { "Password reset successfully." }
+        } else {
+            throw response.bodyAsError().toThrowable()
+        }
+    }
+
     suspend fun deleteAccount() {
         val response = getHttpClient().post(Api.DeleteAccount())
         if (response.status.isSuccess()) {

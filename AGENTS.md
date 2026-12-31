@@ -115,7 +115,7 @@ loads (and fails to decrypt) the old value first.
 - **Generated documents can be verified at `/verify`** (`verification/DocumentVerification.kt`, `routes/VerifyRoutes.kt`).
   Each memory PDF gets a random code, printed on every page with a link to `/verify?code=...`, and recorded in
   `DocumentVerifications` with the SHA-256 of the file as stored. The page checks a code, an uploaded file, or both, and
-  never shows anything from the document itself. `/verify` is a web-only path: when adding another, add it to both
+  never shows anything from the document itself. `/verify` is a web-only path (the password reset link is not: the app opens its own screen for it): when adding another, add it to both
   `WEB_ONLY_PATHS` (`WellKnownRoutes.kt` for iOS, `MainActivity` for Android), or the app opens the link instead.
 - **FEMECV insurances get a certificate the club signs** (`pdf/InsuranceCertificates.kt`, design in
   `InsuranceCertificatePdf.kt`), attached as their document by the sync, only for licenses FEMECV has just answered.

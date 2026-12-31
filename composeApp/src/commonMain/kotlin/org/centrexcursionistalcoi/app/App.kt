@@ -40,6 +40,7 @@ import org.centrexcursionistalcoi.app.ui.dialog.UpdateProgressDialog
 import org.centrexcursionistalcoi.app.ui.dialog.UpdateRestartRequiredDialog
 import org.centrexcursionistalcoi.app.ui.reusable.LoadingBox
 import org.centrexcursionistalcoi.app.ui.screen.ActivityMemoryEditor
+import org.centrexcursionistalcoi.app.ui.screen.ResetPasswordScreen
 import org.centrexcursionistalcoi.app.ui.screen.AuthScreen
 import org.centrexcursionistalcoi.app.ui.screen.InventoryItemTypeDetailsScreen
 import org.centrexcursionistalcoi.app.ui.screen.LendingCreationScreen
@@ -186,6 +187,14 @@ private fun App(
                     changedPassword = changedPassword,
                     onLoginSuccess = {
                         navigator.navigateClearingStack(Destination.Loading)
+                    },
+                )
+            }
+            is Destination.External.ResetPassword -> adaptiveNavEntry(key, barShown = false) {
+                ResetPasswordScreen(
+                    requestId = key.requestId,
+                    onReset = {
+                        navigator.navigateClearingStack(Destination.Login(changedPassword = true))
                     },
                 )
             }

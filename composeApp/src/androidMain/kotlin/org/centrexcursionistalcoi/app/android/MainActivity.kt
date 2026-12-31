@@ -73,10 +73,10 @@ class MainActivity : NfcIntentHandlerActivity() {
     }
 
     /**
-     * The App Link intent-filter in the manifest claims the whole [APP_LINKS_HOST], but some paths on it (currently
-     * just the password reset flow) are self-contained server-rendered web pages with no native screen to route to
+     * The App Link intent-filter in the manifest claims the whole [APP_LINKS_HOST], but some paths on it (verifying
+     * documents, browser login, payments) are self-contained server-rendered web pages with no native screen to route to
      * -- if the App Link hijacks them into the bare app shell instead of a browser, the user gets stranded with no
-     * way to finish e.g. resetting their password (see #617). Open those specific paths in a Custom Tab instead.
+     * way to finish them (see #617). Open those specific paths in a Custom Tab instead.
      *
      * Explicitly targeting a browser package is required, not optional: this device/App Link combination can be in
      * a domain-verification state where a plain (package-less) `ACTION_VIEW`/`CustomTabsIntent.launchUrl()` on the
@@ -85,7 +85,7 @@ class MainActivity : NfcIntentHandlerActivity() {
      *
      * [CustomTabsClient.getPackageName]'s `ignoreDefault=false` path resolves the device's default browser via a
      * bare `http://` (no host) VIEW intent, which this app's own App Link intent-filter -- scoped to a specific
-     * host -- never matches, so it can't resolve back to us the way the exact reset_password URL can.
+     * host -- never matches, so it can't resolve back to us the way the exact URL can.
      */
     private fun openWebOnlyLinkIfNeeded(intent: Intent) {
         val uri = intent.data ?: return
@@ -147,6 +147,6 @@ class MainActivity : NfcIntentHandlerActivity() {
         private const val APP_LINKS_HOST = "centrexcursionistalcoi.app"
 
         /** Paths on [APP_LINKS_HOST] that must always open as a web page. See [openWebOnlyLinkIfNeeded]. */
-        private val WEB_ONLY_PATHS = setOf("/reset_password", "/verify", "/browser-login", "/pay")
+        private val WEB_ONLY_PATHS = setOf("/verify", "/browser-login", "/pay")
     }
 }

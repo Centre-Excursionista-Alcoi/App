@@ -44,8 +44,8 @@ object AppLinks : ConfigProvider() {
 
     /**
      * The link the "lost password" email sends. On this same host so it never exposes the server's own domain to a
-     * user (issue #668) -- it's excluded from the app's own link-claiming (see `WEB_ONLY_PATHS` in
-     * `WellKnownRoutes.kt`/`MainActivity`) since it's a real, server-rendered page with no native screen to route to.
+     * user (issue #668). The app claims it and opens its own reset password screen; a device without the app
+     * gets the server-rendered page.
      */
     fun resetPassword(requestId: String): String = "$baseUrl/${AppLinkRoutes.RESET_PASSWORD}?request_id=$requestId"
 }
